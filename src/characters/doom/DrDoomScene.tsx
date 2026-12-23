@@ -4,13 +4,18 @@ import { DoomstadtBackdrop } from "./DoomstadtBackdrop";
 
 export type DoomMaskMode = "split" | "masked" | "unmasked";
 
+export type DoomSceneLayer = "full" | "backdrop" | "foreground";
+
 export interface DrDoomSceneProps {
   maskMode?: DoomMaskMode;
   showBrokenOverlay?: boolean;
   animate?: boolean;
   glowIntensity?: number;
+  silhouetteMode?: boolean;
   idPrefix?: string;
   className?: string;
+  layer?: DoomSceneLayer;
+  hideVectorFire?: boolean;
 }
 
 /**
@@ -22,9 +27,14 @@ export const DrDoomScene: React.FC<DrDoomSceneProps> = ({
   showBrokenOverlay = true,
   animate = true,
   glowIntensity = 1,
+  silhouetteMode = false,
   idPrefix = "doom",
   className = "",
+  layer = "full",
+  hideVectorFire = false,
 }) => {
+  const showBackdrop = layer === "full" || layer === "backdrop";
+  const showForeground = layer === "full" || layer === "foreground";
   const showMaskLeft = maskMode === "split" || maskMode === "masked";
   const showMaskRight = maskMode === "masked";
   const showHumanLeft = maskMode === "unmasked";
@@ -44,112 +54,128 @@ export const DrDoomScene: React.FC<DrDoomSceneProps> = ({
       role="img"
       aria-label="Doctor Doom split mask in front of burning Doomstadt"
     >
-      <defs>
-        {/* Hood smooth emerald -> warm olive -> blazing gold rim */}
-        <linearGradient id={`${idPrefix}-hood-fill`} x1="0.06" y1="0.3" x2="0.98" y2="0.25">
-          <stop offset="0%" stopColor="#0F2C20" />
-          <stop offset="36%" stopColor="#1D4A36" />
-          <stop offset="66%" stopColor="#2E5F42" />
-          <stop offset="84%" stopColor="#5B783C" />
-          <stop offset="93%" stopColor="#C89336" />
-          <stop offset="100%" stopColor="#F4B738" />
-        </linearGradient>
-        <linearGradient id={`${idPrefix}-hood-rim`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#E68A38" stopOpacity="0" />
-          <stop offset="22%" stopColor="#F5AA36" stopOpacity="0.82" />
-          <stop offset="48%" stopColor="#FFE04E" stopOpacity="1" />
-          <stop offset="78%" stopColor="#F49A2E" stopOpacity="1" />
-          <stop offset="100%" stopColor="#D96626" stopOpacity="1" />
-        </linearGradient>
-        <linearGradient id={`${idPrefix}-cloak-fill`} x1="0" y1="0.2" x2="1" y2="0.15">
-          <stop offset="0%" stopColor="#0C1E1B" />
-          <stop offset="36%" stopColor="#184034" />
-          <stop offset="68%" stopColor="#2B593D" />
-          <stop offset="88%" stopColor="#7C7739" />
-          <stop offset="96%" stopColor="#C98A32" />
-          <stop offset="100%" stopColor="#EB9E32" />
-        </linearGradient>
+      {showForeground && (
+        <defs>
+          {/* Hood smooth emerald -> warm olive -> blazing gold rim */}
+          <linearGradient id={`${idPrefix}-hood-fill`} x1="0.06" y1="0.3" x2="0.98" y2="0.25">
+            <stop offset="0%" stopColor="#0F2C20" />
+            <stop offset="36%" stopColor="#1D4A36" />
+            <stop offset="66%" stopColor="#2E5F42" />
+            <stop offset="84%" stopColor="#5B783C" />
+            <stop offset="93%" stopColor="#C89336" />
+            <stop offset="100%" stopColor="#F4B738" />
+          </linearGradient>
+          <linearGradient id={`${idPrefix}-hood-rim`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#E68A38" stopOpacity="0" />
+            <stop offset="22%" stopColor="#F5AA36" stopOpacity="0.82" />
+            <stop offset="48%" stopColor="#FFE04E" stopOpacity="1" />
+            <stop offset="78%" stopColor="#F49A2E" stopOpacity="1" />
+            <stop offset="100%" stopColor="#D96626" stopOpacity="1" />
+          </linearGradient>
+          <linearGradient id={`${idPrefix}-cloak-fill`} x1="0" y1="0.2" x2="1" y2="0.15">
+            <stop offset="0%" stopColor="#0C1E1B" />
+            <stop offset="36%" stopColor="#184034" />
+            <stop offset="68%" stopColor="#2B593D" />
+            <stop offset="88%" stopColor="#7C7739" />
+            <stop offset="96%" stopColor="#C98A32" />
+            <stop offset="100%" stopColor="#EB9E32" />
+          </linearGradient>
 
-        {/* Brushed steel mask gradient with cool twilight bounce */}
-        <linearGradient id={`${idPrefix}-steel`} x1="0.05" y1="0.05" x2="0.95" y2="0.85">
-          <stop offset="0%" stopColor="#464E70" />
-          <stop offset="34%" stopColor="#7B88A8" />
-          <stop offset="68%" stopColor="#62698B" />
-          <stop offset="100%" stopColor="#46446C" />
-        </linearGradient>
+          {/* Brushed steel mask gradient with cool twilight bounce */}
+          <linearGradient id={`${idPrefix}-steel`} x1="0.05" y1="0.05" x2="0.95" y2="0.85">
+            <stop offset="0%" stopColor="#464E70" />
+            <stop offset="34%" stopColor="#7B88A8" />
+            <stop offset="68%" stopColor="#62698B" />
+            <stop offset="100%" stopColor="#46446C" />
+          </linearGradient>
 
-        {/* Scarred human face warm-cool lighting gradient */}
-        <linearGradient id={`${idPrefix}-skin`} x1="0" y1="0.15" x2="1" y2="0.25">
-          <stop offset="0%" stopColor="#B88E88" />
-          <stop offset="38%" stopColor="#DEB092" />
-          <stop offset="78%" stopColor="#F59F66" />
-          <stop offset="100%" stopColor="#FFDC75" />
-        </linearGradient>
+          {/* Scarred human face warm-cool lighting gradient */}
+          <linearGradient id={`${idPrefix}-skin`} x1="0" y1="0.15" x2="1" y2="0.25">
+            <stop offset="0%" stopColor="#B88E88" />
+            <stop offset="38%" stopColor="#DEB092" />
+            <stop offset="78%" stopColor="#F59F66" />
+            <stop offset="100%" stopColor="#FFDC75" />
+          </linearGradient>
 
-        {/* Smooth concentric brass clasps */}
-        <radialGradient id={`${idPrefix}-clasp-l-outer`} cx="68%" cy="42%" r="65%">
-          <stop offset="0%" stopColor="#9A5A32" />
-          <stop offset="58%" stopColor="#623422" />
-          <stop offset="100%" stopColor="#321814" />
-        </radialGradient>
-        <radialGradient id={`${idPrefix}-clasp-r-outer`} cx="70%" cy="40%" r="65%">
-          <stop offset="0%" stopColor="#FFE173" />
-          <stop offset="50%" stopColor="#E67D32" />
-          <stop offset="100%" stopColor="#7A341C" />
-        </radialGradient>
+          {/* Smooth concentric brass clasps */}
+          <radialGradient id={`${idPrefix}-clasp-l-outer`} cx="68%" cy="42%" r="65%">
+            <stop offset="0%" stopColor="#9A5A32" />
+            <stop offset="58%" stopColor="#623422" />
+            <stop offset="100%" stopColor="#321814" />
+          </radialGradient>
+          <radialGradient id={`${idPrefix}-clasp-r-outer`} cx="70%" cy="40%" r="65%">
+            <stop offset="0%" stopColor="#FFE173" />
+            <stop offset="50%" stopColor="#E67D32" />
+            <stop offset="100%" stopColor="#7A341C" />
+          </radialGradient>
 
-        {/* Smooth leather strap */}
-        <linearGradient id={`${idPrefix}-strap`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#5E331D" />
-          <stop offset="50%" stopColor="#8F5328" />
-          <stop offset="100%" stopColor="#BF752E" />
-        </linearGradient>
+          {/* Smooth leather strap */}
+          <linearGradient id={`${idPrefix}-strap`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#5E331D" />
+            <stop offset="50%" stopColor="#8F5328" />
+            <stop offset="100%" stopColor="#BF752E" />
+          </linearGradient>
 
-        {/* Clip paths */}
-        <clipPath id={`${idPrefix}-head-clip`}>
-          <path d="M116,162 C116,126 140,110 182,110 L240,110 C280,110 302,126 302,162 L302,256 C302,286 280,298 242,298 L178,298 C140,298 116,286 116,256 Z" />
-        </clipPath>
-        <clipPath id={`${idPrefix}-left-half`}>
-          <path d={leftHalfClip} />
-        </clipPath>
-        <clipPath id={`${idPrefix}-right-half`}>
-          <path d={rightHalfClip} />
-        </clipPath>
-        <clipPath id={`${idPrefix}-hood-clip`}>
-          <path d="M36,386 C54,322 72,262 84,186 C96,110 128,46 212,46 C286,46 318,112 329,188 C340,264 360,322 380,386 Z" />
-        </clipPath>
-        {/* Oversized cartoon right eye shape clipped cleanly into cheek */}
-        <clipPath id={`${idPrefix}-eye-clip`}>
-          <path d="M214,162 C232,150 260,148 272,156 C280,174 278,194 258,203 C238,211 218,202 214,180 Z" />
-        </clipPath>
+          {/* Clip paths */}
+          <clipPath id={`${idPrefix}-head-clip`}>
+            <path d="M116,162 C116,126 140,110 182,110 L240,110 C280,110 302,126 302,162 L302,256 C302,286 280,298 242,298 L178,298 C140,298 116,286 116,256 Z" />
+          </clipPath>
+          <clipPath id={`${idPrefix}-left-half`}>
+            <path d={leftHalfClip} />
+          </clipPath>
+          <clipPath id={`${idPrefix}-right-half`}>
+            <path d={rightHalfClip} />
+          </clipPath>
+          <clipPath id={`${idPrefix}-hood-clip`}>
+            <path d="M36,386 C54,322 72,262 84,186 C96,110 128,46 212,46 C286,46 318,112 329,188 C340,264 360,322 380,386 Z" />
+          </clipPath>
+          {/* Oversized cartoon right eye shape clipped cleanly into cheek */}
+          <clipPath id={`${idPrefix}-eye-clip`}>
+            <path d="M214,162 C232,150 260,148 272,156 C280,174 278,194 258,203 C238,211 218,202 214,180 Z" />
+          </clipPath>
 
-        {/* Glowing neon green eye bloom */}
-        <filter id={`${idPrefix}-green-glow`} x="-90%" y="-90%" width="280%" height="280%">
-          <feGaussianBlur stdDeviation={8 * glowIntensity} result="b1" />
-          <feGaussianBlur stdDeviation={3 * glowIntensity} result="b2" />
-          <feMerge>
-            <feMergeNode in="b1" />
-            <feMergeNode in="b2" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id={`${idPrefix}-blur`} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="6.5" />
-        </filter>
-        <filter id={`${idPrefix}-rim-blur`} x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="3" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
+          {/* Glowing neon green eye bloom */}
+          <filter id={`${idPrefix}-green-glow`} x="-90%" y="-90%" width="280%" height="280%">
+            <feGaussianBlur stdDeviation={8 * glowIntensity} result="b1" />
+            <feGaussianBlur stdDeviation={3 * glowIntensity} result="b2" />
+            <feMerge>
+              <feMergeNode in="b1" />
+              <feMergeNode in="b2" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id={`${idPrefix}-blur`} x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="6.5" />
+          </filter>
+          <filter id={`${idPrefix}-rim-blur`} x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="3" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          {silhouetteMode && (
+            <filter id={`${idPrefix}-doom-sil`} x="-10%" y="-10%" width="120%" height="120%">
+              <feColorMatrix
+                type="matrix"
+                values="0.1 0 0 0 0.02  0 0.13 0 0 0.03  0 0 0.16 0 0.05  0 0 0 1 0"
+                result="dark"
+              />
+              <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#5BFF8A" floodOpacity="0.52" />
+            </filter>
+          )}
+        </defs>
+      )}
 
       {/* ==================== TEXTURED BURNING DOOMSTADT BACKGROUND ==================== */}
-      <DoomstadtBackdrop idPrefix={`${idPrefix}-bg`} animate={animate} />
+      {showBackdrop && (
+        <DoomstadtBackdrop idPrefix={`${idPrefix}-bg`} animate={animate} hideVectorFire={hideVectorFire} />
+      )}
 
       {/* ==================== DOCTOR DOOM (HERO FOREGROUND) ==================== */}
+      {showForeground && (
       <g className={animate ? "anim-breathe" : undefined} style={pivot(214, 386)}>
+        <g filter={silhouetteMode ? `url(#${idPrefix}-doom-sil)` : undefined}>
         {/* Outer Hood & Cape Silhouette (clipped for silky rim blending!) */}
         <g clipPath={`url(#${idPrefix}-hood-clip)`}>
           <rect x="30" y="40" width="368" height="352" fill={`url(#${idPrefix}-hood-fill)`} />
@@ -434,10 +460,36 @@ export const DrDoomScene: React.FC<DrDoomSceneProps> = ({
 
         {/* Subtle center seam beneath strap */}
         <line x1="214" y1="350" x2="214" y2="386" stroke="#0E1E19" strokeWidth="2.4" opacity="0.62" />
+        </g>
+
+        {/* Blazing Luminous Emerald Eyes & Firelight Hood Rim preserved over Silhouette */}
+        {silhouetteMode && (
+          <g pointerEvents="none">
+            <path
+              d="M212,46 C286,46 318,112 329,188 C340,264 360,322 380,386"
+              fill="none"
+              stroke="#FFCB57"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              opacity="0.9"
+            />
+            <g transform="translate(181, 176) rotate(25)" filter={`url(#${idPrefix}-green-glow)`}>
+              <rect x="-32" y="-10.5" width="64" height="21" rx="5" fill="#46FF6E" />
+              <rect x="-26" y="-5.5" width="52" height="11" rx="3" fill="#FFFFF6" />
+            </g>
+            {showMaskRight && (
+              <g transform="translate(245, 176) rotate(-25)" filter={`url(#${idPrefix}-green-glow)`}>
+                <rect x="-32" y="-10.5" width="64" height="21" rx="5" fill="#46FF6E" />
+                <rect x="-26" y="-5.5" width="52" height="11" rx="3" fill="#FFFFF6" />
+              </g>
+            )}
+          </g>
+        )}
       </g>
+      )}
 
       {/* ==================== OPTIONAL "BROKEN" THUMBNAIL OVERLAY ==================== */}
-      {showBrokenOverlay && (
+      {showForeground && showBrokenOverlay && (
         <g>
           <text
             x="509"

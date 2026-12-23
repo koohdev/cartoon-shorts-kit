@@ -132,3 +132,43 @@ export async function downloadSceneAsPng(
   ctx.drawImage(charImg, Math.round(width * 0.015), height - charH + 14, charW, charH);
   triggerCanvasDownload(canvas, fileName);
 }
+
+/** Composite 3-layer stage PNG: SVG backdrop + live GLSL WebGL canvas + foreground SVG */
+export async function downloadCompositeStageAsPng(
+  backdropSvg: SVGSVGElement,
+  fireCanvas: HTMLCanvasElement | null,
+  foregroundSvg: SVGSVGElement,
+  fileName: string,
+  shaderFirst = false
+) {
+  const { w, h } = getSvgAspect(backdropSvg);
+  const targetH = 1440;
+  const width = Math.round((w / h) * targetH);
+  const height = targetH;
+
+  const [bgImg, fgImg] = await Promise.all([
+    loadSvgImage(backdropSvg, width, height),
+    loadSvgImage(foregroundSvg, width, height),
+  ]);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  if (shaderFirst) {
+    if (fireCanvas && fireCanvas.width > 0 && fireCanvas.height > 0) {
+      ctx.drawImage(fireCanvas, 0, 0, width, height);
+    }
+    ctx.drawImage(bgImg, 0, 0, width, height);
+  } else {
+    ctx.drawImage(bgImg, 0, 0, width, height);
+    if (fireCanvas && fireCanvas.width > 0 && fireCanvas.height > 0) {
+      ctx.drawImage(fireCanvas, 0, 0, width, height);
+    }
+  }
+  ctx.drawImage(fgImg, 0, 0, width, height);
+  triggerCanvasDownload(canvas, fileName);
+}
+
