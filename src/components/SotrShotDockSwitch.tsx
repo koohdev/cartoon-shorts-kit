@@ -11,6 +11,11 @@ import { type Shot9Settings } from "../logic/sotrShot9State";
 import { type Shot10Settings } from "../logic/sotrShot10State";
 import { type Shot11Settings } from "../logic/sotrShot11State";
 import { type Shot12Settings } from "../logic/sotrShot12State";
+import { type Shot16Settings } from "../logic/sotrShot16State";
+import { type Shot17Settings } from "../logic/sotrShot17State";
+import { type Shot18Settings } from "../logic/sotrShot18State";
+import { type Shot19Settings } from "../logic/sotrShot19State";
+import { type Shot20Settings } from "../logic/sotrShot20State";
 import { type SotrShotTag } from "../library/sotrPropRegistry";
 import { HaymitchDockPanels } from "./HaymitchDockPanels";
 import { SotrShot2Dock } from "./SotrShot2Dock";
@@ -24,6 +29,11 @@ import { SotrShot9Dock } from "./SotrShot9Dock";
 import { SotrShot10Dock } from "./SotrShot10Dock";
 import { SotrShot11Dock } from "./SotrShot11Dock";
 import { SotrShot12Dock } from "./SotrShot12Dock";
+import { SotrShot16Dock } from "./SotrShot16Dock";
+import { SotrShot17Dock } from "./SotrShot17Dock";
+import { SotrShot18Dock } from "./SotrShot18Dock";
+import { SotrShot19Dock } from "./SotrShot19Dock";
+import { SotrShot20Dock } from "./SotrShot20Dock";
 
 interface SotrShotDockSwitchProps {
   activeShot: SotrShotTag;
@@ -40,6 +50,11 @@ interface SotrShotDockSwitchProps {
   shot10: Shot10Settings;
   shot11: Shot11Settings;
   shot12: Shot12Settings;
+  shot16: Shot16Settings;
+  shot17: Shot17Settings;
+  shot18: Shot18Settings;
+  shot19: Shot19Settings;
+  shot20: Shot20Settings;
   onUpdateHaymitch: (patch: Partial<HaymitchShot1Settings>) => void;
   setShot2: React.Dispatch<React.SetStateAction<Shot2Settings>>;
   setShot3: React.Dispatch<React.SetStateAction<Shot3Settings>>;
@@ -52,6 +67,11 @@ interface SotrShotDockSwitchProps {
   setShot10: React.Dispatch<React.SetStateAction<Shot10Settings>>;
   setShot11: React.Dispatch<React.SetStateAction<Shot11Settings>>;
   setShot12: React.Dispatch<React.SetStateAction<Shot12Settings>>;
+  setShot16: React.Dispatch<React.SetStateAction<Shot16Settings>>;
+  setShot17: React.Dispatch<React.SetStateAction<Shot17Settings>>;
+  setShot18: React.Dispatch<React.SetStateAction<Shot18Settings>>;
+  setShot19: React.Dispatch<React.SetStateAction<Shot19Settings>>;
+  setShot20: React.Dispatch<React.SetStateAction<Shot20Settings>>;
 }
 
 /**
@@ -73,6 +93,11 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
   shot10,
   shot11,
   shot12,
+  shot16,
+  shot17,
+  shot18,
+  shot19,
+  shot20,
   onUpdateHaymitch,
   setShot2,
   setShot3,
@@ -85,6 +110,11 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
   setShot10,
   setShot11,
   setShot12,
+  setShot16,
+  setShot17,
+  setShot18,
+  setShot19,
+  setShot20,
 }) => {
   switch (activeShot) {
     case "shot1":
@@ -117,5 +147,15 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
       return <SotrShot11Dock tab={activeTab} settings={shot11} onUpdate={(p) => setShot11((prev) => ({ ...prev, ...p }))} />;
     case "shot12":
       return <SotrShot12Dock tab={activeTab} settings={shot12} onUpdate={(p) => setShot12((prev) => ({ ...prev, ...p }))} />;
+    case "shot16":
+      return <SotrShot16Dock tab={activeTab} settings={shot16} onUpdate={(p) => setShot16((prev) => ({ ...prev, ...p }))} />;
+    case "shot17":
+      return <SotrShot17Dock tab={activeTab} settings={shot17} onUpdate={(p) => setShot17((prev) => ({ ...prev, ...p }))} />;
+    case "shot18":
+      return <SotrShot18Dock settings={shot18} onUpdate={(p) => setShot18((prev) => ({ ...prev, ...p }))} />;
+    case "shot19":
+      return <SotrShot19Dock settings={shot19} onUpdate={(p) => setShot19((prev) => ({ ...prev, ...p }))} />;
+    case "shot20":
+      return <SotrShot20Dock settings={shot20} onUpdate={(p) => setShot20((prev) => ({ ...prev, ...p }))} />;
   }
 };

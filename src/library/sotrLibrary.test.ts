@@ -92,3 +92,66 @@ test("sotrShot12Library.json registers all 7 standalone Shot 12 assets with meta
     assert.ok(item.tags.length >= 4);
   }
 });
+
+test("sotrShot16Library.json registers all 8 standalone Shot 16 assets with metadata", () => {
+  const shot16Items = sotrPropRegistry.getByShot("shot16");
+  assert.equal(shot16Items.length, 8);
+  for (const id of [
+    "sotr_lenore_dove",
+    "sotr_covey_cousin_guitar",
+    "sotr_red_accordion",
+    "sotr_acoustic_guitar",
+    "sotr_covey_ribbons",
+    "sotr_porch_rocking_chair",
+    "sotr_porch_lantern",
+    "sotr_covey_wildflowers",
+  ]) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 16 library asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.equal(typeof item.defaultScale, "number");
+    assert.ok(item.tags.length >= 4);
+  }
+});
+
+test("sotrShot17Library.json registers all 5 Shot 17 assets (including reused Lenore Dove)", () => {
+  const shot17Items = sotrPropRegistry.getByShot("shot17");
+  assert.equal(shot17Items.length, 5);
+  for (const id of [
+    "sotr_lenore_dove",
+    "sotr_gumdrop_paper_bag",
+    "sotr_haymitch_lenore_handoff",
+    "sotr_seam_street_houses",
+    "sotr_reaping_dust_fx",
+  ]) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 17 library asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.equal(typeof item.defaultScale, "number");
+    assert.ok(item.tags.length >= 4);
+  }
+});
+
+test("sotrShot18-20 libraries register standalone assets with metadata", () => {
+  assert.equal(sotrPropRegistry.getByShot("shot18").length, 4);
+  assert.equal(sotrPropRegistry.getByShot("shot19").length, 3);
+  assert.equal(sotrPropRegistry.getByShot("shot20").length, 3);
+  for (const id of [
+    "sotr_drusilla_sickle",
+    "sotr_vintage_broadcast_cam",
+    "sotr_vintage_chrome_mic",
+    "sotr_reaping_lectern",
+    "sotr_louella_mccoy",
+    "sotr_maysilee_donner",
+    "sotr_merrilee_donner",
+    "sotr_wyatt_callow",
+    "sotr_woodbine_chance",
+    "sotr_hemp_rope_barrier",
+  ]) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing library asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.ok(item.tags.length >= 4);
+  }
+});
+

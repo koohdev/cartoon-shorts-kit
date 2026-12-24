@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "sotr_wyatt_callow",
+      "label": "Wyatt Callow",
+      "category": "character",
+      "shots": ["shot20"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot20Cast.ts#WYATT_CALLOW_RIG_DEF",
+      "defaultScale": 1.32,
+      "reusedFrom": null,
+      "description": "Broad-shouldered eighteen-year-old Seam boy Wyatt Callow marching grimly toward the timber stage steps.",
+      "tags": ["wyatt", "tribute", "seam", "reaping", "boys", "50th"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_woodbine_chance",
+      "label": "Woodbine Chance",
+      "category": "character",
+      "shots": ["shot20"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot20Cast.ts#WOODBINE_CHANCE_RIG_DEF",
+      "defaultScale": 1.32,
+      "reusedFrom": null,
+      "description": "Wiry wide-eyed boy Woodbine Chance isolated before a narrow shadowed side alley.",
+      "tags": ["woodbine", "tribute", "seam", "alley", "reaping", "50th"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_hemp_rope_barrier",
+      "label": "Hemp Rope Barrier",
+      "category": "prop",
+      "shots": ["shot20"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot20AlleyProps.tsx#HempRopeBarrierProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Thick sagging braided hemp rope barrier wrapped around weathered wooden stanchion posts.",
+      "tags": ["rope", "barrier", "stanchion", "reaping", "hemp"],
+      "previewBg": "district"
+    }
+  ]
+}

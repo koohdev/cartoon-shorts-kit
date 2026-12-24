@@ -46,18 +46,23 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
     { id: "shot10", label: "S10 · Wake", shortLabel: "S10", testId: "sotr-nav-shot10" },
     { id: "shot11", label: "S11 · Hearth", shortLabel: "S11", testId: "sotr-nav-shot11" },
     { id: "shot12", label: "S12 · Mine", shortLabel: "S12", testId: "sotr-nav-shot12" },
+    { id: "shot16", label: "S16 · Covey", shortLabel: "S16", testId: "sotr-nav-shot16" },
+    { id: "shot17", label: "S17 · Street", shortLabel: "S17", testId: "sotr-nav-shot17" },
+    { id: "shot18", label: "S18 · Drusilla", shortLabel: "S18", testId: "sotr-nav-shot18" },
+    { id: "shot19", label: "S19 · Louella & Maysilee", shortLabel: "S19", testId: "sotr-nav-shot19" },
+    { id: "shot20", label: "S20 · Wyatt & Woodbine", shortLabel: "S20", testId: "sotr-nav-shot20" },
     {
       id: "library",
       label: `Library (${sotrPropRegistry.getAll().length})`,
-      shortLabel: "Lib",
+      shortLabel: `Lib (${sotrPropRegistry.getAll().length})`,
       testId: "sotr-nav-library",
     },
   ];
 
   return (
     <header className="relative z-30 w-full shrink-0 border-b border-white/[0.08] bg-[#101421]">
-      <div className="mx-auto flex h-13 max-w-[1440px] items-center justify-between gap-2.5 px-3 sm:px-6">
-        <div className="flex items-center gap-2.5 shrink-0">
+      <div className="mx-auto flex h-13 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onBackToMainStudio}
@@ -68,31 +73,39 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Studio</span>
           </button>
-          <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[#F6F2E9] whitespace-nowrap">
+          <span className="font-display text-sm font-bold tracking-tight text-[#F6F2E9] whitespace-nowrap">
             50th Studio
           </span>
         </div>
 
         <nav
           aria-label="Shots and prop library"
-          className="flex min-w-0 items-center gap-2 sm:gap-2.5 lg:gap-3 overflow-x-auto no-scrollbar"
+          className="flex min-w-0 items-center gap-1.5 sm:gap-2 lg:gap-2.5 overflow-x-auto no-scrollbar"
         >
           {navItems.map((item) => {
             const active = activeShot === item.id;
+            const isHeroShot =
+              item.id === "shot16" ||
+              item.id === "shot17" ||
+              item.id === "shot18" ||
+              item.id === "shot19" ||
+              item.id === "shot20" ||
+              item.id === "library";
             return (
               <button
                 key={item.id}
                 type="button"
+                title={item.label}
+                aria-label={item.label}
                 onClick={() => onSelectShot(item.id)}
                 aria-current={active ? "page" : undefined}
                 data-testid={item.testId}
-                className={`relative inline-flex h-13 items-center gap-1 px-0.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                  active ? "text-[#FAF5E8]" : "text-[#8B97B4] hover:text-[#E2E8F5]"
+                className={`relative inline-flex h-13 items-center gap-1 px-1 text-[11.5px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  active ? "text-[#FAF5E8]" : isHeroShot ? "text-[#C5CFDF] hover:text-white" : "text-[#8B97B4] hover:text-[#E2E8F5]"
                 }`}
               >
                 {item.id === "library" && <Library className="h-3.5 w-3.5" aria-hidden="true" />}
-                <span className="hidden sm:inline">{item.label}</span>
-                <span className="sm:hidden">{item.shortLabel}</span>
+                <span>{item.shortLabel}</span>
                 {active && (
                   <span
                     aria-hidden="true"

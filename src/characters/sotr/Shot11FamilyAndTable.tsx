@@ -259,14 +259,14 @@ export const Shot11FamilyAndTable: React.FC<Shot11FamilyAndTableProps> = ({
             />
           </g>
 
-          {/* Waved warm golden birthday biscuit anchored directly inside Sid's raised palm */}
+          {/* Waved warm golden birthday biscuit scaled proportionally to Sid's raised palm */}
           <g
             pointerEvents="none"
-            transform={`translate(${biscuitHandX.toFixed(1)}, ${biscuitHandY.toFixed(1)})`}
+            transform={`translate(${biscuitHandX.toFixed(1)}, ${(biscuitHandY + 1).toFixed(1)})`}
           >
             <BirthdayBiscuitProp
               idPrefix={`${idPrefix}-sid-biscuit`}
-              scale={0.95}
+              scale={0.52}
               rotateDeg={frame.sidBiscuitWaveDeg}
               showSteam={!silhouetteMode}
             />
@@ -322,10 +322,10 @@ export const Shot11FamilyAndTable: React.FC<Shot11FamilyAndTableProps> = ({
         {/* Small wooden plate with spare birthday biscuits */}
         <g transform="translate(426, 318)">
           <ellipse cx="0" cy="3" rx="20" ry="5.5" fill="#8C623D" stroke="#301C0E" strokeWidth="1.1" />
-          <g transform="translate(-5, -2) scale(0.76)">
+          <g transform="translate(-5, -1.5) scale(0.56)">
             <BirthdayBiscuitProp idPrefix={`${idPrefix}-plate-b1`} showSteam={false} />
           </g>
-          <g transform="translate(8, -1) scale(0.68)">
+          <g transform="translate(8, -0.5) scale(0.48)">
             <BirthdayBiscuitProp idPrefix={`${idPrefix}-plate-b2`} showSteam={false} />
           </g>
         </g>

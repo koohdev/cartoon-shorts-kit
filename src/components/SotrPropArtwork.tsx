@@ -13,14 +13,7 @@ import { SILKA_SHARP_RIG_DEF, YOUNG_HAYMITCH_RIG_DEF } from "../characters/sotr/
 import { DISTRICT_12_NPC_DEFS } from "../characters/sotr/sotrDistrictNpcs";
 import { CAPITOL_NPC_DEFS } from "../characters/system/npcRoster";
 import { CharacterRig, NEUTRAL_CUTOUT_FRAME } from "../characters/system";
-import { renderShot5PreviewArtwork } from "./SotrShot5PreviewArtwork";
-import { renderShot6PreviewArtwork } from "./SotrShot6PreviewArtwork";
-import { renderShot7PreviewArtwork } from "./SotrShot7PreviewArtwork";
-import { renderShot8PreviewArtwork } from "./SotrShot8PreviewArtwork";
-import { renderShot9PreviewArtwork } from "./SotrShot9PreviewArtwork";
-import { renderShot11PreviewArtwork } from "./SotrShot11PreviewArtwork";
-import { renderShot12PreviewArtwork } from "./SotrShot12PreviewArtwork";
-import { renderShot10PreviewArtwork } from "./SotrShot10PreviewArtwork";
+import { renderExtendedShotPreview } from "./SotrExtendedPreviews";
 
 /**
  * Renders any registered `sotrLibrary.json` asset individually centered in a 240x180
@@ -31,22 +24,8 @@ export const SotrPropArtwork: React.FC<{ itemId: string; idPrefix?: string; tick
   idPrefix = "preview",
   tick = 0,
 }) => {
-  const shot5Preview = renderShot5PreviewArtwork(itemId, idPrefix);
-  if (shot5Preview) return shot5Preview;
-  const shot6Preview = renderShot6PreviewArtwork(itemId, idPrefix);
-  if (shot6Preview) return shot6Preview;
-  const shot7Preview = renderShot7PreviewArtwork(itemId, idPrefix);
-  if (shot7Preview) return shot7Preview;
-  const shot8Preview = renderShot8PreviewArtwork(itemId, idPrefix);
-  if (shot8Preview) return shot8Preview;
-  const shot9Preview = renderShot9PreviewArtwork(itemId, idPrefix);
-  if (shot9Preview) return shot9Preview;
-  const shot11Preview = renderShot11PreviewArtwork(itemId, idPrefix);
-  if (shot11Preview) return shot11Preview;
-  const shot12Preview = renderShot12PreviewArtwork(itemId, idPrefix);
-  if (shot12Preview) return shot12Preview;
-  const shot10Preview = renderShot10PreviewArtwork(itemId, idPrefix);
-  if (shot10Preview) return shot10Preview;
+  const extendedPreview = renderExtendedShotPreview(itemId, idPrefix);
+  if (extendedPreview) return extendedPreview;
 
   switch (itemId) {
     case "sotr_arena_axe":

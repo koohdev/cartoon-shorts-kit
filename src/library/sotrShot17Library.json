@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "sotr_gumdrop_paper_bag",
+      "label": "Paper Bag of Gumdrops",
+      "category": "prop",
+      "shots": ["shot17"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot17StreetProps.tsx#GumdropBagProp",
+      "defaultScale": 1.18,
+      "reusedFrom": null,
+      "description": "Crinkled brown kraft paper bag overflowing with sugar-dusted jewel-toned gumdrops passed quietly from Haymitch to Lenore Dove.",
+      "tags": ["gumdrops", "paper-bag", "gift", "lenore-dove", "haymitch", "prop"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_haymitch_lenore_handoff",
+      "label": "Haymitch & Lenore Handoff",
+      "category": "character",
+      "shots": ["shot17"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/Shot17CrowdAndHeroes.tsx#Shot17CrowdAndHeroes",
+      "defaultScale": 1.02,
+      "reusedFrom": "YOUNG_HAYMITCH_HOME_RIG_DEF + LENORE_DOVE_RIG_DEF",
+      "description": "Bittersweet central duo walking quietly to the reaping square as Haymitch slips colorful gumdrops into Lenore Dove's palm.",
+      "tags": ["haymitch", "lenore-dove", "handoff", "gumdrops", "reaping", "rigged"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_seam_street_houses",
+      "label": "2.5D Seam Street House",
+      "category": "object",
+      "shots": ["shot17"],
+      "layer": "back",
+      "modulePath": "src/characters/sotr/Shot17SeamStreetBackdrop.tsx#Shot17SeamStreetBackdrop",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Perspective-angled District 12 clapboard house with receding side wall, closed shutters, brick chimney, and silhouetted watching elder behind paned glass.",
+      "tags": ["house", "seam", "street", "2.5d", "shutters", "elder"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_reaping_dust_fx",
+      "label": "Overcast Road Dust FX",
+      "category": "fx",
+      "shots": ["shot17"],
+      "layer": "foreground",
+      "modulePath": "src/shaders/sotrShot17Glsl.ts#SHOT17_OVERCAST_DUST_FRAG",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Custom GLSL shader adding darkening overcast storm clouds, drifting fine grey road dust along marching boots, and subtle focus vignette.",
+      "tags": ["glsl", "shader", "dust", "overcast", "street", "fx"],
+      "previewBg": "district"
+    }
+  ]
+}

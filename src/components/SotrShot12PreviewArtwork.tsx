@@ -47,8 +47,8 @@ export function renderShot12PreviewArtwork(
               leftArmAngleDelta: 16,
             }}
           />
-          <g transform="scale(1.06) rotate(6) translate(0, -59) rotate(-4) translate(0, -22)">
-            <MinerHelmetProp idPrefix={`${idPrefix}-s12-hel-r`} scale={1.06} />
+          <g transform="scale(1.06) rotate(6) translate(0, -59) rotate(-4) translate(0, -37)">
+            <MinerHelmetProp idPrefix={`${idPrefix}-s12-hel-r`} scale={0.96} />
           </g>
         </g>
       );
@@ -80,10 +80,10 @@ export function renderShot12PreviewArtwork(
               rightArmAngleDelta: 22,
             }}
           />
-          <g transform="scale(1.02) rotate(-10) translate(0, -59) rotate(14) translate(0, -22)">
+          <g transform="scale(1.02) rotate(-10) translate(0, -59) rotate(14) translate(0, -37)">
             <MinerHelmetProp
               idPrefix={`${idPrefix}-s12-hel-i`}
-              scale={1.06}
+              scale={0.95}
               lampOn={false}
             />
           </g>
@@ -140,12 +140,12 @@ export function renderShot12PreviewArtwork(
           <path d="M-38,38 Q-44,0 -18,-18 Q-10,6 2,-26 Q22,-2 26,18 Q40,8 36,38 Z" fill="#FF5A14" />
           <path d="M-22,38 Q-24,14 -6,-4 Q4,12 16,-8 Q24,18 22,38 Z" fill="#FFB838" />
           <path d="M-10,38 Q-8,22 0,10 Q8,22 10,38 Z" fill="#FFF0A8" />
-          {/* Flying burning wood splinters */}
-          <rect x="-54" y="-12" width="22" height="4" rx="1" fill="#24140D" stroke="#FF7B24" strokeWidth="1" transform="rotate(-22 -43 -10)" />
-          <rect x="34" y="-24" width="20" height="3.8" rx="1" fill="#24140D" stroke="#FF7B24" strokeWidth="1" transform="rotate(18 44 -22)" />
-          <circle cx="-30" cy="-34" r="2.6" fill="#FFD966" />
-          <circle cx="44" cy="-2" r="2.2" fill="#FF8C36" />
-          <circle cx="14" cy="-48" r="2.0" fill="#FFE88C" />
+          {/* Atmospheric floating warm dust motes & subtle charred ash flakes */}
+          <circle cx="-34" cy="-26" r="1.8" fill="#F7E2BC" opacity="0.65" />
+          <circle cx="42" cy="-12" r="1.5" fill="#E8C38C" opacity="0.58" />
+          <circle cx="16" cy="-44" r="1.6" fill="#F7E2BC" opacity="0.52" />
+          <ellipse cx="-48" cy="-8" rx="3.4" ry="1.6" fill="#161110" opacity="0.72" />
+          <ellipse cx="38" cy="14" rx="3.0" ry="1.4" fill="#161110" opacity="0.68" />
         </g>
       );
 

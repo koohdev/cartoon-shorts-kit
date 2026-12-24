@@ -34,7 +34,10 @@ test("shot12Controller drives spinning wheel, swinging bell, rescue drag, and sm
   assert.ok(f2.wheelDeg > f1.wheelDeg);
   assert.ok(f2.smokePhase > f1.smokePhase && f1.smokePhase > f0.smokePhase);
   assert.ok(f2.splinterPhase > f1.splinterPhase);
+  assert.ok(f2.dustPhase > f1.dustPhase && f1.dustPhase > f0.dustPhase);
   assert.ok(f2.familyRunPhase > f1.familyRunPhase);
+  assert.ok(f2.runPhaseA > f1.runPhaseA && f1.runPhaseA > f0.runPhaseA);
+  assert.ok(f2.runPhaseInj > f1.runPhaseInj && f2.runPhaseB > f1.runPhaseB);
 
   // Rescue miners drag injured teammate forward cleanly
   assert.ok(f2.rescueOffsetX > f1.rescueOffsetX && f1.rescueOffsetX >= f0.rescueOffsetX);

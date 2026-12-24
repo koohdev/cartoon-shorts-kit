@@ -12,6 +12,11 @@ import { type HaymitchShot9StageHandle } from "../characters/sotr/HaymitchShot9S
 import { type HaymitchShot10StageHandle } from "../characters/sotr/HaymitchShot10Stage";
 import { type HaymitchShot11StageHandle } from "../characters/sotr/HaymitchShot11Stage";
 import { type HaymitchShot12StageHandle } from "../characters/sotr/HaymitchShot12Stage";
+import { type HaymitchShot16StageHandle } from "../characters/sotr/HaymitchShot16Stage";
+import { type HaymitchShot17StageHandle } from "../characters/sotr/HaymitchShot17Stage";
+import { type HaymitchShot18StageHandle } from "../characters/sotr/HaymitchShot18Stage";
+import { type HaymitchShot19StageHandle } from "../characters/sotr/HaymitchShot19Stage";
+import { type HaymitchShot20StageHandle } from "../characters/sotr/HaymitchShot20Stage";
 import { type SotrShotTag } from "../library/sotrPropRegistry";
 import { type HaymitchShot1Settings } from "../logic/haymitchShot1State";
 import { DEFAULT_SHOT2_SETTINGS, shot2Controller, type Shot2Settings } from "../logic/sotrShot2State";
@@ -25,6 +30,11 @@ import { DEFAULT_SHOT9_SETTINGS, shot9Controller, type Shot9Settings } from "../
 import { DEFAULT_SHOT10_SETTINGS, shot10Controller, type Shot10Settings } from "../logic/sotrShot10State";
 import { DEFAULT_SHOT11_SETTINGS, shot11Controller, type Shot11Settings } from "../logic/sotrShot11State";
 import { DEFAULT_SHOT12_SETTINGS, shot12Controller, type Shot12Settings } from "../logic/sotrShot12State";
+import { DEFAULT_SHOT16_SETTINGS, shot16Controller, type Shot16Settings } from "../logic/sotrShot16State";
+import { DEFAULT_SHOT17_SETTINGS, shot17Controller, type Shot17Settings } from "../logic/sotrShot17State";
+import { DEFAULT_SHOT18_SETTINGS, shot18Controller, type Shot18Settings } from "../logic/sotrShot18State";
+import { DEFAULT_SHOT19_SETTINGS, shot19Controller, type Shot19Settings } from "../logic/sotrShot19State";
+import { DEFAULT_SHOT20_SETTINGS, shot20Controller, type Shot20Settings } from "../logic/sotrShot20State";
 import { loadShotSettings, saveShotSettings, type SotrViewId } from "./sotrStudioHelpers";
 
 interface UseSotrShotStatesOptions {
@@ -84,6 +94,21 @@ export function useSotrShotStates({
   const [shot12, setShot12] = useState<Shot12Settings>(() =>
     loadShotSettings("sotr_shot12_v1", (r) => shot12Controller.sanitizeSettings(r))
   );
+  const [shot16, setShot16] = useState<Shot16Settings>(() =>
+    loadShotSettings("sotr_shot16_v1", (r) => shot16Controller.sanitizeSettings(r))
+  );
+  const [shot17, setShot17] = useState<Shot17Settings>(() =>
+    loadShotSettings("sotr_shot17_v1", (r) => shot17Controller.sanitizeSettings(r))
+  );
+  const [shot18, setShot18] = useState<Shot18Settings>(() =>
+    loadShotSettings("sotr_shot18_v1", (r) => shot18Controller.sanitizeSettings(r))
+  );
+  const [shot19, setShot19] = useState<Shot19Settings>(() =>
+    loadShotSettings("sotr_shot19_v1", (r) => shot19Controller.sanitizeSettings(r))
+  );
+  const [shot20, setShot20] = useState<Shot20Settings>(() =>
+    loadShotSettings("sotr_shot20_v1", (r) => shot20Controller.sanitizeSettings(r))
+  );
 
   const [shot0Playing, setShot0Playing] = useState(true);
   const [shot0Tick, setShot0Tick] = useState(0);
@@ -102,6 +127,11 @@ export function useSotrShotStates({
   const shot10Ref = useRef<HaymitchShot10StageHandle | null>(null);
   const shot11Ref = useRef<HaymitchShot11StageHandle | null>(null);
   const shot12Ref = useRef<HaymitchShot12StageHandle | null>(null);
+  const shot16Ref = useRef<HaymitchShot16StageHandle | null>(null);
+  const shot17Ref = useRef<HaymitchShot17StageHandle | null>(null);
+  const shot18Ref = useRef<HaymitchShot18StageHandle | null>(null);
+  const shot19Ref = useRef<HaymitchShot19StageHandle | null>(null);
+  const shot20Ref = useRef<HaymitchShot20StageHandle | null>(null);
 
   useEffect(() => saveShotSettings("sotr_shot2_v1", shot2), [shot2]);
   useEffect(() => saveShotSettings("sotr_shot3_v1", shot3), [shot3]);
@@ -114,6 +144,11 @@ export function useSotrShotStates({
   useEffect(() => saveShotSettings("sotr_shot10_v1", shot10), [shot10]);
   useEffect(() => saveShotSettings("sotr_shot11_v1", shot11), [shot11]);
   useEffect(() => saveShotSettings("sotr_shot12_v1", shot12), [shot12]);
+  useEffect(() => saveShotSettings("sotr_shot16_v1", shot16), [shot16]);
+  useEffect(() => saveShotSettings("sotr_shot17_v1", shot17), [shot17]);
+  useEffect(() => saveShotSettings("sotr_shot18_v1", shot18), [shot18]);
+  useEffect(() => saveShotSettings("sotr_shot19_v1", shot19), [shot19]);
+  useEffect(() => saveShotSettings("sotr_shot20_v1", shot20), [shot20]);
 
   const isPlaying =
     activeShot === "shot0" ? shot0Playing
@@ -128,7 +163,12 @@ export function useSotrShotStates({
     : activeShot === "shot9" ? shot9.playing
     : activeShot === "shot10" ? shot10.playing
     : activeShot === "shot11" ? shot11.playing
-    : shot12.playing;
+    : activeShot === "shot12" ? shot12.playing
+    : activeShot === "shot16" ? shot16.playing
+    : activeShot === "shot17" ? shot17.playing
+    : activeShot === "shot18" ? shot18.playing
+    : activeShot === "shot19" ? shot19.playing
+    : shot20.playing;
 
   const activateShotForReel = (shot: SotrShotTag) => {
     setActiveShot(shot);
@@ -148,6 +188,11 @@ export function useSotrShotStates({
     else if (shot === "shot10") setShot10((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
     else if (shot === "shot11") setShot11((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
     else if (shot === "shot12") setShot12((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
+    else if (shot === "shot16") setShot16((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
+    else if (shot === "shot17") setShot17((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
+    else if (shot === "shot18") setShot18((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
+    else if (shot === "shot19") setShot19((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
+    else if (shot === "shot20") setShot20((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
   };
 
   const toggleActivePlay = () => {
@@ -164,6 +209,11 @@ export function useSotrShotStates({
     else if (activeShot === "shot10") setShot10((p) => ({ ...p, playing: !p.playing }));
     else if (activeShot === "shot11") setShot11((p) => ({ ...p, playing: !p.playing }));
     else if (activeShot === "shot12") setShot12((p) => ({ ...p, playing: !p.playing }));
+    else if (activeShot === "shot16") setShot16((p) => ({ ...p, playing: !p.playing }));
+    else if (activeShot === "shot17") setShot17((p) => ({ ...p, playing: !p.playing }));
+    else if (activeShot === "shot18") setShot18((p) => ({ ...p, playing: !p.playing }));
+    else if (activeShot === "shot19") setShot19((p) => ({ ...p, playing: !p.playing }));
+    else if (activeShot === "shot20") setShot20((p) => ({ ...p, playing: !p.playing }));
   };
 
   const resetActiveShot = () => {
@@ -183,6 +233,11 @@ export function useSotrShotStates({
     else if (activeShot === "shot10") setShot10({ ...DEFAULT_SHOT10_SETTINGS });
     else if (activeShot === "shot11") setShot11({ ...DEFAULT_SHOT11_SETTINGS });
     else if (activeShot === "shot12") setShot12({ ...DEFAULT_SHOT12_SETTINGS });
+    else if (activeShot === "shot16") setShot16({ ...DEFAULT_SHOT16_SETTINGS });
+    else if (activeShot === "shot17") setShot17({ ...DEFAULT_SHOT17_SETTINGS });
+    else if (activeShot === "shot18") setShot18({ ...DEFAULT_SHOT18_SETTINGS });
+    else if (activeShot === "shot19") setShot19({ ...DEFAULT_SHOT19_SETTINGS });
+    else if (activeShot === "shot20") setShot20({ ...DEFAULT_SHOT20_SETTINGS });
   };
 
   const exportActivePng = async (externalExporting: boolean) => {
@@ -202,6 +257,11 @@ export function useSotrShotStates({
       else if (activeShot === "shot10") await shot10Ref.current?.exportPng(`shot10-wake-${shot10.phaseMode}.png`);
       else if (activeShot === "shot11") await shot11Ref.current?.exportPng(`shot11-hearth-${shot11.phaseMode}.png`);
       else if (activeShot === "shot12") await shot12Ref.current?.exportPng(`shot12-mine-${shot12.phaseMode}.png`);
+      else if (activeShot === "shot16") await shot16Ref.current?.exportPng(`shot16-covey-${shot16.phaseMode}.png`);
+      else if (activeShot === "shot17") await shot17Ref.current?.exportPng(`shot17-street-${shot17.phaseMode}.png`);
+      else if (activeShot === "shot18") await shot18Ref.current?.exportPng(`shot18-drusilla-${shot18.phaseMode}.png`);
+      else if (activeShot === "shot19") await shot19Ref.current?.exportPng(`shot19-reaping-${shot19.phaseMode}.png`);
+      else if (activeShot === "shot20") await shot20Ref.current?.exportPng(`shot20-boys-${shot20.phaseMode}.png`);
     } finally {
       setLocalExporting(false);
     }
@@ -221,6 +281,11 @@ export function useSotrShotStates({
     else if (activeShot === "shot10") shot10Ref.current?.exportSvg(`shot10-wake-${shot10.phaseMode}.svg`);
     else if (activeShot === "shot11") shot11Ref.current?.exportSvg(`shot11-hearth-${shot11.phaseMode}.svg`);
     else if (activeShot === "shot12") shot12Ref.current?.exportSvg(`shot12-mine-${shot12.phaseMode}.svg`);
+    else if (activeShot === "shot16") shot16Ref.current?.exportSvg(`shot16-covey-${shot16.phaseMode}.svg`);
+    else if (activeShot === "shot17") shot17Ref.current?.exportSvg(`shot17-street-${shot17.phaseMode}.svg`);
+    else if (activeShot === "shot18") shot18Ref.current?.exportSvg(`shot18-drusilla-${shot18.phaseMode}.svg`);
+    else if (activeShot === "shot19") shot19Ref.current?.exportSvg(`shot19-reaping-${shot19.phaseMode}.svg`);
+    else if (activeShot === "shot20") shot20Ref.current?.exportSvg(`shot20-boys-${shot20.phaseMode}.svg`);
   };
 
   const toggleAllCaptions = (next: boolean) => {
@@ -236,6 +301,11 @@ export function useSotrShotStates({
     setShot10((p) => ({ ...p, showCaptions: next }));
     setShot11((p) => ({ ...p, showCaptions: next }));
     setShot12((p) => ({ ...p, showCaptions: next }));
+    setShot16((p) => ({ ...p, showCaptions: next }));
+    setShot17((p) => ({ ...p, showCaptions: next }));
+    setShot18((p) => ({ ...p, showCaptions: next }));
+    setShot19((p) => ({ ...p, showCaptions: next }));
+    setShot20((p) => ({ ...p, showCaptions: next }));
   };
 
   return {
@@ -250,8 +320,13 @@ export function useSotrShotStates({
     shot10, setShot10,
     shot11, setShot11,
     shot12, setShot12,
+    shot16, setShot16,
+    shot17, setShot17,
+    shot18, setShot18,
+    shot19, setShot19,
+    shot20, setShot20,
     shot0Playing, shot0Tick, shot0ResetKey,
-    shot0Ref, shot2Ref, shot3Ref, shot4Ref, shot5Ref, shot6Ref, shot7Ref, shot8Ref, shot9Ref, shot10Ref, shot11Ref, shot12Ref,
+    shot0Ref, shot2Ref, shot3Ref, shot4Ref, shot5Ref, shot6Ref, shot7Ref, shot8Ref, shot9Ref, shot10Ref, shot11Ref, shot12Ref, shot16Ref, shot17Ref, shot18Ref, shot19Ref, shot20Ref,
     localExporting,
     isPlaying,
     activateShotForReel,

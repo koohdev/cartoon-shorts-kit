@@ -11,7 +11,12 @@ export type ReelShotId =
   | "shot9"
   | "shot10"
   | "shot11"
-  | "shot12";
+  | "shot12"
+  | "shot16"
+  | "shot17"
+  | "shot18"
+  | "shot19"
+  | "shot20";
 
 export const SHOT_SEQUENCE: readonly ReelShotId[] = [
   "shot0",
@@ -27,6 +32,11 @@ export const SHOT_SEQUENCE: readonly ReelShotId[] = [
   "shot10",
   "shot11",
   "shot12",
+  "shot16",
+  "shot17",
+  "shot18",
+  "shot19",
+  "shot20",
 ];
 
 export const REEL_SHOT_DURATION_MS = 5000;
@@ -48,6 +58,11 @@ export const REEL_SHOT_DURATIONS_MS: Record<ReelShotId, number> = {
   shot10: 5000,
   shot11: 5000,
   shot12: 5000,
+  shot16: 5000,
+  shot17: 5000,
+  shot18: 5000,
+  shot19: 5000,
+  shot20: 5000,
 };
 
 export interface ReelStatus {

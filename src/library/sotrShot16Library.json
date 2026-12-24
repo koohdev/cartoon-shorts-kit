@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "id": "sotr_lenore_dove",
+      "label": "Lenore Dove Baird",
+      "category": "character",
+      "shots": ["shot16", "shot17"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot16Cast.ts#LENORE_DOVE_RIG_DEF",
+      "defaultScale": 1.04,
+      "reusedFrom": "Universal Doomstyle 2.5D CharacterRig (cashmere-waves + patchwork skirt overlay)",
+      "description": "Fierce, bright-spirited Covey musician in a flowing emerald-indigo patchwork dress pumping a worn red accordion on the wooden porch.",
+      "tags": ["lenore-dove", "covey", "patchwork", "accordion", "district-12", "rigged"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_covey_cousin_guitar",
+      "label": "Covey Cousin Guitarist",
+      "category": "character",
+      "shots": ["shot16"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/sotrShot16Cast.ts#COVEY_COUSIN_A_RIG_DEF",
+      "defaultScale": 0.86,
+      "reusedFrom": "Universal Doomstyle 2.5D CharacterRig (citizen-vest + finnick-waves)",
+      "description": "Smiling Covey musician strumming a sunburst acoustic guitar in rhythm beside Lenore Dove on the golden-hour wooden porch.",
+      "tags": ["covey", "cousin", "guitar", "musician", "porch", "rigged"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_red_accordion",
+      "label": "Worn Red Accordion",
+      "category": "prop",
+      "shots": ["shot16"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot16PorchProps.tsx#RedAccordionProp",
+      "defaultScale": 1.06,
+      "reusedFrom": null,
+      "description": "Worn crimson leather Covey accordion with brass corner plates, pearl bass buttons, piano treble keys, and smoothly expanding pleated bellows.",
+      "tags": ["accordion", "instrument", "covey", "music", "red", "prop"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_acoustic_guitar",
+      "label": "Sunburst Acoustic Guitar",
+      "category": "prop",
+      "shots": ["shot16"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot16PorchProps.tsx#AcousticGuitarProp",
+      "defaultScale": 0.84,
+      "reusedFrom": null,
+      "description": "Spruce folk guitar with mahogany neck, brass tuning pegs, tortoiseshell pickguard, rosette sound hole, and vibrating strum blur strings.",
+      "tags": ["guitar", "instrument", "covey", "music", "strings", "prop"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_covey_ribbons",
+      "label": "Hanging Covey Ribbons",
+      "category": "object",
+      "shots": ["shot16"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot16PorchProps.tsx#HangingRibbonsProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Colorful patchwork silk bunting ribbons in emerald, crimson, marigold, and indigo fluttering gently across the porch rafters and lens.",
+      "tags": ["ribbons", "bunting", "covey", "colorful", "porch", "object"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_porch_rocking_chair",
+      "label": "Wooden Porch Rocking Chair",
+      "category": "object",
+      "shots": ["shot16"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot16PorchProps.tsx#RockingChairProp",
+      "defaultScale": 0.96,
+      "reusedFrom": null,
+      "description": "Curved spindle oak porch rocking chair topped with a stitched patchwork cushion gently swaying in the golden breeze.",
+      "tags": ["chair", "rocker", "porch", "wood", "covey", "object"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_porch_lantern",
+      "label": "Brass Porch Lantern",
+      "category": "prop",
+      "shots": ["shot16"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot16PorchProps.tsx#PorchLanternProp",
+      "defaultScale": 1.1,
+      "reusedFrom": null,
+      "description": "Hanging brass cage porch lantern glowing warmly beneath the shingle eaves during the golden-hour Covey jam.",
+      "tags": ["lantern", "brass", "light", "porch", "warm", "prop"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_covey_wildflowers",
+      "label": "Dandelions & Wildflowers",
+      "category": "object",
+      "shots": ["shot16"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot16PorchProps.tsx#DandelionWildflowerCluster",
+      "defaultScale": 1.2,
+      "reusedFrom": null,
+      "description": "Swaying clusters of golden dandelions, white daisies, red poppies, and indigo blooms framing the Covey porch steps.",
+      "tags": ["wildflowers", "dandelions", "daisies", "foliage", "meadow", "object"],
+      "previewBg": "forest"
+    }
+  ]
+}

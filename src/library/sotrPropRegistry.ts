@@ -3,8 +3,13 @@ import sotrShot9LibraryData from "./sotrShot9Library.json";
 import sotrShot10LibraryData from "./sotrShot10Library.json";
 import sotrShot11LibraryData from "./sotrShot11Library.json";
 import sotrShot12LibraryData from "./sotrShot12Library.json";
+import sotrShot16LibraryData from "./sotrShot16Library.json";
+import sotrShot17LibraryData from "./sotrShot17Library.json";
+import sotrShot18LibraryData from "./sotrShot18Library.json";
+import sotrShot19LibraryData from "./sotrShot19Library.json";
+import sotrShot20LibraryData from "./sotrShot20Library.json";
 
-export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9" | "shot10" | "shot11" | "shot12";
+export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9" | "shot10" | "shot11" | "shot12" | "shot16" | "shot17" | "shot18" | "shot19" | "shot20";
 export type SotrItemCategory =
   | "character"
   | "creature"
@@ -54,6 +59,11 @@ export class SotrPropRegistry {
         ...((sotrShot10LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot11LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot12LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot16LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot17LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot18LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot19LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot20LibraryData as { items: SotrLibraryItem[] }).items),
       ],
     }
   ) {
@@ -128,6 +138,11 @@ export class SotrPropRegistry {
       shot10: this.getByShot("shot10").length,
       shot11: this.getByShot("shot11").length,
       shot12: this.getByShot("shot12").length,
+      shot16: this.getByShot("shot16").length,
+      shot17: this.getByShot("shot17").length,
+      shot18: this.getByShot("shot18").length,
+      shot19: this.getByShot("shot19").length,
+      shot20: this.getByShot("shot20").length,
     };
   }
 }

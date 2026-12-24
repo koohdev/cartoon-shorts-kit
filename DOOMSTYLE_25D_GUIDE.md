@@ -13,6 +13,7 @@ Any AI coding agent or engineer can use these Markdown specs to recreate the exa
 | **[`docs/CHARACTER_SYSTEM.md`](docs/CHARACTER_SYSTEM.md)** | Exact proportions, zero-gap head-to-collar lock math, relaxed idle arm calibration, `defineCharacter()` blueprint schema, 6 painterly SVG surface textures (`wool`, `fur`, `metal`, `chrome`, `leather`, `paper`), mount props (`cosmic-surfboard`), auras, variants, and the full **Silver Surfer** walkthrough. |
 | **[`docs/ANIMATION_SYSTEM.md`](docs/ANIMATION_SYSTEM.md)** | South Park stepped paper-cutout animation spec: hold-keyframe intervals, zero tweening, Hop-Waddle (hidden knees + sliding oval feet), pop mouths, Canadian split-head hinge, shoulder-only 2-pose snaps + hand swaps, and 1-frame `-100% X` flip turns. |
 | **[`docs/SCENE_AND_SILHOUETTE_SPEC.md`](docs/SCENE_AND_SILHOUETTE_SPEC.md)** | 5-plane 2.5D depth layout (`686x386` 16:9 stage), exact color palettes for **Cosmic Sea** (procedural Equirectangular HDRI + custom GLSL ocean + cartoon-kit sea swells), **End of Time**, **Winter Camp**, and **Doomstadt**, backlit 2.5D silhouette `<feColorMatrix>` recipes, and analog film grain (`FilmGrainOverlay`). |
+| **[`docs/ENV_25D_ROOM_AND_EXTERIOR_SPEC.md`](docs/ENV_25D_ROOM_AND_EXTERIOR_SPEC.md)** | **Mandatory standard for all new scenes**: 2.5D perspective room/house shells, recessed beveled windows, realistic exterior vistas, receding 2.5D mine shafts/tunnels, organic mud terrain, atmospheric dust motes (no confetti dots), headgear face clearance, running stride rules, and shot packing checklist. |
 
 ---
 

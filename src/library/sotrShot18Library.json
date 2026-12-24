@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "sotr_drusilla_sickle",
+      "label": "Drusilla Sickle",
+      "category": "character",
+      "shots": ["shot18"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot18Cast.ts#DRUSILLA_SICKLE_RIG_DEF",
+      "defaultScale": 1.32,
+      "reusedFrom": null,
+      "description": "Flamboyant scarlet-and-gold Capitol escort Drusilla Sickle wearing her feather fascinator hat.",
+      "tags": ["drusilla", "capitol", "escort", "reaping", "scarlet", "50th"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_vintage_broadcast_cam",
+      "label": "Vintage Broadcast Camera",
+      "category": "prop",
+      "shots": ["shot18"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot18StageProps.tsx#VintageBroadcastCamera",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Tripod-mounted Capitol film camera with twin spinning steel reels and glowing red tally light.",
+      "tags": ["camera", "broadcast", "capitol", "tripod", "reaping"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_vintage_chrome_mic",
+      "label": "Chrome Ribbon Microphone",
+      "category": "prop",
+      "shots": ["shot18"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot18StageProps.tsx#VintageChromeMicProp",
+      "defaultScale": 1.15,
+      "reusedFrom": null,
+      "description": "Gleaming vintage chrome ribbon microphone mounted on a brass yoke stand.",
+      "tags": ["microphone", "chrome", "stage", "reaping", "broadcast"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_reaping_lectern",
+      "label": "District 12 Reaping Lectern",
+      "category": "prop",
+      "shots": ["shot18"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot18StageProps.tsx#ReapingLecternProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Carved mahogany reaping lectern bearing the velvet sash and gold 50th Hunger Games emblem.",
+      "tags": ["lectern", "podium", "stage", "mahogany", "50th"],
+      "previewBg": "district"
+    }
+  ]
+}

@@ -71,7 +71,12 @@ export interface Shot12FrameState {
   // Monotonic atmospheric cycles
   familyRunPhase: number; // Seam families rushing uphill
   smokePhase: number; // thick black coal smoke billowing upward
-  splinterPhase: number; // flying burning wood splinters & swirling soot
+  splinterPhase: number; // subtle drifting charred ash flakes
+  dustPhase: number; // atmospheric fire-lit dust mote drift (matching Shot 10)
+  // Running gait kinematics (pure OOP, zero awkward jitter)
+  runPhaseA: number;
+  runPhaseInj: number;
+  runPhaseB: number;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -276,6 +281,10 @@ export class Shot12TimelineController {
       familyRunPhase: localTimeSec * 1.4,
       smokePhase: localTimeSec * (0.9 + smokeDensity * 0.35),
       splinterPhase: localTimeSec * 1.6,
+      dustPhase: localTimeSec * 1.15,
+      runPhaseA: localTimeSec * 2.15,
+      runPhaseInj: localTimeSec * 2.15 + 0.34,
+      runPhaseB: localTimeSec * 2.45 + 0.62,
     };
   }
 

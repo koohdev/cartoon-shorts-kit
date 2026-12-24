@@ -803,47 +803,24 @@ export function sanitizeStudioState(
   };
 }
 
-export function resolveInitialViewFromSearch(
-  search: string,
-  fallback: StudioViewId
-): StudioViewId {
+const SOTR_VIEW_ALIASES = new Set([
+  "shot1", "shot2", "shot3", "shot4", "square", "shot5", "archive", "shot6", "broadcast",
+  "shot11", "hearth", "abernathy", "sid", "shot12", "mine", "minefire", "shaft4",
+  "shot16", "covey", "porch", "lenore", "shot17", "gumdrops", "street",
+  "shot18", "drusilla", "stage", "shot19", "louella", "maysilee",
+  "shot20", "wyatt", "woodbine", "montage", "kitchen", "library", "haymitch", "suba", "sotr",
+]);
+
+export function resolveInitialViewFromSearch(search: string, fallback: StudioViewId): StudioViewId {
   try {
-    const params = new URLSearchParams(search);
-    const v = params.get("view")?.toLowerCase();
-    if (
-      v === "shot1" ||
-      v === "shot2" ||
-      v === "shot3" ||
-      v === "shot4" ||
-      v === "square" ||
-      v === "shot5" ||
-      v === "archive" ||
-      v === "shot6" ||
-      v === "broadcast" ||
-      v === "shot11" ||
-      v === "hearth" ||
-      v === "abernathy" ||
-      v === "sid" ||
-      v === "shot12" ||
-      v === "mine" ||
-      v === "minefire" ||
-      v === "shaft4" ||
-      v === "montage" ||
-      v === "kitchen" ||
-      v === "library" ||
-      v === "haymitch" ||
-      v === "suba" ||
-      v === "sotr"
-    )
-      return "haymitch";
+    const v = new URLSearchParams(search).get("view")?.toLowerCase() ?? "";
+    if (SOTR_VIEW_ALIASES.has(v)) return "haymitch";
     if (v === "sea" || v === "ocean" || v === "surfer") return "sea";
     if (v === "citadel" || v === "end" || v === "kang") return "citadel";
     if (v === "clock" || v === "arena" || v === "cornucopia" || v === "hunger") return "clock";
     if (v === "katniss" || v === "catchingfire" || v === "pov") return "katniss";
     if (v === "doomstadt" || v === "doom") return "doomstadt";
     if (v === "camp" || v === "winter") return "camp";
-  } catch {
-    // ignore malformed query string
-  }
+  } catch { /* ignore malformed query string */ }
   return fallback;
 }

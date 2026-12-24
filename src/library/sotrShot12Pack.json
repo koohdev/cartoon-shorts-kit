@@ -1,0 +1,29 @@
+{
+  "shotId": "shot12",
+  "title": "District 12 Shaft 4 — Coal Mine Fire Flashback (Packed 2.5D)",
+  "version": "2.0.0",
+  "spec": "docs/ENV_25D_ROOM_AND_EXTERIOR_SPEC.md",
+  "timeRangeSec": [55.0, 60.0],
+  "fps": 60,
+  "stage": "src/characters/sotr/HaymitchShot12Stage.tsx",
+  "controller": "src/logic/sotrShot12State.ts",
+  "shader": "src/shaders/sotrShot12Glsl.ts",
+  "layers": {
+    "backdrop": "src/characters/sotr/Shot12MineBackdrop.tsx",
+    "terrainMud": "src/characters/sotr/props/Shot12MineMudProps.tsx",
+    "props": "src/characters/sotr/props/Shot12MineProps.tsx",
+    "foregroundCast": "src/characters/sotr/Shot12MinersAndFg.tsx",
+    "castDefs": "src/characters/sotr/sotrShot12Cast.ts"
+  },
+  "libraryFile": "src/library/sotrShot12Library.json",
+  "libraryIds": [
+    "sotr_soot_miner_rescuer",
+    "sotr_injured_coal_miner",
+    "sotr_miner_helmet_lamp",
+    "sotr_timber_mine_portal",
+    "sotr_rusted_mine_wheel",
+    "sotr_iron_warning_bell",
+    "sotr_mine_fire_splinters_fx"
+  ],
+  "cameraPresets": ["auto", "shaft", "rescue", "bell"]
+}

@@ -14,46 +14,45 @@ export const BirthdayBiscuitProp: React.FC<{
 }> = ({ idPrefix, scale = 1, rotateDeg = 0, showSteam = true }) => (
   <g transform={`rotate(${rotateDeg}) scale(${scale})`}>
     <defs>
-      <radialGradient id={`${idPrefix}-biscuit-top`} cx="40%" cy="32%" r="65%">
-        <stop offset="0%" stopColor="#FFE8A6" />
-        <stop offset="52%" stopColor="#E4A74E" />
-        <stop offset="100%" stopColor="#8F551C" />
+      <radialGradient id={`${idPrefix}-biscuit-top`} cx="40%" cy="30%" r="68%">
+        <stop offset="0%" stopColor="#FFE69E" />
+        <stop offset="52%" stopColor="#E09D44" />
+        <stop offset="100%" stopColor="#8A4E18" />
       </radialGradient>
+      <linearGradient id={`${idPrefix}-biscuit-base`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#C47D32" />
+        <stop offset="100%" stopColor="#7D4316" />
+      </linearGradient>
     </defs>
-    {/* Tiny warm halo */}
-    <ellipse cx="0" cy="1" rx="16" ry="11" fill="#FFD980" opacity="0.22" />
-    {/* Folded linen napkin tucked underneath */}
-    <polygon points="-13,4 14,1 10,12 -11,13" fill="#EAE0CA" stroke="#5E4F3D" strokeWidth="0.9" />
-    <line x1="-8" y1="8" x2="7" y2="6" stroke="#B5654D" strokeWidth="0.8" opacity="0.6" />
-    {/* Split fluffy biscuit side crust */}
+    {/* Baked golden-brown biscuit underside crust — zero white napkin or halo underneath */}
     <path
-      d="M-11,2 C-12,8 -6,10 0,10 C7,10 12,8 11,2 Z"
-      fill="#B8762D"
-      stroke="#4D290B"
-      strokeWidth="1.0"
+      d="M-10.5,1.5 C-11,7.5 -5.8,9.8 0,9.8 C6.2,9.8 11,7.5 10.5,1.5 Z"
+      fill={`url(#${idPrefix}-biscuit-base)`}
+      stroke="#4A260A"
+      strokeWidth="1.05"
     />
-    <path d="M-9,3 Q0,6 9,3" fill="none" stroke="#F7D996" strokeWidth="1.4" opacity="0.7" />
+    <path d="M-8.5,3.2 Q0,5.8 8.5,3.2" fill="none" stroke="#F0C87E" strokeWidth="1.2" opacity="0.65" />
     {/* Domed golden baked biscuit crown */}
     <path
-      d="M-12,2 C-13,-6 -7,-11 0,-11 C7,-11 13,-6 12,2 C8,5 -8,5 -12,2 Z"
+      d="M-11.5,1.8 C-12.5,-6 -6.8,-10.8 0,-10.8 C6.8,-10.8 12.5,-6 11.5,1.8 C7.8,4.6 -7.8,4.6 -11.5,1.8 Z"
       fill={`url(#${idPrefix}-biscuit-top)`}
-      stroke="#4D290B"
+      stroke="#4A260A"
       strokeWidth="1.15"
     />
-    {/* Butter pat & glistening crumb speckles */}
-    <polygon points="-4,-7 4,-8 5,-3 -3,-2" fill="#FFF7D4" opacity="0.88" stroke="#C9A24E" strokeWidth="0.5" />
-    <circle cx="-6.5" cy="-1.5" r="0.9" fill="#FFF2C2" opacity="0.8" />
-    <circle cx="6.5" cy="-2.5" r="0.8" fill="#8C4E14" opacity="0.55" />
-    <circle cx="2" cy="-1" r="0.7" fill="#FFE6A8" opacity="0.7" />
-    {/* Tiny candle-like golden birthday steam curl */}
+    {/* Warm butter pat & toasted crumb speckles */}
+    <polygon points="-3.8,-6.8 3.8,-7.6 4.6,-2.8 -2.8,-2.0" fill="#FFEBA8" opacity="0.90" stroke="#B88D38" strokeWidth="0.5" />
+    <circle cx="-6.2" cy="-1.4" r="0.85" fill="#F2CC7E" opacity="0.8" />
+    <circle cx="6.0" cy="-2.2" r="0.8" fill="#7D4412" opacity="0.6" />
+    <circle cx="2.0" cy="-0.8" r="0.7" fill="#FAD88C" opacity="0.7" />
+    {/* Delicate steam curl */}
     {showSteam && (
       <path
         d="M0,-12 Q-4,-19 2,-24 Q6,-29 1,-34"
         fill="none"
-        stroke="#FFF5DB"
-        strokeWidth="1.35"
+        stroke="#FFF4D8"
+        strokeWidth="1.25"
         strokeLinecap="round"
-        opacity="0.65"
+        opacity="0.55"
       />
     )}
   </g>

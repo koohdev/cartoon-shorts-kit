@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "sotr_louella_mccoy",
+      "label": "Louella McCoy",
+      "category": "character",
+      "shots": ["shot19"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot19Cast.ts#LOUELLA_MCCOY_RIG_DEF",
+      "defaultScale": 1.34,
+      "reusedFrom": null,
+      "description": "Thirteen-year-old Seam girl Louella McCoy with dark braids and tear-streaked cheeks stepping forward.",
+      "tags": ["louella", "seam", "tribute", "reaping", "braids", "50th"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_maysilee_donner",
+      "label": "Maysilee Donner",
+      "category": "character",
+      "shots": ["shot19"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot19Cast.ts#MAYSILEE_DONNER_RIG_DEF",
+      "defaultScale": 1.34,
+      "reusedFrom": null,
+      "description": "Sixteen-year-old merchant daughter Maysilee Donner striding chin high in her slate-blue dress and gold pin.",
+      "tags": ["maysilee", "town", "tribute", "reaping", "blonde", "50th"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_merrilee_donner",
+      "label": "Merrilee Donner",
+      "category": "character",
+      "shots": ["shot19"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/sotrShot19Cast.ts#MERRILEE_DONNER_RIG_DEF",
+      "defaultScale": 1.34,
+      "reusedFrom": "MAYSILEE_DONNER_RIG_DEF",
+      "description": "Maysilee's weeping identical twin sister reaching desperately toward her as friends hold her back.",
+      "tags": ["merrilee", "twin", "town", "reaping", "50th"],
+      "previewBg": "district"
+    }
+  ]
+}
