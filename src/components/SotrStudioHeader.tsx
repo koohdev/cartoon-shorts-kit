@@ -51,6 +51,26 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
     { id: "shot18", label: "S18 · Drusilla", shortLabel: "S18", testId: "sotr-nav-shot18" },
     { id: "shot19", label: "S19 · Louella & Maysilee", shortLabel: "S19", testId: "sotr-nav-shot19" },
     { id: "shot20", label: "S20 · Wyatt & Woodbine", shortLabel: "S20", testId: "sotr-nav-shot20" },
+    { id: "shot21", label: "S21 · Alley Chase", shortLabel: "S21", testId: "sotr-nav-shot21" },
+    { id: "shot22", label: "S22 · Rooftop Sniper", shortLabel: "S22", testId: "sotr-nav-shot22" },
+    { id: "shot23", label: "S23 · Mud Impact", shortLabel: "S23", testId: "sotr-nav-shot23" },
+    { id: "shot24", label: "S24 · Lenore Scramble", shortLabel: "S24", testId: "sotr-nav-shot24" },
+    { id: "shot25", label: "S25 · Haymitch Shields", shortLabel: "S25", testId: "sotr-nav-shot25" },
+    { id: "shot26", label: "S26 · Guards Pin Down", shortLabel: "S26", testId: "sotr-nav-shot26" },
+    { id: "shot27", label: "S27 · Drusilla Points", shortLabel: "S27", testId: "sotr-nav-shot27" },
+    { id: "shot28", label: "S28 · Dragged Up Steps", shortLabel: "S28", testId: "sotr-nav-shot28" },
+    { id: "shot29", label: "S29 · Stage Lineup", shortLabel: "S29", testId: "sotr-nav-shot29" },
+    { id: "shot30", label: "S30 · Train Sting", shortLabel: "S30", testId: "sotr-nav-shot30" },
+    { id: "shot31", label: "S31 · Capitol Train", shortLabel: "S31", testId: "sotr-nav-shot31" },
+    { id: "shot32", label: "S32 · Prep Tunnel", shortLabel: "S32", testId: "sotr-nav-shot32" },
+    { id: "shot33", label: "S33 · Parade Bolt", shortLabel: "S33", testId: "sotr-nav-shot33" },
+    { id: "shot34", label: "S34 · Wreck Crash", shortLabel: "S34", testId: "sotr-nav-shot34" },
+    { id: "shot35", label: "S35 · Carry Louella", shortLabel: "S35", testId: "sotr-nav-shot35" },
+    { id: "shot36", label: "S36 · Snow Mansion", shortLabel: "S36", testId: "sotr-nav-shot36" },
+    { id: "shot37", label: "S37 · Lou Lou", shortLabel: "S37", testId: "sotr-nav-shot37" },
+    { id: "shot38", label: "S38 · Academy Gym", shortLabel: "S38", testId: "sotr-nav-shot38" },
+    { id: "shot39", label: "S39 · Sub-A Plan", shortLabel: "S39", testId: "sotr-nav-shot39" },
+    { id: "shot40", label: "S40 · Secret Pact", shortLabel: "S40", testId: "sotr-nav-shot40" },
     {
       id: "library",
       label: `Library (${sotrPropRegistry.getAll().length})`,
@@ -80,16 +100,25 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
 
         <nav
           aria-label="Shots and prop library"
-          className="flex min-w-0 items-center gap-1.5 sm:gap-2 lg:gap-2.5 overflow-x-auto no-scrollbar"
+          className="flex min-w-0 items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar"
         >
           {navItems.map((item) => {
             const active = activeShot === item.id;
             const isHeroShot =
-              item.id === "shot16" ||
-              item.id === "shot17" ||
-              item.id === "shot18" ||
-              item.id === "shot19" ||
-              item.id === "shot20" ||
+              item.id === "shot27" ||
+              item.id === "shot28" ||
+              item.id === "shot29" ||
+              item.id === "shot30" ||
+              item.id === "shot31" ||
+              item.id === "shot32" ||
+              item.id === "shot33" ||
+              item.id === "shot34" ||
+              item.id === "shot35" ||
+              item.id === "shot36" ||
+              item.id === "shot37" ||
+              item.id === "shot38" ||
+              item.id === "shot39" ||
+              item.id === "shot40" ||
               item.id === "library";
             return (
               <button
@@ -100,7 +129,7 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
                 onClick={() => onSelectShot(item.id)}
                 aria-current={active ? "page" : undefined}
                 data-testid={item.testId}
-                className={`relative inline-flex h-13 items-center gap-1 px-1 text-[11.5px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                className={`relative inline-flex h-13 items-center gap-0.5 px-1 text-[9.5px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   active ? "text-[#FAF5E8]" : isHeroShot ? "text-[#C5CFDF] hover:text-white" : "text-[#8B97B4] hover:text-[#E2E8F5]"
                 }`}
               >

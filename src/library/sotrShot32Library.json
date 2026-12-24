@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "sotr_antique_timber_cart",
+      "label": "Antique District 12 Cart",
+      "category": "prop",
+      "shots": ["shot32"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot30To32TrainParadeProps.tsx#AntiqueTimberCartProp",
+      "defaultScale": 0.72,
+      "reusedFrom": null,
+      "description": "Weathered wooden District 12 parade cart with iron-rimmed spoked wheels and brass 12 plate.",
+      "tags": ["cart", "wooden", "parade", "district12", "wheels"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_black_parade_horse",
+      "label": "Black Parade Horse",
+      "category": "creature",
+      "shots": ["shot32"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot30To32TrainParadeProps.tsx#BlackParadeHorseProp",
+      "defaultScale": 0.95,
+      "reusedFrom": null,
+      "description": "Wild restless black parade horse with brass leather harness, stomping hooves, and white steam snort.",
+      "tags": ["horse", "black", "parade", "harness", "capitol"],
+      "previewBg": "capitol"
+    }
+  ]
+}

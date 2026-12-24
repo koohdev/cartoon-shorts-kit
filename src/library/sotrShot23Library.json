@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "sotr_woodbine_mother",
+      "label": "Woodbine's Mother",
+      "category": "character",
+      "shots": ["shot23", "shot24"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot23Cast.ts#WOODBINE_MOTHER_RIG_DEF",
+      "defaultScale": 1.32,
+      "reusedFrom": null,
+      "description": "Grief-stricken Seam mother in a patched slate shawl rushing to kneel beside her fallen son.",
+      "tags": ["mother", "woodbine", "seam", "reaping", "character"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_mud_puddle_ripples",
+      "label": "Mud Puddle Ripples",
+      "category": "fx",
+      "shots": ["shot23", "shot24"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot21To26Props.tsx#MudPuddleRipplesProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Reflective brown muddy street puddle with expanding concentric impact ripples.",
+      "tags": ["mud", "puddle", "ripples", "street", "fx"],
+      "previewBg": "earth"
+    }
+  ]
+}

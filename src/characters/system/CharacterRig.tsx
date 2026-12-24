@@ -44,6 +44,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
   facingOverride,
   definitionOverride,
   hearthGlow = true,
+  hideShadow = false,
 }) => {
   const config = definitionOverride
     ? {
@@ -185,8 +186,8 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
         </clipPath>
       </defs>
 
-      {/* Directional Cast Shadow + Ground Bounce (suppressed when carving on bright sunlit ocean) */}
-      {!surfing && (
+      {/* Directional Cast Shadow + Ground Bounce (suppressed when surfing or explicitly hidden on lying/carried bodies) */}
+      {!surfing && !hideShadow && (
         <>
           <ellipse
             cx={fireOnRight ? -15 : 15}

@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "sotr_timber_stage_steps",
+      "label": "Timber Stage Steps",
+      "category": "object",
+      "shots": ["shot28"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot27To29StageProps.tsx#TimberStageStepsProp",
+      "defaultScale": 0.9,
+      "reusedFrom": null,
+      "description": "Creaking timber District 12 reaping stage stairs with iron handrail and bolted planks.",
+      "tags": ["stairs", "stage", "timber", "reaping", "district12"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_steel_handcuffs",
+      "label": "Steel Handcuffs",
+      "category": "prop",
+      "shots": ["shot28"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot27To29StageProps.tsx#SteelHandcuffsProp",
+      "defaultScale": 2.1,
+      "reusedFrom": null,
+      "description": "Heavy linked steel Peacekeeper restraints locked across Haymitch's wrists.",
+      "tags": ["handcuffs", "steel", "restraints", "haymitch", "peacekeeper"],
+      "previewBg": "district"
+    }
+  ]
+}

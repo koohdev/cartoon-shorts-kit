@@ -1,0 +1,121 @@
+{
+  "items": [
+    {
+      "id": "sotr_crimson_flare_burst",
+      "label": "Crimson Parade Flare",
+      "category": "fx",
+      "shots": ["shot33"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot33To36ParadeMansionProps.tsx#CrimsonFlareBurstProp",
+      "defaultScale": 1.2,
+      "reusedFrom": null,
+      "description": "Exploding crimson fireworks flare with radiating embers that panicked the District 12 parade horses.",
+      "tags": ["flare", "fireworks", "parade", "sparks", "capitol"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_wrecked_timber_cart",
+      "label": "Overturned District 12 Cart",
+      "category": "object",
+      "shots": ["shot34"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot33To36ParadeMansionProps.tsx#WreckedTimberCartProp",
+      "defaultScale": 0.96,
+      "reusedFrom": "sotr_antique_timber_cart",
+      "description": "Splintered overturned wooden cart with snapped spoked wheel lying across wet Capitol marble.",
+      "tags": ["cart", "wreck", "crash", "splinters", "parade"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_wrought_iron_gate",
+      "label": "Snow Mansion Iron Gate",
+      "category": "object",
+      "shots": ["shot36"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot33To36ParadeMansionProps.tsx#WroughtIronMansionGateProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Towering spiked wrought-iron gates with gilded spear tips framing President Snow's mansion steps.",
+      "tags": ["gate", "iron", "snow", "mansion", "capitol"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_lou_lou",
+      "label": "Lou Lou (Lookalike)",
+      "category": "character",
+      "shots": ["shot37"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot33To40Cast.ts#LOU_LOU_RIG_DEF",
+      "defaultScale": 0.74,
+      "reusedFrom": "sotr_louella_mccoy",
+      "description": "Scared, wide-eyed braided replacement girl pushed into District 12's quarters by Drusilla.",
+      "tags": ["loulou", "lookalike", "tribute", "district12", "capitol"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_ampert",
+      "label": "Ampert (District 3)",
+      "category": "character",
+      "shots": ["shot38", "shot39", "shot40"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot33To40Cast.ts#AMPERT_RIG_DEF",
+      "defaultScale": 0.82,
+      "reusedFrom": null,
+      "description": "Twelve-year-old District 3 tribute and Beetee's son plotting to sabotage the arena from within.",
+      "tags": ["ampert", "district3", "ally", "beetee", "training"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_beetee_latier",
+      "label": "Beetee Latier",
+      "category": "character",
+      "shots": ["shot38", "shot39"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot33To40Cast.ts#BEETEE_RIG_DEF",
+      "defaultScale": 0.92,
+      "reusedFrom": null,
+      "description": "District 3 victor mentoring tributes beside the copper wire station while shielding the sabotage plan.",
+      "tags": ["beetee", "district3", "victor", "mentor", "wire"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_copper_wire_bench",
+      "label": "Copper Wire Station",
+      "category": "prop",
+      "shots": ["shot38", "shot39"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot37To40QuartersGymProps.tsx#CopperWireBenchProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Academy gym wooden workbench rigged with a potato battery, coiled copper wire, and live sparks.",
+      "tags": ["copper", "wire", "battery", "sparks", "training"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_arena_pipe_diagram",
+      "label": "Sub-A Pipe Schematic",
+      "category": "prop",
+      "shots": ["shot39"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot37To40QuartersGymProps.tsx#ArenaPipeDiagramProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Charcoal-sketched canvas diagram marking the underground Sub-A water tank targeted for sabotage.",
+      "tags": ["diagram", "pipe", "suba", "tank", "plan"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_security_wall_cam",
+      "label": "Wall Security Camera",
+      "category": "object",
+      "shots": ["shot39"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot37To40QuartersGymProps.tsx#SecurityWallCamProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Sweeping matte-steel Academy wall surveillance camera with red recording tally LED.",
+      "tags": ["camera", "security", "surveillance", "gym", "capitol"],
+      "previewBg": "sky"
+    }
+  ]
+}

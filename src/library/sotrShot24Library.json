@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "sotr_wooden_barricade",
+      "label": "Wooden Crowd Barricade",
+      "category": "prop",
+      "shots": ["shot24", "shot26"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot21To26Props.tsx#WoodenBarricadeProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Heavy timber sawhorse crowd barricade bolted with weathered wooden planks.",
+      "tags": ["barricade", "wood", "crowd", "reaping", "square"],
+      "previewBg": "district"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "sotr_steel_baton",
+      "label": "Peacekeeper Steel Baton",
+      "category": "weapon",
+      "shots": ["shot21", "shot26"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot21To26Props.tsx#SteelBatonProp",
+      "defaultScale": 1.2,
+      "reusedFrom": null,
+      "description": "Heavy matte-steel Peacekeeper crowd-control baton with ribbed rubberized grip.",
+      "tags": ["baton", "steel", "peacekeeper", "weapon", "melee"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_riot_shield",
+      "label": "Peacekeeper Riot Shield",
+      "category": "prop",
+      "shots": ["shot26"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot21To26Props.tsx#PeacekeeperRiotShieldProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "White composite Peacekeeper crowd-containment riot shield with reinforced dark viewport slit.",
+      "tags": ["shield", "riot", "peacekeeper", "crowd", "square"],
+      "previewBg": "district"
+    }
+  ]
+}

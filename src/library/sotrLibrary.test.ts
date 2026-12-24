@@ -155,3 +155,67 @@ test("sotrShot18-20 libraries register standalone assets with metadata", () => {
   }
 });
 
+test("sotrShot21-26 libraries register standalone assets with metadata", () => {
+  for (const shot of ["shot21", "shot22", "shot23", "shot24", "shot25", "shot26"] as const) {
+    assert.ok(sotrPropRegistry.getByShot(shot).length >= 1, `Missing assets for ${shot}`);
+  }
+  for (const id of [
+    "sotr_snapped_hemp_rope",
+    "sotr_mud_splash_burst",
+    "sotr_sniper_rifle_smoke",
+    "sotr_woodbine_mother",
+    "sotr_mud_puddle_ripples",
+    "sotr_wooden_barricade",
+    "sotr_deflected_rifle",
+    "sotr_steel_baton",
+    "sotr_riot_shield",
+  ]) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 21-26 asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.ok(item.tags.length >= 4);
+  }
+});
+
+test("sotrShot27-32 libraries register standalone assets with metadata", () => {
+  for (const shot of ["shot27", "shot28", "shot29", "shot30", "shot31", "shot32"] as const) {
+    assert.ok(sotrPropRegistry.getByShot(shot).length >= 1, `Missing assets for ${shot}`);
+  }
+  for (const id of [
+    "sotr_scarlet_glove_pointer",
+    "sotr_giant_banner_50",
+    "sotr_timber_stage_steps",
+    "sotr_steel_handcuffs",
+    "sotr_steam_plume_cloud",
+    "sotr_silver_capitol_train",
+    "sotr_antique_timber_cart",
+    "sotr_black_parade_horse",
+  ]) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 27-32 asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.ok(item.tags.length >= 4);
+  }
+});
+
+test("sotrShot33To40Library.json registers all 9 Shot 33-40 assets with metadata", () => {
+  for (const shot of ["shot33", "shot34", "shot36", "shot37", "shot38", "shot39", "shot40"] as const) {
+    assert.ok(sotrPropRegistry.getByShot(shot).length >= 1, `Missing assets for ${shot}`);
+  }
+  for (const id of [
+    "sotr_crimson_flare_burst",
+    "sotr_wrecked_timber_cart",
+    "sotr_wrought_iron_gate",
+    "sotr_lou_lou",
+    "sotr_ampert",
+    "sotr_beetee_latier",
+    "sotr_copper_wire_bench",
+    "sotr_arena_pipe_diagram",
+    "sotr_security_wall_cam",
+  ]) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 33-40 asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.ok(item.tags.length >= 4);
+  }
+});

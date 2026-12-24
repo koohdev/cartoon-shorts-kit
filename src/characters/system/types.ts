@@ -269,8 +269,31 @@ export type CharacterHeldPropId =
   | "gladius"
   | "throwing-knives";
 
-export type CutoutMouthShape = "closed" | "small" | "open" | "wide" | "ooh";
-export type CutoutEyeState = "neutral" | "wide" | "squint" | "angry";
+export type CutoutMouthShape =
+  | "closed"
+  | "small"
+  | "open"
+  | "wide"
+  | "ooh"
+  | "frown"
+  | "scream"
+  | "grit"
+  | "smirk"
+  | "wavy"
+  | "gasp"
+  | "flat";
+export type CutoutEyeState =
+  | "neutral"
+  | "wide"
+  | "squint"
+  | "angry"
+  | "closed"
+  | "grieving"
+  | "terrified"
+  | "downcast"
+  | "side-eye"
+  | "glare"
+  | "smirk-eye";
 export type CutoutHandSwap = "mitten" | "open" | "point";
 export type CutoutCarryMode = "none" | "one-hand" | "two-hand";
 export type CutoutCombatVfx =
@@ -339,4 +362,6 @@ export interface CharacterRigProps {
   definitionOverride?: CharacterDefinition;
   /** Whether to draw the warm campfire/aura ground-bounce glow under boots (defaults to true). */
   hearthGlow?: boolean;
+  /** Suppresses built-in directional cast shadow ellipses (useful when lying flat or being carried). */
+  hideShadow?: boolean;
 }

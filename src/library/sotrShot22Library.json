@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "sotr_sniper_rifle_smoke",
+      "label": "Sniper Rifle & Gunsmoke",
+      "category": "weapon",
+      "shots": ["shot22"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot21To26Props.tsx#SniperRifleSmokeProp",
+      "defaultScale": 1.3,
+      "reusedFrom": null,
+      "description": "Long steel Peacekeeper sniper rifle with optical scope, bipod, muzzle flash, gunsmoke plumes, and spinning brass shell casing.",
+      "tags": ["sniper", "rifle", "gunsmoke", "shell", "peacekeeper", "rooftop"],
+      "previewBg": "district"
+    }
+  ]
+}

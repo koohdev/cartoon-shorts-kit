@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "sotr_steam_plume_cloud",
+      "label": "Locomotive Steam Wipe",
+      "category": "fx",
+      "shots": ["shot30", "shot31"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot30To32TrainParadeProps.tsx#SteamPlumeCloudProp",
+      "defaultScale": 1.1,
+      "reusedFrom": null,
+      "description": "Billowing layered white locomotive steam cloud used for the Act 1 to Act 2 transition wipe.",
+      "tags": ["steam", "locomotive", "wipe", "fx", "train"],
+      "previewBg": "district"
+    }
+  ]
+}

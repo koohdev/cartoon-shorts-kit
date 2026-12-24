@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "sotr_giant_banner_50",
+      "label": "Giant 50th Games Banner",
+      "category": "prop",
+      "shots": ["shot27", "shot28", "shot29"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot27To29StageProps.tsx#GiantBanner50Prop",
+      "defaultScale": 0.95,
+      "reusedFrom": null,
+      "description": "Deep plum-and-gold draped 50th Hunger Games District 12 reaping banner with brass tassels.",
+      "tags": ["banner", "50th", "gold", "purple", "reaping"],
+      "previewBg": "district"
+    }
+  ]
+}

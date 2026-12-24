@@ -1,6 +1,7 @@
 import React from "react";
 import { type Shot8FrameState } from "../../logic/sotrShot8State";
 import { CharacterRig, NEUTRAL_CUTOUT_FRAME } from "../system";
+import { type CutoutFrameState } from "../system/types";
 import { CAPITOL_NPC_DEFS } from "../system/npcRoster";
 
 interface Shot8PeacekeepersStageProps {
@@ -41,7 +42,18 @@ export const PeacekeeperGuard: React.FC<{
   idPrefix: string;
   rifleShiftDeg?: number;
   side?: "left" | "right";
-}> = ({ x, y, scale = 0.88, idPrefix, rifleShiftDeg = 0, side = "right" }) => (
+  frameOverride?: Partial<CutoutFrameState>;
+  hideRifle?: boolean;
+}> = ({
+  x,
+  y,
+  scale = 0.88,
+  idPrefix,
+  rifleShiftDeg = 0,
+  side = "right",
+  frameOverride,
+  hideRifle = false,
+}) => (
   <g transform={`translate(${x}, ${y})`}>
     {/* Soft grounded boot shadow across wooden planks */}
     <ellipse cx="0" cy="2" rx={19 * scale} ry={5 * scale} fill="#100D0B" opacity="0.52" />
@@ -62,12 +74,15 @@ export const PeacekeeperGuard: React.FC<{
         mouthShape: "closed",
         rightArmAngleDelta: side === "right" ? -10 - rifleShiftDeg * 0.4 : 4,
         leftArmAngleDelta: side === "left" ? 10 + rifleShiftDeg * 0.4 : -4,
+        ...frameOverride,
       }}
     />
     {/* Held rifle/baton anchored cleanly outside shoulder so bayonet clears visor */}
-    <g transform={`translate(${side === "right" ? 19.5 * scale : -19.5 * scale}, ${-36 * scale}) scale(${scale})`}>
-      <PeacekeeperRifleProp shiftDeg={rifleShiftDeg + (side === "right" ? 4.5 : -4.5)} mirror={side === "left"} />
-    </g>
+    {!hideRifle && (
+      <g transform={`translate(${side === "right" ? 19.5 * scale : -19.5 * scale}, ${-36 * scale}) scale(${scale})`}>
+        <PeacekeeperRifleProp shiftDeg={rifleShiftDeg + (side === "right" ? 4.5 : -4.5)} mirror={side === "left"} />
+      </g>
+    )}
   </g>
 );
 

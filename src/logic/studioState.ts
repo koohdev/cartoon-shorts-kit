@@ -804,17 +804,16 @@ export function sanitizeStudioState(
 }
 
 const SOTR_VIEW_ALIASES = new Set([
-  "shot1", "shot2", "shot3", "shot4", "square", "shot5", "archive", "shot6", "broadcast",
-  "shot11", "hearth", "abernathy", "sid", "shot12", "mine", "minefire", "shaft4",
-  "shot16", "covey", "porch", "lenore", "shot17", "gumdrops", "street",
-  "shot18", "drusilla", "stage", "shot19", "louella", "maysilee",
-  "shot20", "wyatt", "woodbine", "montage", "kitchen", "library", "haymitch", "suba", "sotr",
+  "square", "archive", "broadcast", "hearth", "abernathy", "sid", "mine", "minefire", "shaft4",
+  "covey", "porch", "lenore", "gumdrops", "street", "drusilla", "stage", "louella", "maysilee",
+  "wyatt", "woodbine", "chase", "sniper", "impact", "scramble", "shield", "pinned",
+  "montage", "kitchen", "library", "haymitch", "suba", "sotr",
 ]);
 
 export function resolveInitialViewFromSearch(search: string, fallback: StudioViewId): StudioViewId {
   try {
     const v = new URLSearchParams(search).get("view")?.toLowerCase() ?? "";
-    if (SOTR_VIEW_ALIASES.has(v)) return "haymitch";
+    if (/^shot\d+$/.test(v) || SOTR_VIEW_ALIASES.has(v)) return "haymitch";
     if (v === "sea" || v === "ocean" || v === "surfer") return "sea";
     if (v === "citadel" || v === "end" || v === "kang") return "citadel";
     if (v === "clock" || v === "arena" || v === "cornucopia" || v === "hunger") return "clock";

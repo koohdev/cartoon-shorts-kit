@@ -172,6 +172,9 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
             shot0Playing={s.shot0Playing}
             shot0Tick={s.shot0Tick}
             shot0ResetKey={s.shot0ResetKey}
+            s21To26={s.s21To26}
+            s27To32={s.s27To32}
+            s33To40={s.s33To40}
           />
         )}
       </main>
@@ -339,6 +342,9 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
                   setShot18={s.setShot18}
                   setShot19={s.setShot19}
                   setShot20={s.setShot20}
+                  s21To26={s.s21To26}
+                  s27To32={s.s27To32}
+                  s33To40={s.s33To40}
                 />
               </div>
             )}

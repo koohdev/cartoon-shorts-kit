@@ -34,6 +34,12 @@ import { SotrShot17Dock } from "./SotrShot17Dock";
 import { SotrShot18Dock } from "./SotrShot18Dock";
 import { SotrShot19Dock } from "./SotrShot19Dock";
 import { SotrShot20Dock } from "./SotrShot20Dock";
+import { SotrShotDockSwitch21To26 } from "./SotrShotDockSwitch21To26";
+import { SotrShotDockSwitch27To32 } from "./SotrShotDockSwitch27To32";
+import { SotrShotDockSwitch33To40 } from "./SotrShotDockSwitch33To40";
+import { type SotrShot21To26Bundle } from "./useSotrShot21To26States";
+import { type SotrShot27To32Bundle } from "./useSotrShot27To32States";
+import { type SotrShot33To40Bundle } from "./useSotrShot33To40States";
 
 interface SotrShotDockSwitchProps {
   activeShot: SotrShotTag;
@@ -72,6 +78,9 @@ interface SotrShotDockSwitchProps {
   setShot18: React.Dispatch<React.SetStateAction<Shot18Settings>>;
   setShot19: React.Dispatch<React.SetStateAction<Shot19Settings>>;
   setShot20: React.Dispatch<React.SetStateAction<Shot20Settings>>;
+  s21To26: SotrShot21To26Bundle;
+  s27To32: SotrShot27To32Bundle;
+  s33To40: SotrShot33To40Bundle;
 }
 
 /**
@@ -115,6 +124,9 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
   setShot18,
   setShot19,
   setShot20,
+  s21To26,
+  s27To32,
+  s33To40,
 }) => {
   switch (activeShot) {
     case "shot1":
@@ -157,5 +169,13 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
       return <SotrShot19Dock settings={shot19} onUpdate={(p) => setShot19((prev) => ({ ...prev, ...p }))} />;
     case "shot20":
       return <SotrShot20Dock settings={shot20} onUpdate={(p) => setShot20((prev) => ({ ...prev, ...p }))} />;
+    default:
+      return (
+        <>
+          <SotrShotDockSwitch21To26 activeShot={activeShot} bundle={s21To26} />
+          <SotrShotDockSwitch27To32 activeShot={activeShot} bundle={s27To32} />
+          <SotrShotDockSwitch33To40 activeShot={activeShot} bundle={s33To40} />
+        </>
+      );
   }
 };

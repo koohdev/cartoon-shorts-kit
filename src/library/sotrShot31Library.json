@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "sotr_silver_capitol_train",
+      "label": "Silver Capitol Train",
+      "category": "object",
+      "shots": ["shot30", "shot31"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot30To32TrainParadeProps.tsx#SilverCapitolTrainProp",
+      "defaultScale": 0.34,
+      "reusedFrom": null,
+      "description": "Sleek chrome high-speed Capitol tribute train with sliding doors, gold trim, and warm lit windows.",
+      "tags": ["train", "silver", "capitol", "station", "transit"],
+      "previewBg": "district"
+    }
+  ]
+}

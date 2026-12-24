@@ -36,6 +36,9 @@ import { DEFAULT_SHOT18_SETTINGS, shot18Controller, type Shot18Settings } from "
 import { DEFAULT_SHOT19_SETTINGS, shot19Controller, type Shot19Settings } from "../logic/sotrShot19State";
 import { DEFAULT_SHOT20_SETTINGS, shot20Controller, type Shot20Settings } from "../logic/sotrShot20State";
 import { loadShotSettings, saveShotSettings, type SotrViewId } from "./sotrStudioHelpers";
+import { isShot21To26, useSotrShot21To26States } from "./useSotrShot21To26States";
+import { isShot27To32, useSotrShot27To32States } from "./useSotrShot27To32States";
+import { isShot33To40, useSotrShot33To40States } from "./useSotrShot33To40States";
 
 interface UseSotrShotStatesOptions {
   activeShot: SotrViewId;
@@ -61,6 +64,9 @@ export function useSotrShotStates({
   onExportShot1Svg,
   setActiveShot,
 }: UseSotrShotStatesOptions) {
+  const s21To26 = useSotrShot21To26States();
+  const s27To32 = useSotrShot27To32States();
+  const s33To40 = useSotrShot33To40States();
   const [shot2, setShot2] = useState<Shot2Settings>(() =>
     loadShotSettings("sotr_shot2_v1", (r) => shot2Controller.sanitizeSettings(r))
   );
@@ -151,27 +157,34 @@ export function useSotrShotStates({
   useEffect(() => saveShotSettings("sotr_shot20_v1", shot20), [shot20]);
 
   const isPlaying =
-    activeShot === "shot0" ? shot0Playing
-    : activeShot === "shot1" ? haymitch.playing
-    : activeShot === "shot2" ? shot2.playing
-    : activeShot === "shot3" ? shot3.playing
-    : activeShot === "shot4" ? shot4.playing
-    : activeShot === "shot5" ? shot5.playing
-    : activeShot === "shot6" ? shot6.playing
-    : activeShot === "shot7" ? shot7.playing
-    : activeShot === "shot8" ? shot8.playing
-    : activeShot === "shot9" ? shot9.playing
-    : activeShot === "shot10" ? shot10.playing
-    : activeShot === "shot11" ? shot11.playing
-    : activeShot === "shot12" ? shot12.playing
-    : activeShot === "shot16" ? shot16.playing
-    : activeShot === "shot17" ? shot17.playing
-    : activeShot === "shot18" ? shot18.playing
-    : activeShot === "shot19" ? shot19.playing
-    : shot20.playing;
+    s21To26.isPlayingShot(activeShot as SotrShotTag) ??
+    s27To32.isPlayingShot(activeShot as SotrShotTag) ??
+    s33To40.isPlayingShot(activeShot as SotrShotTag) ?? (
+      activeShot === "shot0" ? shot0Playing
+      : activeShot === "shot1" ? haymitch.playing
+      : activeShot === "shot2" ? shot2.playing
+      : activeShot === "shot3" ? shot3.playing
+      : activeShot === "shot4" ? shot4.playing
+      : activeShot === "shot5" ? shot5.playing
+      : activeShot === "shot6" ? shot6.playing
+      : activeShot === "shot7" ? shot7.playing
+      : activeShot === "shot8" ? shot8.playing
+      : activeShot === "shot9" ? shot9.playing
+      : activeShot === "shot10" ? shot10.playing
+      : activeShot === "shot11" ? shot11.playing
+      : activeShot === "shot12" ? shot12.playing
+      : activeShot === "shot16" ? shot16.playing
+      : activeShot === "shot17" ? shot17.playing
+      : activeShot === "shot18" ? shot18.playing
+      : activeShot === "shot19" ? shot19.playing
+      : shot20.playing
+    );
 
   const activateShotForReel = (shot: SotrShotTag) => {
     setActiveShot(shot);
+    if (s21To26.activateForReel(shot)) return;
+    if (s27To32.activateForReel(shot)) return;
+    if (s33To40.activateForReel(shot)) return;
     if (shot === "shot0") {
       setShot0Tick(0);
       setShot0ResetKey((k) => k + 1);
@@ -196,6 +209,9 @@ export function useSotrShotStates({
   };
 
   const toggleActivePlay = () => {
+    if (isShot21To26(activeShot) && s21To26.togglePlay(activeShot)) return;
+    if (isShot27To32(activeShot) && s27To32.togglePlay(activeShot)) return;
+    if (isShot33To40(activeShot) && s33To40.togglePlay(activeShot)) return;
     if (activeShot === "shot0") setShot0Playing((p) => !p);
     else if (activeShot === "shot1") onUpdateHaymitch({ playing: !haymitch.playing });
     else if (activeShot === "shot2") setShot2((p) => ({ ...p, playing: !p.playing }));
@@ -217,6 +233,9 @@ export function useSotrShotStates({
   };
 
   const resetActiveShot = () => {
+    if (isShot21To26(activeShot) && s21To26.resetShot(activeShot)) return;
+    if (isShot27To32(activeShot) && s27To32.resetShot(activeShot)) return;
+    if (isShot33To40(activeShot) && s33To40.resetShot(activeShot)) return;
     if (activeShot === "shot0") {
       setShot0Tick(0);
       setShot0ResetKey((k) => k + 1);
@@ -245,6 +264,9 @@ export function useSotrShotStates({
     if (activeShot === "shot1") return onExportShot1Png();
     setLocalExporting(true);
     try {
+      if (isShot21To26(activeShot) && (await s21To26.exportPng(activeShot))) return;
+      if (isShot27To32(activeShot) && (await s27To32.exportPng(activeShot))) return;
+      if (isShot33To40(activeShot) && (await s33To40.exportPng(activeShot))) return;
       if (activeShot === "shot0") await shot0Ref.current?.exportPng("shot0-intro-broll.png");
       else if (activeShot === "shot2") await shot2Ref.current?.exportPng(`shot2-${shot2.cutMode}.png`);
       else if (activeShot === "shot3") await shot3Ref.current?.exportPng(`shot3-kitchen-${shot3.phaseMode}.png`);
@@ -268,6 +290,9 @@ export function useSotrShotStates({
   };
 
   const exportActiveSvg = () => {
+    if (isShot21To26(activeShot) && s21To26.exportSvg(activeShot)) return;
+    if (isShot27To32(activeShot) && s27To32.exportSvg(activeShot)) return;
+    if (isShot33To40(activeShot) && s33To40.exportSvg(activeShot)) return;
     if (activeShot === "shot0") shot0Ref.current?.exportSvg("shot0-intro-broll.svg");
     else if (activeShot === "shot1") onExportShot1Svg();
     else if (activeShot === "shot2") shot2Ref.current?.exportSvg(`shot2-${shot2.cutMode}.svg`);
@@ -306,6 +331,9 @@ export function useSotrShotStates({
     setShot18((p) => ({ ...p, showCaptions: next }));
     setShot19((p) => ({ ...p, showCaptions: next }));
     setShot20((p) => ({ ...p, showCaptions: next }));
+    s21To26.toggleCaptions(next);
+    s27To32.toggleCaptions(next);
+    s33To40.toggleCaptions(next);
   };
 
   return {
@@ -335,5 +363,8 @@ export function useSotrShotStates({
     exportActivePng,
     exportActiveSvg,
     toggleAllCaptions,
+    s21To26,
+    s27To32,
+    s33To40,
   };
 }

@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "sotr_scarlet_glove_pointer",
+      "label": "Scarlet Gloved Pointer",
+      "category": "prop",
+      "shots": ["shot27"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot27To29StageProps.tsx#ScarletGlovePointerProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Drusilla Sickle's crimson velvet sleeve and pointing gloved hand cutting sharply across frame toward Haymitch.",
+      "tags": ["drusilla", "glove", "scarlet", "point", "reaping"],
+      "previewBg": "district"
+    }
+  ]
+}

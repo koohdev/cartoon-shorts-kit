@@ -8,8 +8,21 @@ import sotrShot17LibraryData from "./sotrShot17Library.json";
 import sotrShot18LibraryData from "./sotrShot18Library.json";
 import sotrShot19LibraryData from "./sotrShot19Library.json";
 import sotrShot20LibraryData from "./sotrShot20Library.json";
+import sotrShot21LibraryData from "./sotrShot21Library.json";
+import sotrShot22LibraryData from "./sotrShot22Library.json";
+import sotrShot23LibraryData from "./sotrShot23Library.json";
+import sotrShot24LibraryData from "./sotrShot24Library.json";
+import sotrShot25LibraryData from "./sotrShot25Library.json";
+import sotrShot26LibraryData from "./sotrShot26Library.json";
+import sotrShot27LibraryData from "./sotrShot27Library.json";
+import sotrShot28LibraryData from "./sotrShot28Library.json";
+import sotrShot29LibraryData from "./sotrShot29Library.json";
+import sotrShot30LibraryData from "./sotrShot30Library.json";
+import sotrShot31LibraryData from "./sotrShot31Library.json";
+import sotrShot32LibraryData from "./sotrShot32Library.json";
+import sotrShot33To40LibraryData from "./sotrShot33To40Library.json";
 
-export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9" | "shot10" | "shot11" | "shot12" | "shot16" | "shot17" | "shot18" | "shot19" | "shot20";
+export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9" | "shot10" | "shot11" | "shot12" | "shot16" | "shot17" | "shot18" | "shot19" | "shot20" | "shot21" | "shot22" | "shot23" | "shot24" | "shot25" | "shot26" | "shot27" | "shot28" | "shot29" | "shot30" | "shot31" | "shot32" | "shot33" | "shot34" | "shot35" | "shot36" | "shot37" | "shot38" | "shot39" | "shot40";
 export type SotrItemCategory =
   | "character"
   | "creature"
@@ -64,6 +77,19 @@ export class SotrPropRegistry {
         ...((sotrShot18LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot19LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot20LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot21LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot22LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot23LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot24LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot25LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot26LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot27LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot28LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot29LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot30LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot31LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot32LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot33To40LibraryData as { items: SotrLibraryItem[] }).items),
       ],
     }
   ) {
@@ -143,6 +169,26 @@ export class SotrPropRegistry {
       shot18: this.getByShot("shot18").length,
       shot19: this.getByShot("shot19").length,
       shot20: this.getByShot("shot20").length,
+      shot21: this.getByShot("shot21").length,
+      shot22: this.getByShot("shot22").length,
+      shot23: this.getByShot("shot23").length,
+      shot24: this.getByShot("shot24").length,
+      shot25: this.getByShot("shot25").length,
+      shot26: this.getByShot("shot26").length,
+      shot27: this.getByShot("shot27").length,
+      shot28: this.getByShot("shot28").length,
+      shot29: this.getByShot("shot29").length,
+      shot30: this.getByShot("shot30").length,
+      shot31: this.getByShot("shot31").length,
+      shot32: this.getByShot("shot32").length,
+      shot33: this.getByShot("shot33").length,
+      shot34: this.getByShot("shot34").length,
+      shot35: this.getByShot("shot35").length,
+      shot36: this.getByShot("shot36").length,
+      shot37: this.getByShot("shot37").length,
+      shot38: this.getByShot("shot38").length,
+      shot39: this.getByShot("shot39").length,
+      shot40: this.getByShot("shot40").length,
     };
   }
 }

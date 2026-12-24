@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "sotr_snapped_hemp_rope",
+      "label": "Snapped Hemp Rope Barrier",
+      "category": "prop",
+      "shots": ["shot21", "shot23"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot21To26Props.tsx#SnappedHempRopeProp",
+      "defaultScale": 1.0,
+      "reusedFrom": "sotr_hemp_rope_barrier",
+      "description": "Broken braided hemp crowd barrier with swinging frayed rope ends dangling between weathered stanchion posts.",
+      "tags": ["rope", "snapped", "barrier", "chase", "woodbine"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_mud_splash_burst",
+      "label": "Mud Splash Burst",
+      "category": "fx",
+      "shots": ["shot21", "shot23", "shot26"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot21To26Props.tsx#MudSplashBurstProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Layered wet mud spray plumes and gravel flecks kicking upward off cobblestone boots.",
+      "tags": ["mud", "splash", "fx", "chase", "cobblestone"],
+      "previewBg": "earth"
+    }
+  ]
+}

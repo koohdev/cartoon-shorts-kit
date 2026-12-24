@@ -89,6 +89,12 @@ import { type Shot18Settings } from "../logic/sotrShot18State";
 import { type Shot19Settings } from "../logic/sotrShot19State";
 import { type Shot20Settings } from "../logic/sotrShot20State";
 import { type SotrShotTag } from "../library/sotrPropRegistry";
+import { SotrShotViewport21To26 } from "./SotrShotViewport21To26";
+import { SotrShotViewport27To32 } from "./SotrShotViewport27To32";
+import { SotrShotViewport33To40 } from "./SotrShotViewport33To40";
+import { type SotrShot21To26Bundle } from "./useSotrShot21To26States";
+import { type SotrShot27To32Bundle } from "./useSotrShot27To32States";
+import { type SotrShot33To40Bundle } from "./useSotrShot33To40States";
 
 interface SotrShotViewportProps {
   activeShot: SotrShotTag;
@@ -133,6 +139,9 @@ interface SotrShotViewportProps {
   shot0Playing: boolean;
   shot0Tick: number;
   shot0ResetKey: number;
+  s21To26: SotrShot21To26Bundle;
+  s27To32: SotrShot27To32Bundle;
+  s33To40: SotrShot33To40Bundle;
 }
 
 /**
@@ -181,6 +190,9 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
   shot0Playing,
   shot0Tick,
   shot0ResetKey,
+  s21To26,
+  s27To32,
+  s33To40,
 }) => (
   <div className="stage-viewport-wrap relative flex h-full w-full items-center justify-center">
     <div className="stage-viewport-frame relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0B0C18] shadow-[0_24px_80px_rgba(0,0,0,0.68)]">
@@ -561,6 +573,30 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
           className="h-full w-full"
         />
       )}
+
+      <SotrShotViewport21To26
+        activeShot={activeShot}
+        bundle={s21To26}
+        silhouetteMode={silhouetteMode}
+        grainEnabled={grainEnabled}
+        grainIntensity={grainIntensity}
+      />
+
+      <SotrShotViewport27To32
+        activeShot={activeShot}
+        bundle={s27To32}
+        silhouetteMode={silhouetteMode}
+        grainEnabled={grainEnabled}
+        grainIntensity={grainIntensity}
+      />
+
+      <SotrShotViewport33To40
+        activeShot={activeShot}
+        bundle={s33To40}
+        silhouetteMode={silhouetteMode}
+        grainEnabled={grainEnabled}
+        grainIntensity={grainIntensity}
+      />
     </div>
   </div>
 );

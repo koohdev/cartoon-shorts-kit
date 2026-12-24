@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "sotr_deflected_rifle",
+      "label": "Peacekeeper Service Rifle",
+      "category": "weapon",
+      "shots": ["shot25"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/Shot8PeacekeepersStage.tsx#PeacekeeperRifleProp",
+      "defaultScale": 1.4,
+      "reusedFrom": "sotr_peacekeeper_guard",
+      "description": "Long black-steel Peacekeeper service rifle with wooden buttstock and bayonet lug deflected upward during Haymitch's rescue.",
+      "tags": ["rifle", "peacekeeper", "haymitch", "lenore", "deflect"],
+      "previewBg": "district"
+    }
+  ]
+}

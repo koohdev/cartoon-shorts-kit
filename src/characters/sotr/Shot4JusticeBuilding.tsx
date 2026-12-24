@@ -233,14 +233,18 @@ export const Shot4JusticeBuildingBack: React.FC<Shot4JusticeBuildingProps> = ({
             />
             {/* Metal gutter downspout */}
             <rect x={h.w - 2.5} y="3" width="3.5" height={h.h - 4} fill="#363438" stroke="#141315" strokeWidth="0.7" />
-            {/* Recessed multi-pane front window with sill & optional amber interior glow */}
+            {/* Recessed multi-pane front window with curtains, glass reflection, lintel & sill */}
             <g transform={`translate(${h.w * 0.14}, ${h.h * 0.28})`}>
-              <rect x="-2" y="-2" width="19" height="22" fill="#29211E" stroke="#140F0E" strokeWidth="0.9" />
-              <rect width="15" height="18" fill={h.lit ? "#B8843B" : "#1F2833"} stroke="#161210" strokeWidth="0.9" />
-              {h.lit && <polygon points="0,0 15,0 15,6 0,11" fill="#FFD98C" opacity="0.24" />}
-              <line x1="7.5" y1="0" x2="7.5" y2="18" stroke="#241C16" strokeWidth="1.1" />
-              <line x1="0" y1="9" x2="15" y2="9" stroke="#241C16" strokeWidth="1.1" />
-              <rect x="-3" y="18" width="21" height="3" rx="0.6" fill="#635A52" stroke="#1B1715" strokeWidth="0.7" />
+              <rect x="-2" y="-2" width="19" height="22" fill="#1C1614" stroke="#140F0E" strokeWidth="0.9" />
+              <rect width="15" height="18" fill={h.lit ? "#D49B46" : "#253445"} stroke="#161210" strokeWidth="0.9" />
+              {h.lit && <ellipse cx="7.5" cy="6" rx="6" ry="5" fill="#FFE8A6" opacity="0.58" />}
+              <path d="M0,0 Q4,8 1,18 L0,18 Z" fill="#211615" opacity="0.45" />
+              <path d="M15,0 Q11,8 14,18 L15,18 Z" fill="#211615" opacity="0.45" />
+              <polygon points="2,0 5,0 1,18 -1,18" fill="#FFFFFF" opacity="0.22" />
+              <line x1="7.5" y1="0" x2="7.5" y2="18" stroke="#241C16" strokeWidth="1.2" />
+              <line x1="0" y1="9" x2="15" y2="9" stroke="#241C16" strokeWidth="1.2" />
+              <rect x="-3" y="-4" width="21" height="2.8" fill="#70665E" stroke="#1B1715" strokeWidth="0.6" />
+              <rect x="-3" y="18" width="21" height="3.2" rx="0.6" fill="#786F66" stroke="#1B1715" strokeWidth="0.7" />
             </g>
             {/* Recessed wooden plank door + 2.5D stone stoop step + awning */}
             <g transform={`translate(${h.w * 0.54}, ${h.h * 0.44})`}>
