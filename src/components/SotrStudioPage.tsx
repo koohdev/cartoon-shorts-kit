@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { type HaymitchShot1StageHandle } from "../characters/haymitch/HaymitchShot1Stage";
+import { type HaymitchShot0StageHandle } from "../characters/sotr/HaymitchShot0Stage";
 import { type HaymitchShot2StageHandle } from "../characters/sotr/HaymitchShot2Stage";
 import { type HaymitchShot3StageHandle } from "../characters/sotr/HaymitchShot3Stage";
 import { type HaymitchShot4StageHandle } from "../characters/sotr/HaymitchShot4Stage";
@@ -116,7 +117,11 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
     loadShotSettings("sotr_shot9_v1", (r) => shot9Controller.sanitizeSettings(r))
   );
   const [localExporting, setLocalExporting] = useState(false);
+  const [shot0Playing, setShot0Playing] = useState(true);
+  const [shot0Tick, setShot0Tick] = useState(0);
+  const [shot0ResetKey, setShot0ResetKey] = useState(0);
 
+  const shot0Ref = useRef<HaymitchShot0StageHandle | null>(null);
   const shot2Ref = useRef<HaymitchShot2StageHandle | null>(null);
   const shot3Ref = useRef<HaymitchShot3StageHandle | null>(null);
   const shot4Ref = useRef<HaymitchShot4StageHandle | null>(null);
@@ -136,7 +141,8 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
   useEffect(() => saveShotSettings("sotr_shot9_v1", shot9), [shot9]);
 
   const isPlaying =
-    activeShot === "shot1" ? haymitch.playing
+    activeShot === "shot0" ? shot0Playing
+    : activeShot === "shot1" ? haymitch.playing
     : activeShot === "shot2" ? shot2.playing
     : activeShot === "shot3" ? shot3.playing
     : activeShot === "shot4" ? shot4.playing
@@ -148,7 +154,11 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
 
   const activateShotForReel = (shot: SotrShotTag) => {
     setActiveShot(shot);
-    if (shot === "shot1") onUpdateHaymitch({ cameraPhase: "auto", playing: true, playbackTick: 0 });
+    if (shot === "shot0") {
+      setShot0Tick(0);
+      setShot0ResetKey((k) => k + 1);
+      setShot0Playing(true);
+    } else if (shot === "shot1") onUpdateHaymitch({ cameraPhase: "auto", playing: true, playbackTick: 0 });
     else if (shot === "shot2") setShot2((p) => ({ ...p, cutMode: "auto", playing: true, playbackTick: 0 }));
     else if (shot === "shot3") setShot3((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
     else if (shot === "shot4") setShot4((p) => ({ ...p, phaseMode: "auto", playing: true, playbackTick: 0 }));
@@ -171,7 +181,8 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
 
   const handleTogglePlay = () => {
     if (reelPlaying && isPlaying) stopReel();
-    if (activeShot === "shot1") onUpdateHaymitch({ playing: !haymitch.playing });
+    if (activeShot === "shot0") setShot0Playing((p) => !p);
+    else if (activeShot === "shot1") onUpdateHaymitch({ playing: !haymitch.playing });
     else if (activeShot === "shot2") setShot2((p) => ({ ...p, playing: !p.playing }));
     else if (activeShot === "shot3") setShot3((p) => ({ ...p, playing: !p.playing }));
     else if (activeShot === "shot4") setShot4((p) => ({ ...p, playing: !p.playing }));
@@ -183,7 +194,11 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
   };
 
   const handleResetActive = () => {
-    if (activeShot === "shot1") onReset();
+    if (activeShot === "shot0") {
+      setShot0Tick(0);
+      setShot0ResetKey((k) => k + 1);
+      setShot0Playing(true);
+    } else if (activeShot === "shot1") onReset();
     else if (activeShot === "shot2") setShot2({ ...DEFAULT_SHOT2_SETTINGS });
     else if (activeShot === "shot3") setShot3({ ...DEFAULT_SHOT3_SETTINGS });
     else if (activeShot === "shot4") setShot4({ ...DEFAULT_SHOT4_SETTINGS });
@@ -199,7 +214,8 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
     if (activeShot === "shot1") return onExportPng();
     setLocalExporting(true);
     try {
-      if (activeShot === "shot2") await shot2Ref.current?.exportPng(`shot2-${shot2.cutMode}.png`);
+      if (activeShot === "shot0") await shot0Ref.current?.exportPng("shot0-intro-broll.png");
+      else if (activeShot === "shot2") await shot2Ref.current?.exportPng(`shot2-${shot2.cutMode}.png`);
       else if (activeShot === "shot3") await shot3Ref.current?.exportPng(`shot3-kitchen-${shot3.phaseMode}.png`);
       else if (activeShot === "shot4") await shot4Ref.current?.exportPng(`shot4-square-${shot4.phaseMode}.png`);
       else if (activeShot === "shot5") await shot5Ref.current?.exportPng(`shot5-archive-${shot5.phaseMode}.png`);
@@ -213,7 +229,8 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
   };
 
   const handleExportActiveSvg = () => {
-    if (activeShot === "shot1") onExportSvg();
+    if (activeShot === "shot0") shot0Ref.current?.exportSvg("shot0-intro-broll.svg");
+    else if (activeShot === "shot1") onExportSvg();
     else if (activeShot === "shot2") shot2Ref.current?.exportSvg(`shot2-${shot2.cutMode}.svg`);
     else if (activeShot === "shot3") shot3Ref.current?.exportSvg(`shot3-kitchen-${shot3.phaseMode}.svg`);
     else if (activeShot === "shot4") shot4Ref.current?.exportSvg(`shot4-square-${shot4.phaseMode}.svg`);
@@ -222,6 +239,21 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
     else if (activeShot === "shot7") shot7Ref.current?.exportSvg(`shot7-wall-${shot7.phaseMode}.svg`);
     else if (activeShot === "shot8") shot8Ref.current?.exportSvg(`shot8-bowls-${shot8.phaseMode}.svg`);
     else if (activeShot === "shot9") shot9Ref.current?.exportSvg(`shot9-arena-${shot9.phaseMode}.svg`);
+  };
+
+  const allCaptionsVisible = haymitch.showCaptions;
+
+  const handleToggleAllCaptions = () => {
+    const next = !allCaptionsVisible;
+    onUpdateHaymitch({ showCaptions: next });
+    setShot2((p) => ({ ...p, showCaptions: next }));
+    setShot3((p) => ({ ...p, showCaptions: next }));
+    setShot4((p) => ({ ...p, showCaptions: next }));
+    setShot5((p) => ({ ...p, showCaptions: next }));
+    setShot6((p) => ({ ...p, showCaptions: next }));
+    setShot7((p) => ({ ...p, showCaptions: next }));
+    setShot8((p) => ({ ...p, showCaptions: next }));
+    setShot9((p) => ({ ...p, showCaptions: next }));
   };
 
   const isBusy = exporting || localExporting;
@@ -241,6 +273,8 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
         isBusy={isBusy}
         reelPlaying={reelPlaying}
         reelStatus={reelStatus}
+        allCaptionsVisible={allCaptionsVisible}
+        onToggleAllCaptions={handleToggleAllCaptions}
         onToggleReel={toggleReel}
         onSelectShot={handleManualSelectShot}
         onBackToMainStudio={onBackToMainStudio}
@@ -259,6 +293,7 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
         ) : (
           <SotrShotViewport
             activeShot={activeShot}
+            shot0Ref={shot0Ref}
             shot1Ref={stageRef}
             shot2Ref={shot2Ref}
             shot3Ref={shot3Ref}
@@ -280,6 +315,9 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
             silhouetteMode={silhouetteMode}
             grainEnabled={grainEnabled}
             grainIntensity={grainIntensity}
+            shot0Playing={shot0Playing}
+            shot0Tick={shot0Tick}
+            shot0ResetKey={shot0ResetKey}
           />
         )}
       </main>

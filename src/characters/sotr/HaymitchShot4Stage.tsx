@@ -7,6 +7,7 @@ import {
   shot4Controller,
   type Shot4PhaseId,
 } from "../../logic/sotrShot4State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT4_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -21,6 +22,7 @@ import { Shot4ForegroundRoofs } from "./Shot4ForegroundRoofs";
 import { Shot4JusticeBuildingBack } from "./Shot4JusticeBuilding";
 import { Shot4SquareProps } from "./Shot4SquareProps";
 import { SotrShaderCanvas, type SotrShaderCanvasHandle } from "./SotrShaderCanvas";
+import { CharacterRig, NEUTRAL_CUTOUT_FRAME } from "../system";
 
 export interface HaymitchShot4StageProps {
   phaseMode: Shot4PhaseId;
@@ -75,7 +77,7 @@ export const HaymitchShot4Stage = forwardRef<HaymitchShot4StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT4_TOTAL_TICKS,
-      SHOT4_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot4 / 1000,
       animate && phaseMode === "auto"
     );
 
@@ -169,16 +171,85 @@ export const HaymitchShot4Stage = forwardRef<HaymitchShot4StageHandle, HaymitchS
               />
             </g>
 
-            {/* Atmospheric widescreen vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#05070D"
-              strokeWidth="22"
-              opacity="0.4"
-              pointerEvents="none"
-            />
+            {/* Katniss Everdeen half-body slide-up cameo + Doomstadt Title Overlay synced to "Katniss Everdeen" */}
+            {frame.progress >= 0.58 && frame.progress <= 0.90 && (() => {
+              const localP = (frame.progress - 0.58) / (0.90 - 0.58);
+              // Smooth ease-out slide in from bottom (0..0.20), hold (0.20..0.80), ease-in slide back down (0.80..1.0)
+              const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+              const slideT =
+                localP < 0.2
+                  ? easeOutCubic(localP / 0.2)
+                  : localP > 0.8
+                    ? 1 - Math.pow((localP - 0.8) / 0.2, 2)
+                    : 1;
+              const katnissY = 530 + (438 - 530) * slideT;
+              const overlayOpacity = Math.max(0, Math.min(1, slideT * 1.15));
+              const waveAngle = -118 + Math.sin(localP * Math.PI * 8) * 20;
+              const isBlink = localP > 0.56 && localP < 0.62;
+              const katnissFrame = {
+                ...NEUTRAL_CUTOUT_FRAME,
+                facingFlip: 1 as const,
+                rightArmAngleDelta: waveAngle,
+                leftArmAngleDelta: 10,
+                headTiltDeg: Math.sin(localP * Math.PI * 2) * 4.5,
+                bodyBounceY: -Math.abs(Math.sin(localP * Math.PI * 4)) * 2.5,
+                eyeState: isBlink ? ("squint" as const) : localP < 0.28 ? ("wide" as const) : ("neutral" as const),
+                mouthShape: localP > 0.18 && localP < 0.78 ? ("small" as const) : ("closed" as const),
+              };
+              return (
+                <g pointerEvents="none" data-testid="shot4-katniss-overlay">
+                  <g transform={`translate(0, ${(katnissY - 438).toFixed(1)})`}>
+                    <CharacterRig
+                      characterId="katniss"
+                      variantId="arena"
+                      pose="wave"
+                      animAction="idle"
+                      heldProp="none"
+                      side="left"
+                      x={124}
+                      y={438}
+                      scale={1.85}
+                      animate={animate}
+                      silhouetteMode={silhouetteMode}
+                      frameOverride={katnissFrame}
+                      idPrefix={`${idPrefix}-katniss`}
+                    />
+                  </g>
+                  <g opacity={overlayOpacity.toFixed(2)}>
+                    <text
+                      x="358"
+                      y="198"
+                      textAnchor="middle"
+                      fontFamily="Bricolage Grotesque, Plus Jakarta Sans, sans-serif"
+                      fontWeight="800"
+                      fontSize="56"
+                      letterSpacing="-0.03em"
+                      fill="#FFFFFF"
+                      style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.52))" }}
+                    >
+                      Katniss
+                    </text>
+                    <path
+                      d="M274,214 C252,232 232,248 202,254"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth="4.6"
+                      strokeLinecap="round"
+                      style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.45))" }}
+                    />
+                    <path
+                      d="M214,242 L198,255 L218,263"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth="4.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.45))" }}
+                    />
+                  </g>
+                </g>
+              );
+            })()}
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot4-caption-overlay">

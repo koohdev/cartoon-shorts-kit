@@ -7,6 +7,7 @@ import {
   shot2Controller,
   type Shot2CutId,
 } from "../../logic/sotrShot2State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT2_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -71,7 +72,7 @@ export const HaymitchShot2Stage = forwardRef<HaymitchShot2StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT2_TOTAL_TICKS,
-      SHOT2_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot2 / 1000,
       animate
     );
 
@@ -200,17 +201,6 @@ export const HaymitchShot2Stage = forwardRef<HaymitchShot2StageHandle, HaymitchS
                 pointerEvents="none"
               />
             )}
-
-            {/* Cinematic vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#05070D"
-              strokeWidth="20"
-              opacity="0.38"
-              pointerEvents="none"
-            />
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot2-caption-overlay">

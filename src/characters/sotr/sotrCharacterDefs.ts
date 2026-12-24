@@ -18,7 +18,7 @@ export const YOUNG_HAYMITCH_RIG_DEF: CharacterDefinition = {
   scenes: ["clock"],
   defaultVariant: "arena",
   proportions: {
-    armOffsetX: 18.2,
+    armOffsetX: 15.2,
     armWidth: 10.2,
     neckUsesSkin: true,
     friendlySmile: false,
@@ -92,7 +92,7 @@ export const SILKA_SHARP_RIG_DEF: CharacterDefinition = {
   scenes: ["clock"],
   defaultVariant: "arena",
   proportions: {
-    armOffsetX: 17.6,
+    armOffsetX: 14.8,
     armWidth: 9.8,
     neckUsesSkin: true,
     friendlySmile: false,

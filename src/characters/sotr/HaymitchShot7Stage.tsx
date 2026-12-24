@@ -7,6 +7,7 @@ import {
   shot7Controller,
   type Shot7PhaseId,
 } from "../../logic/sotrShot7State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT7_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -74,7 +75,7 @@ export const HaymitchShot7Stage = forwardRef<HaymitchShot7StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT7_TOTAL_TICKS,
-      SHOT7_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot7 / 1000,
       animate && phaseMode === "auto"
     );
 
@@ -173,17 +174,6 @@ export const HaymitchShot7Stage = forwardRef<HaymitchShot7StageHandle, HaymitchS
                 <Shot7ForegroundRailAndBacks idPrefix={`${idPrefix}-fg`} frame={frame} />
               </g>
             )}
-
-            {/* Cool overcast Seam vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#07090F"
-              strokeWidth="24"
-              opacity="0.54"
-              pointerEvents="none"
-            />
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot7-caption-overlay">

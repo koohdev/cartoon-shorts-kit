@@ -333,38 +333,49 @@ export const SnowcappedVolcanoProp: React.FC<{
   scale?: number;
   plumeShift?: number;
   idPrefix?: string;
-}> = ({ x, y, scale = 1, plumeShift = 0, idPrefix = "s9-volc" }) => {
+  layer?: "all" | "base" | "peak";
+}> = ({ x, y, scale = 1, plumeShift = 0, idPrefix = "s9-volc", layer = "all" }) => {
   const geo = useMemo(() => volcanoBuilder.build(17), []);
+  const showBase = layer === "all" || layer === "base";
+  const showPeak = layer === "all" || layer === "peak";
 
   return (
     <g transform={`translate(${x}, ${y}) scale(${scale})`}>
-      <defs>
-        <radialGradient id={`${idPrefix}-lava-glow`} cx="50%" cy="50%" r="55%">
-          <stop offset="0%" stopColor="#FFE580" stopOpacity="0.96" />
-          <stop offset="42%" stopColor="#FF6B24" stopOpacity="0.88" />
-          <stop offset="76%" stopColor="#A62210" stopOpacity="0.65" />
-          <stop offset="100%" stopColor="#1B0D0F" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={`${idPrefix}-caldera-bounce`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FF7E36" stopOpacity="0.34" />
-          <stop offset="100%" stopColor="#FF4818" stopOpacity="0" />
-        </radialGradient>
-      </defs>
+      {showPeak && (
+        <defs>
+          <radialGradient id={`${idPrefix}-lava-glow`} cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="#FFE580" stopOpacity="0.96" />
+            <stop offset="42%" stopColor="#FF6B24" stopOpacity="0.88" />
+            <stop offset="76%" stopColor="#A62210" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#1B0D0F" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={`${idPrefix}-caldera-bounce`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FF7E36" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#FF4818" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+      )}
 
-      {/* Directional top-down cast shadow stretching down-right into forest canopy */}
-      <path d={geo.shadowPath} fill="#06140B" opacity="0.52" />
+      {showBase && (
+        <>
+          {/* Directional top-down cast shadow stretching down-right into forest canopy */}
+          <path d={geo.shadowPath} fill="#06140B" opacity="0.52" />
 
-      {/* Grounded mossy scree apron blending volcano base into surrounding woods */}
-      <path d={geo.apronPath} fill="#163921" stroke="#0B1E11" strokeWidth="1.2" opacity="0.94" />
+          {/* Grounded mossy scree apron blending volcano base into surrounding woods */}
+          <path d={geo.apronPath} fill="#163921" stroke="#0B1E11" strokeWidth="1.2" opacity="0.94" />
+        </>
+      )}
 
-      {/* Base dark basalt silhouette */}
-      <path
-        d={geo.basePath}
-        fill="#222634"
-        stroke="#11141E"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
+      {showPeak && (
+        <>
+          {/* Base dark basalt silhouette */}
+          <path
+            d={geo.basePath}
+            fill="#222634"
+            stroke="#11141E"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
 
       {/* Faceted radial basalt slopes */}
       {geo.facets.map((f) => (
@@ -520,6 +531,8 @@ export const SnowcappedVolcanoProp: React.FC<{
           opacity="0.45"
         />
       </g>
+        </>
+      )}
     </g>
   );
 };

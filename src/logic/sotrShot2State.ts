@@ -25,7 +25,7 @@ export const SHOT2_VO_SEGMENTS = [
     startTick: 0,
     endTick: 9,
     cut: "fuse" as const,
-    text: "He set a bomb under the ground,",
+    text: "He planted a charge under the ground,",
   },
   {
     startTick: 10,

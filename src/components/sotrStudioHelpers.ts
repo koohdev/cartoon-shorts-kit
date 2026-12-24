@@ -1,4 +1,5 @@
 export type SotrViewId =
+  | "shot0"
   | "shot1"
   | "shot2"
   | "shot3"
@@ -14,6 +15,7 @@ export function resolveInitialSotrShot(): SotrViewId {
   try {
     const params = new URLSearchParams(window.location.search);
     const v = params.get("view")?.toLowerCase();
+    if (v === "shot0" || v === "intro" || v === "broll") return "shot0";
     if (v === "shot2" || v === "montage") return "shot2";
     if (v === "shot3" || v === "kitchen") return "shot3";
     if (v === "shot4" || v === "square") return "shot4";
@@ -24,6 +26,7 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (v === "shot9" || v === "arena" || v === "meadow") return "shot9";
     if (v === "library") return "library";
     const s = params.get("shot")?.toLowerCase();
+    if (s === "0" || s === "shot0") return "shot0";
     if (s === "2" || s === "shot2") return "shot2";
     if (s === "3" || s === "shot3") return "shot3";
     if (s === "4" || s === "shot4") return "shot4";
@@ -36,7 +39,7 @@ export function resolveInitialSotrShot(): SotrViewId {
   } catch {
     // ignore malformed query
   }
-  return "shot1";
+  return "shot0";
 }
 
 export function loadShotSettings<T>(key: string, sanitize: (raw: Partial<T> | null) => T): T {

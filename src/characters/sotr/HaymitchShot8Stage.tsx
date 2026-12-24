@@ -7,6 +7,7 @@ import {
   shot8Controller,
   type Shot8PhaseId,
 } from "../../logic/sotrShot8State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT8_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -74,7 +75,7 @@ export const HaymitchShot8Stage = forwardRef<HaymitchShot8StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT8_TOTAL_TICKS,
-      SHOT8_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot8 / 1000,
       animate && phaseMode === "auto"
     );
 
@@ -183,17 +184,6 @@ export const HaymitchShot8Stage = forwardRef<HaymitchShot8StageHandle, HaymitchS
                 <Shot8ForegroundSlipsLayer idPrefix={`${idPrefix}-fg`} frame={frame} />
               </g>
             )}
-
-            {/* Crisp cinematic vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#06080E"
-              strokeWidth="22"
-              opacity="0.46"
-              pointerEvents="none"
-            />
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot8-caption-overlay">

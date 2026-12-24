@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { type Shot9FrameState } from "../../logic/sotrShot9State";
 import { SnowcappedVolcanoProp } from "./TopDownVolcanoProp";
 
@@ -102,29 +102,39 @@ export const Shot9LandscapeBackdrop: React.FC<Shot9LandscapeBackdropProps> = ({
     return <rect x="-720" y="-720" width="1440" height="1440" fill="#1A4224" />;
   }
 
-  // Outer gnarled woods ring tightly embracing the clearing
-  const trees = Array.from({ length: 38 }).map((_, i) => {
-    const a = (i / 38) * Math.PI * 2 + seeded(i * 4.7) * 0.14;
-    const dist = 228 + seeded(i * 9.3) * 68;
-    return {
-      x: Math.cos(a) * dist,
-      y: Math.sin(a) * dist,
-      r: 22 + seeded(i * 3.1) * 14,
-      seed: i + 1,
-    };
-  });
-
-  // Extra dense outer forest canopy filling EVERY 16:9 corner across any spin angle
-  const outerTrees = Array.from({ length: 30 }).map((_, i) => {
-    const a = (i / 30) * Math.PI * 2 + 0.08;
-    const dist = 326 + seeded(i * 11.7) * 90;
-    return {
-      x: Math.cos(a) * dist,
-      y: Math.sin(a) * dist,
-      r: 28 + seeded(i * 5.9) * 18,
-      seed: i + 40,
-    };
-  });
+  // Memoize dense tree rings once so 60fps spin never recomputes 75 SVG paths per frame
+  const { trees, outerTrees, foothillTrees } = useMemo(() => {
+    const inner = Array.from({ length: 38 }).map((_, i) => {
+      const a = (i / 38) * Math.PI * 2 + seeded(i * 4.7) * 0.14;
+      const dist = 228 + seeded(i * 9.3) * 68;
+      return {
+        x: Math.cos(a) * dist,
+        y: Math.sin(a) * dist,
+        r: 22 + seeded(i * 3.1) * 14,
+        seed: i + 1,
+      };
+    });
+    const outer = Array.from({ length: 30 }).map((_, i) => {
+      const a = (i / 30) * Math.PI * 2 + 0.08;
+      const dist = 326 + seeded(i * 11.7) * 90;
+      return {
+        x: Math.cos(a) * dist,
+        y: Math.sin(a) * dist,
+        r: 28 + seeded(i * 5.9) * 18,
+        seed: i + 40,
+      };
+    });
+    const foot = [
+      { x: -78, y: -22, r: 19, seed: 71 },
+      { x: -66, y: 42, r: 20, seed: 74 },
+      { x: -16, y: 74, r: 19, seed: 77 },
+      { x: 42, y: 66, r: 21, seed: 81 },
+      { x: 78, y: 18, r: 18, seed: 85 },
+      { x: 64, y: -48, r: 19, seed: 89 },
+      { x: -18, y: -76, r: 18, seed: 93 },
+    ];
+    return { trees: inner, outerTrees: outer, foothillTrees: foot };
+  }, []);
 
   return (
     <g>
@@ -172,6 +182,17 @@ export const Shot9LandscapeBackdrop: React.FC<Shot9LandscapeBackdropProps> = ({
       <circle cx="0" cy="0" r="56" fill="none" stroke="#EFECE4" strokeWidth="1.2" opacity="0.72" />
       <circle cx="0" cy="0" r="44" fill="none" stroke="#6E695E" strokeWidth="1.2" strokeDasharray="8 6" opacity="0.58" />
 
+      {/* Volcano ground shadow and mossy green apron rendered beneath surrounding forest trees */}
+      <g transform="translate(298, -148)">
+        <SnowcappedVolcanoProp
+          x={0}
+          y={0}
+          scale={1.06}
+          idPrefix={`${idPrefix}-volc-base`}
+          layer="base"
+        />
+      </g>
+
       {/* Dense clusters of organic gnarled arena woods encircling the meadow bowl */}
       {outerTrees.map((t) => (
         <OverheadGnarledTree key={`ot-${t.seed}`} x={t.x} y={t.y} r={t.r} seed={t.seed} />
@@ -188,17 +209,10 @@ export const Shot9LandscapeBackdrop: React.FC<Shot9LandscapeBackdropProps> = ({
           scale={1.06}
           plumeShift={Math.sin(frame.cloudDrift * Math.PI * 2) * 0.45}
           idPrefix={`${idPrefix}-volc`}
+          layer="peak"
         />
         {/* Radial foothill tree tufts hugging the overhead volcano skirt into the surrounding woods */}
-        {[
-          { x: -78, y: -22, r: 19, seed: 71 },
-          { x: -66, y: 42, r: 20, seed: 74 },
-          { x: -16, y: 74, r: 19, seed: 77 },
-          { x: 42, y: 66, r: 21, seed: 81 },
-          { x: 78, y: 18, r: 18, seed: 85 },
-          { x: 64, y: -48, r: 19, seed: 89 },
-          { x: -18, y: -76, r: 18, seed: 93 },
-        ].map((ft) => (
+        {foothillTrees.map((ft) => (
           <OverheadGnarledTree key={`vft-${ft.seed}`} x={ft.x} y={ft.y} r={ft.r} seed={ft.seed} />
         ))}
       </g>

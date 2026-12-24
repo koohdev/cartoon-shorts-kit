@@ -7,6 +7,7 @@ import {
   planeTransformCss,
   type HaymitchCameraPhase,
 } from "../../logic/haymitchShot1State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import {
   CompositeStage25D,
@@ -78,7 +79,7 @@ export const HaymitchShot1Stage = forwardRef<
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT1_TOTAL_TICKS,
-      SHOT1_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot1 / 1000,
       animate && cameraPhase === "auto"
     );
 
@@ -204,17 +205,6 @@ export const HaymitchShot1Stage = forwardRef<
                 pointerEvents="none"
               />
             )}
-
-            {/* Subtle cinematic widescreen vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#05070D"
-              strokeWidth="22"
-              opacity="0.42"
-              pointerEvents="none"
-            />
 
             {/* Optional Shot 1 Story Captions & 5.0s Timeline Hairline */}
             {showCaptions && (

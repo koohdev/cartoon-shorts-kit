@@ -87,34 +87,30 @@ export const DenseGrassBank: React.FC<DenseGrassBankProps> = ({
     const baseH = maxHeight * (0.58 + r * 0.45);
     const wind = Math.sin(swayOffset + i * 0.45) * 2.6;
 
-    // Soft overlapping curved blades radiating from one shared grounded root clump
-    const bladeSpecs = [
-      { ox: -5, lean: -11 + wind, h: baseH * 0.72, c: palette[0] },
-      { ox: -2.2, lean: -4 + wind, h: baseH * 0.96, c: palette[1] },
-      { ox: 0.4, lean: 2 + wind, h: baseH * 1.05, c: palette[2] },
-      { ox: 3, lean: 8 + wind, h: baseH * 0.84, c: palette[1] },
-      { ox: 5.5, lean: 13 + wind, h: baseH * 0.62, c: palette[0] },
-    ];
+    // Lush sweeping S0-matching stroke grass blades fanning organically from root
+    const bladeScale = Math.max(0.55, baseH / 19);
+    const bladeColor = i % 2 === 0 ? palette[0] : palette[2];
+    const tuftSway = wind * 0.48;
 
     clusters.push(
       <g key={i}>
-        {/* Soft turf cushion anchoring the grass clump into the soil/rock */}
-        <ellipse cx={cx} cy={cy} rx="12" ry="4.5" fill={palette[0]} opacity="0.72" />
-        {bladeSpecs.map((b, bi) => {
-          const rx = cx + b.ox;
-          const tipX = rx + b.lean;
-          const tipY = cy - b.h;
-          const ctrlX = rx + b.lean * 0.28;
-          const ctrlY = cy - b.h * 0.62;
-          return (
-            <path
-              key={bi}
-              d={`M${(rx - 2.3).toFixed(1)},${(cy + 1).toFixed(1)} Q${(ctrlX - 1.2).toFixed(1)},${ctrlY.toFixed(1)} ${tipX.toFixed(1)},${tipY.toFixed(1)} Q${(ctrlX + 1.8).toFixed(1)},${ctrlY.toFixed(1)} ${(rx + 2.3).toFixed(1)},${(cy + 1).toFixed(1)} Z`}
-              fill={b.c}
-              opacity={bi === 2 ? "0.96" : "0.88"}
-            />
-          );
-        })}
+        <g transform={`translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${bladeScale.toFixed(2)})`}>
+          <path
+            d={`M-7,0 Q${(-9 + tuftSway).toFixed(1)},-9 ${(-12 + tuftSway * 1.4).toFixed(1)},-15 M-2,0 Q${(-3 + tuftSway).toFixed(1)},-12 ${(tuftSway * 1.3).toFixed(1)},-20 M3,0 Q${(4 + tuftSway).toFixed(1)},-10 ${(8 + tuftSway * 1.2).toFixed(1)},-16 M7,0 Q${(10 + tuftSway).toFixed(1)},-7 ${(13 + tuftSway * 1.2).toFixed(1)},-11`}
+            fill="none"
+            stroke={bladeColor}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d={`M-4,0 Q${(-5 + tuftSway).toFixed(1)},-8 ${(-7 + tuftSway * 1.2).toFixed(1)},-13 M1,0 Q${(2 + tuftSway).toFixed(1)},-9 ${(5 + tuftSway * 1.1).toFixed(1)},-14`}
+            fill="none"
+            stroke={palette[1]}
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            opacity="0.88"
+          />
+        </g>
         {includeWildflowers && i % 5 === 1 && (
           <g>
             <path

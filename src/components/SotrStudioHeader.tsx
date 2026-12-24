@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, Download, Library, Pause, Play } from "lucide-react";
+import { ArrowLeft, Captions, CaptionsOff, Download, Library, Pause, Play } from "lucide-react";
 import { sotrPropRegistry } from "../library/sotrPropRegistry";
 import { type ReelStatus } from "../logic/sotrReelController";
 import { type SotrViewId } from "./sotrStudioHelpers";
@@ -9,6 +9,8 @@ interface SotrStudioHeaderProps {
   isBusy: boolean;
   reelPlaying: boolean;
   reelStatus: ReelStatus;
+  allCaptionsVisible: boolean;
+  onToggleAllCaptions: () => void;
   onToggleReel: () => void;
   onSelectShot: (shot: SotrViewId) => void;
   onBackToMainStudio: () => void;
@@ -23,12 +25,15 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
   isBusy,
   reelPlaying,
   reelStatus,
+  allCaptionsVisible,
+  onToggleAllCaptions,
   onToggleReel,
   onSelectShot,
   onBackToMainStudio,
   onExportPng,
 }) => {
   const navItems: Array<{ id: SotrViewId; label: string; shortLabel: string; testId: string }> = [
+    { id: "shot0", label: "S0 · Intro", shortLabel: "S0", testId: "sotr-nav-shot0" },
     { id: "shot1", label: "S1 · Sub-A", shortLabel: "S1", testId: "sotr-nav-shot1" },
     { id: "shot2", label: "S2 · Montage", shortLabel: "S2", testId: "sotr-nav-shot2" },
     { id: "shot3", label: "S3 · Kitchen", shortLabel: "S3", testId: "sotr-nav-shot3" },
@@ -97,6 +102,26 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleAllCaptions}
+            aria-pressed={allCaptionsVisible}
+            aria-label={allCaptionsVisible ? "Hide all captions" : "Show all captions"}
+            data-testid="btn-toggle-all-captions"
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              allCaptionsVisible
+                ? "bg-white/[0.12] text-[#FAF5E8] hover:bg-white/[0.18]"
+                : "bg-white/[0.04] text-[#8B97B4] hover:bg-white/[0.1] hover:text-white"
+            }`}
+          >
+            {allCaptionsVisible ? (
+              <Captions className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <CaptionsOff className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span className="hidden md:inline">{allCaptionsVisible ? "CC On" : "CC Off"}</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleReel}

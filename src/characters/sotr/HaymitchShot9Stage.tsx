@@ -7,6 +7,7 @@ import {
   shot9Controller,
   type Shot9PhaseId,
 } from "../../logic/sotrShot9State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT9_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -75,7 +76,7 @@ export const HaymitchShot9Stage = forwardRef<HaymitchShot9StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT9_TOTAL_TICKS,
-      SHOT9_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot9 / 1000,
       animate && phaseMode === "auto"
     );
 
@@ -120,7 +121,7 @@ export const HaymitchShot9Stage = forwardRef<HaymitchShot9StageHandle, HaymitchS
               <SilhouetteFilterDef id={`${idPrefix}-back-sil`} preset="architecture" />
             </defs>
             <g filter={silhouetteMode ? `url(#${idPrefix}-back-sil)` : undefined}>
-              <g transform={ringTransform}>
+              <g transform={ringTransform} style={{ willChange: "transform" }}>
                 <Shot9LandscapeBackdrop
                   idPrefix={`${idPrefix}-land`}
                   frame={frame}
@@ -160,7 +161,7 @@ export const HaymitchShot9Stage = forwardRef<HaymitchShot9StageHandle, HaymitchS
             </defs>
 
             {/* Layer 3 & 2 rotating smoothly overhead together so tributes stay locked on steel pedestals */}
-            <g transform={ringTransform} opacity={0.999}>
+            <g transform={ringTransform} opacity={0.999} style={{ willChange: "transform" }}>
               <Shot9CornucopiaAndFlowers
                 idPrefix={`${idPrefix}-cf`}
                 frame={frame}
@@ -173,17 +174,6 @@ export const HaymitchShot9Stage = forwardRef<HaymitchShot9StageHandle, HaymitchS
 
             {/* Layer 1: Drifting white cloud wisps & wind-swept meadow pollen */}
             {showCloudPollen && <Shot9CloudPollenLayer frame={frame} />}
-
-            {/* Crisp subtle lens vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#06080E"
-              strokeWidth="20"
-              opacity="0.38"
-              pointerEvents="none"
-            />
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot9-caption-overlay">

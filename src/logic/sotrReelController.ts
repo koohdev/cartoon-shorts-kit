@@ -1,4 +1,5 @@
 export type ReelShotId =
+  | "shot0"
   | "shot1"
   | "shot2"
   | "shot3"
@@ -10,6 +11,7 @@ export type ReelShotId =
   | "shot9";
 
 export const SHOT_SEQUENCE: readonly ReelShotId[] = [
+  "shot0",
   "shot1",
   "shot2",
   "shot3",
@@ -22,6 +24,22 @@ export const SHOT_SEQUENCE: readonly ReelShotId[] = [
 ];
 
 export const REEL_SHOT_DURATION_MS = 5000;
+
+/**
+ * Per-shot durations synced to public/audio/v2.mp3 (exact 57.73s).
+ */
+export const REEL_SHOT_DURATIONS_MS: Record<ReelShotId, number> = {
+  shot0: 5800,
+  shot1: 2100,
+  shot2: 6800,
+  shot3: 9300,
+  shot4: 6000,
+  shot5: 6000,
+  shot6: 5000,
+  shot7: 5700,
+  shot8: 7300,
+  shot9: 3730,
+};
 
 export interface ReelStatus {
   shot: ReelShotId;
@@ -36,22 +54,62 @@ export interface ReelStatus {
 }
 
 /**
- * Pure OOP timeline controller for continuous playback across all 9 shots (00:00–00:45).
+ * Pure OOP timeline controller for continuous playback across all 9 shots,
+ * synced to per-shot voiceover durations.
  */
 export class SotrReelController {
   readonly sequence: readonly ReelShotId[];
   readonly shotDurationMs: number;
+  readonly shotDurationsMs: Record<ReelShotId, number>;
 
   constructor(
     sequence: readonly ReelShotId[] = SHOT_SEQUENCE,
-    shotDurationMs: number = REEL_SHOT_DURATION_MS
+    shotDurationMs: number = REEL_SHOT_DURATION_MS,
+    shotDurationsMs?: Partial<Record<ReelShotId, number>>
   ) {
     this.sequence = sequence;
     this.shotDurationMs = shotDurationMs;
+    this.shotDurationsMs = sequence.reduce(
+      (acc, id) => {
+        acc[id] = shotDurationsMs?.[id] ?? shotDurationMs;
+        return acc;
+      },
+      {} as Record<ReelShotId, number>
+    );
+  }
+
+  getShotDurationMs(shot: ReelShotId): number {
+    return this.shotDurationsMs[shot] ?? this.shotDurationMs;
+  }
+
+  getShotStartMs(shot: ReelShotId): number {
+    const idx = this.getIndex(shot);
+    let sum = 0;
+    for (let i = 0; i < idx; i++) {
+      sum += this.getShotDurationMs(this.sequence[i]);
+    }
+    return sum;
+  }
+
+  getShotAtTimeMs(totalMs: number): { shot: ReelShotId; shotElapsedMs: number } {
+    let cursor = 0;
+    const clamped = Math.max(0, totalMs);
+    for (let i = 0; i < this.sequence.length; i++) {
+      const id = this.sequence[i];
+      const dur = this.getShotDurationMs(id);
+      if (clamped < cursor + dur || i === this.sequence.length - 1) {
+        return {
+          shot: id,
+          shotElapsedMs: Math.min(dur, clamped - cursor),
+        };
+      }
+      cursor += dur;
+    }
+    return { shot: this.sequence[0], shotElapsedMs: 0 };
   }
 
   get totalDurationMs(): number {
-    return this.sequence.length * this.shotDurationMs;
+    return this.sequence.reduce((sum, id) => sum + this.getShotDurationMs(id), 0);
   }
 
   getIndex(shot: ReelShotId): number {
@@ -74,15 +132,16 @@ export class SotrReelController {
 
   computeStatus(shot: ReelShotId, rawShotElapsedMs: number): ReelStatus {
     const index = this.getIndex(shot);
-    const shotElapsedMs = Math.max(0, Math.min(this.shotDurationMs, rawShotElapsedMs));
-    const totalElapsedMs = index * this.shotDurationMs + shotElapsedMs;
+    const shotDur = this.getShotDurationMs(shot);
+    const shotElapsedMs = Math.max(0, Math.min(shotDur, rawShotElapsedMs));
+    const totalElapsedMs = this.getShotStartMs(shot) + shotElapsedMs;
     const totalDurationMs = this.totalDurationMs;
     return {
       shot,
       index,
       totalShots: this.sequence.length,
       shotElapsedMs,
-      shotProgress: this.shotDurationMs > 0 ? shotElapsedMs / this.shotDurationMs : 0,
+      shotProgress: shotDur > 0 ? shotElapsedMs / shotDur : 0,
       totalElapsedMs,
       totalDurationMs,
       totalProgress: totalDurationMs > 0 ? totalElapsedMs / totalDurationMs : 0,
@@ -91,4 +150,8 @@ export class SotrReelController {
   }
 }
 
-export const reelController = new SotrReelController();
+export const reelController = new SotrReelController(
+  SHOT_SEQUENCE,
+  REEL_SHOT_DURATION_MS,
+  REEL_SHOT_DURATIONS_MS
+);

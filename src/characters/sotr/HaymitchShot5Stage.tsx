@@ -7,6 +7,7 @@ import {
   shot5Controller,
   type Shot5PhaseId,
 } from "../../logic/sotrShot5State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT5_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -71,7 +72,7 @@ export const HaymitchShot5Stage = forwardRef<HaymitchShot5StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT5_TOTAL_TICKS,
-      SHOT5_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot5 / 1000,
       animate && phaseMode === "auto"
     );
 
@@ -159,17 +160,6 @@ export const HaymitchShot5Stage = forwardRef<HaymitchShot5StageHandle, HaymitchS
                 showDustMotes={showDustMotes}
               />
             </g>
-
-            {/* Rich cinematic dark Capitol archive vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#050307"
-              strokeWidth="28"
-              opacity="0.54"
-              pointerEvents="none"
-            />
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot5-caption-overlay">

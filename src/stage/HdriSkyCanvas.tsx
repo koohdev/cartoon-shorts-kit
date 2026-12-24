@@ -115,22 +115,22 @@ const SKY_FRAG = /* glsl */ `
     vec2 hdriUv = vec2(fract(uv.x + uTime * 0.003), mix(0.47, 0.99, skyT));
     vec3 skyCol = texture2D(uHdriMap, hdriUv).rgb;
 
-    // Soft drifting afternoon cumulus cloud layers
+    // Soft drifting afternoon cumulus cloud layers (boosted density & puffiness)
     if (uShowClouds > 0.5) {
       vec2 cloudUvA = vec2(uv.x * 3.4 + uTime * 0.015, skyT * 2.5);
       float cA = fbm(cloudUvA) * 0.72 + fbm(cloudUvA * 2.2 - vec2(uTime * 0.01, 1.3)) * 0.28;
-      float bandA = smoothstep(0.08, 0.32, skyT) * (1.0 - smoothstep(0.68, 0.97, skyT));
-      float alphaA = smoothstep(0.45, 0.72, cA) * bandA;
-      float sunSideA = smoothstep(0.40, 0.78, fbm(cloudUvA + vec2(0.07, 0.11)));
-      vec3 colA = mix(uCloudShadow, uCloudLit, clamp(sunSideA * 0.78 + 0.3, 0.0, 1.0));
-      skyCol = mix(skyCol, colA, alphaA * 0.85);
+      float bandA = smoothstep(0.06, 0.26, skyT) * (1.0 - smoothstep(0.74, 0.99, skyT));
+      float alphaA = smoothstep(0.32, 0.62, cA) * bandA;
+      float sunSideA = smoothstep(0.36, 0.74, fbm(cloudUvA + vec2(0.07, 0.11)));
+      vec3 colA = mix(uCloudShadow, uCloudLit, clamp(sunSideA * 0.80 + 0.32, 0.0, 1.0));
+      skyCol = mix(skyCol, colA, alphaA * 0.92);
 
       // High altitude cirrus wisps
       vec2 cloudUvB = vec2(uv.x * 5.6 + uTime * 0.008, skyT * 4.2 + 2.1);
       float cB = fbm(cloudUvB);
-      float bandB = smoothstep(0.48, 0.72, skyT) * (1.0 - smoothstep(0.88, 1.0, skyT));
-      float alphaB = smoothstep(0.56, 0.80, cB) * bandB;
-      skyCol = mix(skyCol, uCloudLit, alphaB * 0.35);
+      float bandB = smoothstep(0.42, 0.68, skyT) * (1.0 - smoothstep(0.92, 1.0, skyT));
+      float alphaB = smoothstep(0.46, 0.74, cB) * bandB;
+      skyCol = mix(skyCol, uCloudLit, alphaB * 0.52);
     }
 
     // Afternoon sun disk + soft Mie halo + warm sunbeam rays

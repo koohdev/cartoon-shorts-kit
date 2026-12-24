@@ -173,28 +173,30 @@ export class Shot7TimelineController {
       SHOT7_VO_SEGMENTS.find((s) => frameIndex >= s.startFrame && frameIndex <= s.endFrame) ??
       SHOT7_VO_SEGMENTS[0];
 
-    // Deterministic 60fps syllable lip-sync for President Snow delivering the decree
-    // "He said that two rebels died" (0..158) / "for every Capitol citizen in the old war." (159..299)
+    // Deterministic 60fps syllable lip-sync: Snow stays silent during narrator "He said that" (0..59)
+    // and speaks ONLY on "two rebels died for every Capitol citizen in the old war." (60..299)
+    const isSnowSpeaking = frameIndex >= 60;
     const syllableSeq: CutoutMouthShape[] = [
-      "open", "small", "closed", "open", "wide", "small", // He said that
       "ooh", "open", "small", "open", "wide", "small", "closed", // two rebels died
       "closed", "closed", // dramatic beat
       "small", "open", "small", "wide", "open", "small", "closed", // for every Capitol
       "open", "small", "open", "ooh", "wide", "ooh", "small", "closed", // citizen in the old war
     ];
-    const syllableIdx = Math.floor(frameIndex / 10) % syllableSeq.length;
+    const syllableIdx = Math.floor((frameIndex - 60) / 10) % syllableSeq.length;
     const snowMouthShape: CutoutMouthShape =
       phaseMode === "wide"
-        ? "open"
+        ? "closed"
         : phaseMode === "screen"
           ? "ooh"
           : phaseMode === "crowd"
             ? "wide"
-            : syllableSeq[syllableIdx];
+            : isSnowSpeaking
+              ? syllableSeq[syllableIdx]
+              : "closed";
     const snowEyeState: CutoutEyeState = "angry";
-    const snowHeadTiltDeg = Number(
-      (Math.sin(progress * Math.PI * 5.0) * 1.8).toFixed(2)
-    );
+    const snowHeadTiltDeg = isSnowSpeaking
+      ? Number((Math.sin(progress * Math.PI * 5.0) * 1.8).toFixed(2))
+      : 0;
 
     return {
       frameIndex,

@@ -31,16 +31,16 @@ export const Shot3HaymitchOlder: React.FC<Shot3HaymitchOlderProps> = ({
 }) => {
   const heroFilter = silhouetteMode ? `url(#${idPrefix}-hero-sil)` : undefined;
   // Local bottle transform relative to body origin (408, 304) so bottle lip aims straight at tumbler (x=300)
-  const bottleAngleDeg = -108 - (frame.bottleTiltDeg + 78) * 0.45;
+  const bottleAngleDeg = -104 - (frame.bottleTiltDeg + 78) * 0.4;
   const bodyScale = 1.62;
   const bodyBaseX = 408;
   const bodyBaseY = 304 + frame.shoulderBreathY;
-  // Arm pivot in body space: (16.2, -50), arm rotated by armDeg
-  const armDeg = 102;
+  // Arm pivot in body space: (16.2, -50), arm rotated by armDeg so forearm extends cleanly below chin
+  const armDeg = 78;
   const armRad = (armDeg * Math.PI) / 180;
-  // Bottle origin in arm space: (-10, 46), bottle mouth at local (0, -25) (scale 0.62 * ~40px neck)
-  const bOffX = -10;
-  const bOffY = 46;
+  // Bottle grip point locked directly inside the mitten hand at (0, 26)
+  const bOffX = 0;
+  const bOffY = 26;
   const bRelRad = ((bottleAngleDeg - armDeg) * Math.PI) / 180;
   const lipArmX = bOffX + Math.sin(bRelRad) * 25;
   const lipArmY = bOffY - Math.cos(bRelRad) * 25;
@@ -48,6 +48,8 @@ export const Shot3HaymitchOlder: React.FC<Shot3HaymitchOlderProps> = ({
   const lipBodyY = -50 + lipArmX * Math.sin(armRad) + lipArmY * Math.cos(armRad);
   const mouthX = bodyBaseX + lipBodyX * bodyScale;
   const mouthY = bodyBaseY + lipBodyY * bodyScale;
+  const glassX = 336;
+  const glassSurfaceY = 294 - frame.glassFillLevel * 18;
   // Exact CharacterRig head path matching Shots 1 & 2 pixel-for-pixel
   const rigHeadD =
     "M0,-40 C13.5,-40 21.5,-32 21.5,-19.5 C21.5,-7 13.5,2 0,2 C-13.5,2 -21.5,-7 -21.5,-19.5 C-21.5,-32 -13.5,-40 0,-40 Z";
@@ -182,12 +184,12 @@ export const Shot3HaymitchOlder: React.FC<Shot3HaymitchOlderProps> = ({
           <path d="M-14,-37 Q-4,-42 6,-38" fill="none" stroke="#69594E" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
         </g>
 
-        {/* Right Capsule Arm holding tilted bottle (matching Shots 1 & 2 shoulder-to-mitten style!) */}
-        <g transform="translate(16.2, -50) rotate(102)">
-          <rect x="-5.1" y="-2" width="10.2" height="29" rx="5.1" fill="#B5A891" stroke="#241B16" strokeWidth="0.95" />
-          <line x1="-4.6" y1="24" x2="4.6" y2="24" stroke="#8C7B66" strokeWidth="1.4" />
-          {/* Tilted uncorked liquor bottle locked right in front of the mitten hand */}
-          <g transform={`translate(-10, 46) rotate(${bottleAngleDeg - armDeg})`}>
+        {/* Right Capsule Arm gripping tilted bottle directly in the hand (clear of face/chin) */}
+        <g transform={`translate(16.2, -50) rotate(${armDeg})`}>
+          <rect x="-5.1" y="-2" width="10.2" height="28" rx="5.1" fill="#B5A891" stroke="#241B16" strokeWidth="0.95" />
+          <line x1="-4.6" y1="22.5" x2="4.6" y2="22.5" stroke="#8C7B66" strokeWidth="1.4" />
+          {/* Tilted uncorked liquor bottle anchored directly inside the gripping hand */}
+          <g transform={`translate(${bOffX}, ${bOffY}) rotate(${bottleAngleDeg - armDeg})`}>
             <LiquorBottleProp
               idPrefix={`${idPrefix}-pour-btl`}
               tint="clear"
@@ -196,10 +198,11 @@ export const Shot3HaymitchOlder: React.FC<Shot3HaymitchOlderProps> = ({
               showCork={false}
             />
           </g>
-          {/* Attached RigHand mitten overlapping bottle neck seamlessly (zero gap!) */}
-          <g transform="translate(0, 23.5)">
-            <ellipse cx="0" cy="4.2" rx="5.1" ry="5.4" fill="#E3B389" stroke="#2B1C16" strokeWidth="0.85" />
-            <ellipse cx="-3.8" cy="2.1" rx="2.4" ry="1.9" transform="rotate(-18 -3.8 2.1)" fill="#E3B389" stroke="#2B1C16" strokeWidth="0.7" />
+          {/* Attached RigHand mitten & wrapped thumb gripping the bottle body cleanly */}
+          <g transform={`translate(${bOffX}, ${bOffY - 1.5})`}>
+            <ellipse cx="0" cy="2.6" rx="5.4" ry="5.1" fill="#E3B389" stroke="#2B1C16" strokeWidth="0.85" />
+            <ellipse cx="-3.6" cy="0.2" rx="2.6" ry="2.1" transform="rotate(-22 -3.6 0.2)" fill="#E3B389" stroke="#2B1C16" strokeWidth="0.7" />
+            <path d="M-2.2,4.2 Q0.8,5.6 3.8,3.6" fill="none" stroke="#8C6350" strokeWidth="0.9" strokeLinecap="round" opacity="0.65" />
           </g>
         </g>
       </g>
@@ -211,24 +214,32 @@ export const Shot3HaymitchOlder: React.FC<Shot3HaymitchOlderProps> = ({
         <g stroke="#1C120B" strokeWidth="1.1" opacity="0.48">
           <path d="M18,318 Q180,312 340,322 T680,316" fill="none" />
           <path d="M40,348 Q220,340 420,350 T660,346" fill="none" />
-          <circle cx="294" cy="306" r="18" fill="none" stroke="#8C9AA6" strokeWidth="1.2" opacity="0.28" />
+          <circle cx="330" cy="306" r="18" fill="none" stroke="#8C9AA6" strokeWidth="1.2" opacity="0.28" />
         </g>
 
-        {/* Steady clear liquor stream locked precisely from tilted bottle mouth into tumbler */}
+        {/* Realistic parabolic gravity pour stream arching down from bottle lip into tumbler */}
         {frame.pourStreamOpacity > 0.05 && (
           <g opacity={frame.pourStreamOpacity.toFixed(2)} pointerEvents="none">
             <path
-              d={`M${mouthX.toFixed(1)},${mouthY.toFixed(1)} Q${((mouthX + 300) * 0.5 - 3).toFixed(1)},${((mouthY + (294 - frame.glassFillLevel * 18)) * 0.5).toFixed(1)} 300,${(294 - frame.glassFillLevel * 18).toFixed(1)}`}
+              d={`M${mouthX.toFixed(1)},${mouthY.toFixed(1)} Q${glassX.toFixed(1)},${(mouthY - 2).toFixed(1)} ${glassX},${glassSurfaceY.toFixed(1)}`}
               fill="none"
               stroke="#EBF8FF"
-              strokeWidth="3.4"
+              strokeWidth="3.2"
               strokeLinecap="round"
             />
-            <circle cx="300" cy={(294 - frame.glassFillLevel * 18).toFixed(1)} r="3.8" fill="#FFFFFF" opacity="0.6" />
+            <path
+              d={`M${mouthX.toFixed(1)},${(mouthY + 1).toFixed(1)} Q${(glassX - 2).toFixed(1)},${(mouthY + 2).toFixed(1)} ${glassX},${glassSurfaceY.toFixed(1)}`}
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="1.2"
+              opacity="0.7"
+              strokeLinecap="round"
+            />
+            <ellipse cx={glassX} cy={glassSurfaceY.toFixed(1)} rx="5.2" ry="2.2" fill="#FFFFFF" opacity="0.62" />
           </g>
         )}
 
-        <g transform="translate(300, 294)">
+        <g transform={`translate(${glassX}, 294)`}>
           <ChippedGlassProp
             idPrefix={`${idPrefix}-tumbler`}
             fillLevel={frame.glassFillLevel}

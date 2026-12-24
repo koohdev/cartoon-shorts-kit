@@ -1,5 +1,7 @@
 node_modules/
 out/
+dist/
+.env
 public/tex/
 public/sky/
 __pycache__/

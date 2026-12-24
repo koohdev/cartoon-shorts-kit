@@ -31,7 +31,7 @@ export const SHOT3_VO_SEGMENTS = [
   {
     startTick: 17,
     endTick: 27,
-    text: "They do not know what broke him.",
+    text: "They do not know what broke him—or the secret he kept for twenty-four years.",
   },
 ] as const;
 

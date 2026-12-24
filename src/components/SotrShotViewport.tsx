@@ -4,6 +4,10 @@ import {
   type HaymitchShot1StageHandle,
 } from "../characters/haymitch/HaymitchShot1Stage";
 import {
+  HaymitchShot0Stage,
+  type HaymitchShot0StageHandle,
+} from "../characters/sotr/HaymitchShot0Stage";
+import {
   HaymitchShot2Stage,
   type HaymitchShot2StageHandle,
 } from "../characters/sotr/HaymitchShot2Stage";
@@ -48,6 +52,7 @@ import { type SotrShotTag } from "../library/sotrPropRegistry";
 
 interface SotrShotViewportProps {
   activeShot: SotrShotTag;
+  shot0Ref: React.MutableRefObject<HaymitchShot0StageHandle | null>;
   shot1Ref: React.MutableRefObject<HaymitchShot1StageHandle | null>;
   shot2Ref: React.MutableRefObject<HaymitchShot2StageHandle | null>;
   shot3Ref: React.MutableRefObject<HaymitchShot3StageHandle | null>;
@@ -69,13 +74,17 @@ interface SotrShotViewportProps {
   silhouetteMode: boolean;
   grainEnabled: boolean;
   grainIntensity: number;
+  shot0Playing: boolean;
+  shot0Tick: number;
+  shot0ResetKey: number;
 }
 
 /**
- * Renders the active 16:9 2.5D theatrical stage (Shots 1–8) inside 50th Studio.
+ * Renders the active 16:9 2.5D theatrical stage (Shots 0–9) inside 50th Studio.
  */
 export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
   activeShot,
+  shot0Ref,
   shot1Ref,
   shot2Ref,
   shot3Ref,
@@ -97,9 +106,27 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
   silhouetteMode,
   grainEnabled,
   grainIntensity,
+  shot0Playing,
+  shot0Tick,
+  shot0ResetKey,
 }) => (
   <div className="stage-viewport-wrap relative flex h-full w-full items-center justify-center">
     <div className="stage-viewport-frame relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0B0C18] shadow-[0_24px_80px_rgba(0,0,0,0.68)]">
+      {activeShot === "shot0" && (
+        <HaymitchShot0Stage
+          ref={shot0Ref}
+          playbackTick={shot0Tick}
+          resetKey={shot0ResetKey}
+          showCaptions={haymitch.showCaptions}
+          animate={shot0Playing}
+          silhouetteMode={silhouetteMode}
+          grainEnabled={grainEnabled}
+          grainIntensity={grainIntensity}
+          idPrefix="haymitch-shot0"
+          className="h-full w-full"
+        />
+      )}
+
       {activeShot === "shot1" && (
         <HaymitchShot1Stage
           ref={shot1Ref}

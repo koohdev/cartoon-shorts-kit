@@ -7,6 +7,7 @@ import {
   shot3Controller,
   type Shot3PhaseId,
 } from "../../logic/sotrShot3State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT3_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -75,7 +76,7 @@ export const HaymitchShot3Stage = forwardRef<HaymitchShot3StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT3_TOTAL_TICKS,
-      SHOT3_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot3 / 1000,
       animate && phaseMode === "auto"
     );
 
@@ -195,17 +196,6 @@ export const HaymitchShot3Stage = forwardRef<HaymitchShot3StageHandle, HaymitchS
                 ))}
               </g>
             </g>
-
-            {/* Moody interior widescreen vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#05070D"
-              strokeWidth="26"
-              opacity="0.48"
-              pointerEvents="none"
-            />
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot3-caption-overlay">

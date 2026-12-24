@@ -7,6 +7,7 @@ import {
   shot6Controller,
   type Shot6PhaseId,
 } from "../../logic/sotrShot6State";
+import { REEL_SHOT_DURATIONS_MS } from "../../logic/sotrReelController";
 import { useShotPlayback60 } from "../../logic/useShotPlayback60";
 import { SHOT6_FX_FRAG } from "../../shaders/sotrGlsl";
 import {
@@ -73,7 +74,7 @@ export const HaymitchShot6Stage = forwardRef<HaymitchShot6StageHandle, HaymitchS
     const liveFrame = useShotPlayback60(
       playbackTick,
       SHOT6_TOTAL_TICKS,
-      SHOT6_DURATION_SEC,
+      REEL_SHOT_DURATIONS_MS.shot6 / 1000,
       animate && phaseMode === "auto"
     );
 
@@ -174,17 +175,6 @@ export const HaymitchShot6Stage = forwardRef<HaymitchShot6StageHandle, HaymitchS
                 showFlares={showFlares}
               />
             </g>
-
-            {/* Grand broadcast hall vignette */}
-            <rect
-              width="686"
-              height="386"
-              fill="none"
-              stroke="#060205"
-              strokeWidth="26"
-              opacity="0.52"
-              pointerEvents="none"
-            />
 
             {showCaptions && (
               <g pointerEvents="none" data-testid="shot6-caption-overlay">

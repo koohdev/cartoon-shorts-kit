@@ -1,7 +1,7 @@
 import sotrLibraryData from "./sotrLibrary.json";
 import sotrShot9LibraryData from "./sotrShot9Library.json";
 
-export type SotrShotTag = "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9";
+export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9";
 export type SotrItemCategory =
   | "character"
   | "creature"
