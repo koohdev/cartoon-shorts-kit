@@ -173,16 +173,16 @@ export class Shot7TimelineController {
       SHOT7_VO_SEGMENTS.find((s) => frameIndex >= s.startFrame && frameIndex <= s.endFrame) ??
       SHOT7_VO_SEGMENTS[0];
 
-    // Deterministic 60fps syllable lip-sync: Snow stays silent during narrator "He said that" (0..59)
-    // and speaks ONLY on "two rebels died for every Capitol citizen in the old war." (60..299)
-    const isSnowSpeaking = frameIndex >= 60;
+    // Deterministic 60fps syllable lip-sync: Snow stays silent during narrator "He said that" (0..71)
+    // and speaks ONLY on "two rebels died for every Capitol citizen in the old war." (72..299)
+    const isSnowSpeaking = frameIndex >= 72;
     const syllableSeq: CutoutMouthShape[] = [
       "ooh", "open", "small", "open", "wide", "small", "closed", // two rebels died
       "closed", "closed", // dramatic beat
       "small", "open", "small", "wide", "open", "small", "closed", // for every Capitol
       "open", "small", "open", "ooh", "wide", "ooh", "small", "closed", // citizen in the old war
     ];
-    const syllableIdx = Math.floor((frameIndex - 60) / 10) % syllableSeq.length;
+    const syllableIdx = Math.floor((frameIndex - 72) / 10) % syllableSeq.length;
     const snowMouthShape: CutoutMouthShape =
       phaseMode === "wide"
         ? "closed"

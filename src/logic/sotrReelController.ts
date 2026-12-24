@@ -37,8 +37,8 @@ export const REEL_SHOT_DURATIONS_MS: Record<ReelShotId, number> = {
   shot5: 6000,
   shot6: 5000,
   shot7: 5700,
-  shot8: 7300,
-  shot9: 3730,
+  shot8: 8180,
+  shot9: 2850,
 };
 
 export interface ReelStatus {

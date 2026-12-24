@@ -217,31 +217,31 @@ export const HaymitchShot4Stage = forwardRef<HaymitchShot4StageHandle, HaymitchS
                   </g>
                   <g opacity={overlayOpacity.toFixed(2)}>
                     <text
-                      x="358"
-                      y="198"
+                      x="300"
+                      y="214"
                       textAnchor="middle"
                       fontFamily="Bricolage Grotesque, Plus Jakarta Sans, sans-serif"
                       fontWeight="800"
-                      fontSize="56"
+                      fontSize="36"
                       letterSpacing="-0.03em"
                       fill="#FFFFFF"
-                      style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.52))" }}
+                      style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.52))" }}
                     >
                       Katniss
                     </text>
                     <path
-                      d="M274,214 C252,232 232,248 202,254"
+                      d="M242,224 C226,236 212,248 190,253"
                       fill="none"
                       stroke="#FFFFFF"
-                      strokeWidth="4.6"
+                      strokeWidth="3.8"
                       strokeLinecap="round"
                       style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.45))" }}
                     />
                     <path
-                      d="M214,242 L198,255 L218,263"
+                      d="M200,244 L186,254 L203,260"
                       fill="none"
                       stroke="#FFFFFF"
-                      strokeWidth="4.6"
+                      strokeWidth="3.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.45))" }}

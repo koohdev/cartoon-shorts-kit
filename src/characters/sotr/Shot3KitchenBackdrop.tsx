@@ -113,20 +113,9 @@ export const Shot3KitchenBackdrop: React.FC<Shot3KitchenBackdropProps> = ({
       <g transform={`translate(144, 270) rotate(${(frame.pineSwayDeg * 0.72).toFixed(2)})`}>
         <polygon points="0,-84 -12,-56 -5,-58 -20,-30 -10,-32 -28,2 28,2 10,-32 20,-30 5,-58 12,-56" fill="#12212D" />
       </g>
-      {/* Rain glass reflection sheen & trickling droplets strictly inside window pane */}
+      {/* Rain glass reflection sheen strictly inside window pane */}
       <polygon points="48,38 96,38 56,266 34,266" fill="#A6D9FF" opacity="0.06" />
       <polygon points="154,38 176,38 136,266 116,266" fill="#C4E6FF" opacity="0.05" />
-      {[56, 84, 118, 162, 198, 224].map((dx, i) => (
-        <ellipse
-          key={dx}
-          cx={dx}
-          cy={52 + ((frame.tick * 11 + i * 37) % 198)}
-          rx="1.2"
-          ry="3.2"
-          fill="#CFEBFF"
-          opacity="0.46"
-        />
-      ))}
     </g>
 
     {/* Wooden sash window frame & cross mullions */}

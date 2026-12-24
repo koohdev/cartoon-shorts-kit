@@ -1,7 +1,6 @@
 import React from "react";
 import { type Shot3FrameState } from "../../logic/sotrShot3State";
 import {
-  BrassFlintStrikerProp,
   BrassOilLampProp,
   ChippedGlassProp,
   LiquorBottleProp,
@@ -26,9 +25,10 @@ export const Shot3HaymitchOlder: React.FC<Shot3HaymitchOlderProps> = ({
   idPrefix,
   frame,
   showBottles,
-  showFlint,
+  showFlint: _showFlint,
   silhouetteMode,
 }) => {
+  void _showFlint;
   const heroFilter = silhouetteMode ? `url(#${idPrefix}-hero-sil)` : undefined;
   // Local bottle transform relative to body origin (408, 304) so bottle lip aims straight at tumbler (x=300)
   const bottleAngleDeg = -104 - (frame.bottleTiltDeg + 78) * 0.4;
@@ -246,29 +246,6 @@ export const Shot3HaymitchOlder: React.FC<Shot3HaymitchOlderProps> = ({
             scale={1.16}
           />
         </g>
-
-        {showFlint && (
-          <g transform="translate(414, 304)">
-            {frame.flintRingAlpha > 0 && (
-              <ellipse
-                cx="0"
-                cy="12"
-                rx="32"
-                ry="8"
-                fill="none"
-                stroke="#FFE08C"
-                strokeWidth="1.6"
-                opacity={frame.flintRingAlpha.toFixed(2)}
-              />
-            )}
-            <BrassFlintStrikerProp
-              idPrefix={`${idPrefix}-kitchen-flint`}
-              tapOffset={frame.thumbTapOffset}
-              scale={1.22}
-              rotateDeg={6}
-            />
-          </g>
-        )}
 
         {showBottles && (
           <g>

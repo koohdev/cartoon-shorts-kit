@@ -363,16 +363,6 @@ export const HaymitchShot0Stage = forwardRef<
               filter={silhouetteMode ? `url(#${idPrefix}-back-sil)` : undefined}
               transform={`translate(343, 210) scale(${camZoom.toFixed(4)}) translate(-343, -210)`}
             >
-              {/* Soft alpine sun glow upper-left */}
-              <circle cx="88" cy="46" r="145" fill="#FFF0B8" opacity="0.22" />
-
-              {/* Golden-hour volumetric god-rays sweeping down across arena */}
-              <g pointerEvents="none" opacity={(0.8 + Math.sin(t) * 0.12).toFixed(2)}>
-                <polygon points="-20,-20 130,-20 340,340 160,340" fill={`url(#${idPrefix}-sunbeam)`} />
-                <polygon points="160,-20 270,-20 510,340 360,340" fill={`url(#${idPrefix}-sunbeam)`} opacity="0.65" />
-                <polygon points="330,-20 400,-20 690,340 580,340" fill={`url(#${idPrefix}-sunbeam)`} opacity="0.4" />
-              </g>
-
               {/* Soaring distant birds gliding across the real HDRI sky & clouds */}
               <g pointerEvents="none">
                 <SoaringBird x={140 + progress * 110} y={74 - progress * 12} flap={Math.sin(t * 5.2)} scale={0.78} />
