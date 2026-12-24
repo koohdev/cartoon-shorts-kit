@@ -18,6 +18,9 @@ import { renderShot6PreviewArtwork } from "./SotrShot6PreviewArtwork";
 import { renderShot7PreviewArtwork } from "./SotrShot7PreviewArtwork";
 import { renderShot8PreviewArtwork } from "./SotrShot8PreviewArtwork";
 import { renderShot9PreviewArtwork } from "./SotrShot9PreviewArtwork";
+import { renderShot11PreviewArtwork } from "./SotrShot11PreviewArtwork";
+import { renderShot12PreviewArtwork } from "./SotrShot12PreviewArtwork";
+import { renderShot10PreviewArtwork } from "./SotrShot10PreviewArtwork";
 
 /**
  * Renders any registered `sotrLibrary.json` asset individually centered in a 240x180
@@ -38,6 +41,12 @@ export const SotrPropArtwork: React.FC<{ itemId: string; idPrefix?: string; tick
   if (shot8Preview) return shot8Preview;
   const shot9Preview = renderShot9PreviewArtwork(itemId, idPrefix);
   if (shot9Preview) return shot9Preview;
+  const shot11Preview = renderShot11PreviewArtwork(itemId, idPrefix);
+  if (shot11Preview) return shot11Preview;
+  const shot12Preview = renderShot12PreviewArtwork(itemId, idPrefix);
+  if (shot12Preview) return shot12Preview;
+  const shot10Preview = renderShot10PreviewArtwork(itemId, idPrefix);
+  if (shot10Preview) return shot10Preview;
 
   switch (itemId) {
     case "sotr_arena_axe":

@@ -43,6 +43,9 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
     { id: "shot7", label: "S7 · Seam Wall", shortLabel: "S7", testId: "sotr-nav-shot7" },
     { id: "shot8", label: "S8 · Bowls", shortLabel: "S8", testId: "sotr-nav-shot8" },
     { id: "shot9", label: "S9 · Arena", shortLabel: "S9", testId: "sotr-nav-shot9" },
+    { id: "shot10", label: "S10 · Wake", shortLabel: "S10", testId: "sotr-nav-shot10" },
+    { id: "shot11", label: "S11 · Hearth", shortLabel: "S11", testId: "sotr-nav-shot11" },
+    { id: "shot12", label: "S12 · Mine", shortLabel: "S12", testId: "sotr-nav-shot12" },
     {
       id: "library",
       label: `Library (${sotrPropRegistry.getAll().length})`,

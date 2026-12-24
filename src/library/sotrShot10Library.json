@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "sotr_haymitch_d12_home",
+      "label": "Young Haymitch (Home Wake)",
+      "category": "character",
+      "shots": ["shot10"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot10Cast.ts#YOUNG_HAYMITCH_HOME_RIG_DEF",
+      "defaultScale": 1.0,
+      "reusedFrom": "Universal 2.5D CharacterRig (hairStyle: haymitch-locks, citizen-vest)",
+      "description": "Sixteen-year-old Haymitch Abernathy in a patched charcoal Seam shirt, worn leather suspenders, grey eyes, dark curly locks, and laced boots waking on his birthday morning.",
+      "tags": ["haymitch", "district-12", "character", "rig", "birthday", "seam"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_patched_quilt_bed",
+      "label": "Patched Quilt & Timber Bed",
+      "category": "object",
+      "shots": ["shot10"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/Shot10HaymitchAndBed.tsx#PatchedQuiltBedProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Sagging timber bed frame with slatted headboard, lumpy pillow, faded sheet, and animated tossed-back heirloom patchwork quilt.",
+      "tags": ["bed", "quilt", "patchwork", "bedroom", "abernathy", "furniture"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_laced_leather_boots",
+      "label": "Laced Leather Seam Boots",
+      "category": "prop",
+      "shots": ["shot10"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/Shot10HaymitchAndBed.tsx#LacedLeatherBootsProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Scuffed dark-leather work boots with brass lace eyelets, rubber welt soles, crisscrossing hemp laces, and dynamically tightening bow knots.",
+      "tags": ["boots", "leather", "laces", "seam", "prop", "haymitch"],
+      "previewBg": "earth"
+    },
+    {
+      "id": "sotr_chipped_washbasin",
+      "label": "Chipped Enamel Washbasin",
+      "category": "prop",
+      "shots": ["shot10"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/Shot10BedroomBackdrop.tsx#ChippedWashbasinProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Rust-chipped enamel washbowl filled with still pale morning water, matching cracked cream pitcher, and draped linen hand towel.",
+      "tags": ["washbasin", "pitcher", "enamel", "towel", "bedroom", "prop"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_miner_lunchbox_npc",
+      "label": "Early Miner & Metal Lunchbox",
+      "category": "npc",
+      "shots": ["shot10"],
+      "layer": "back",
+      "modulePath": "src/characters/sotr/Shot10SeamWindow.tsx#DawnMinerActor",
+      "defaultScale": 1.0,
+      "reusedFrom": "DISTRICT_12_NPC_DEFS & Universal 2.5D CharacterRig",
+      "description": "Rigged District 12 early-shift miner trudging past the crooked bedroom window carrying a riveted domed tin lunchbox with brass clasps.",
+      "tags": ["miner", "lunchbox", "npc", "district-12", "seam", "morning"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_dried_herbs_sunbeam",
+      "label": "Dried Herbs & Dawn Dust Motes",
+      "category": "fx",
+      "shots": ["shot10"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/Shot10ForegroundHerbs.tsx#DriedHerbBundleProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Swaying foreground hanging dried herb bundles strung on hemp twine alongside golden drifting dust motes illuminated by the diagonal dawn GLSL sunbeam.",
+      "tags": ["herbs", "dust", "motes", "sunbeam", "fx", "foreground", "dawn"],
+      "previewBg": "kitchen"
+    }
+  ]
+}

@@ -820,6 +820,14 @@ export function resolveInitialViewFromSearch(
       v === "archive" ||
       v === "shot6" ||
       v === "broadcast" ||
+      v === "shot11" ||
+      v === "hearth" ||
+      v === "abernathy" ||
+      v === "sid" ||
+      v === "shot12" ||
+      v === "mine" ||
+      v === "minefire" ||
+      v === "shaft4" ||
       v === "montage" ||
       v === "kitchen" ||
       v === "library" ||

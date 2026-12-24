@@ -39,6 +39,18 @@ import {
   HaymitchShot9Stage,
   type HaymitchShot9StageHandle,
 } from "../characters/sotr/HaymitchShot9Stage";
+import {
+  HaymitchShot10Stage,
+  type HaymitchShot10StageHandle,
+} from "../characters/sotr/HaymitchShot10Stage";
+import {
+  HaymitchShot11Stage,
+  type HaymitchShot11StageHandle,
+} from "../characters/sotr/HaymitchShot11Stage";
+import {
+  HaymitchShot12Stage,
+  type HaymitchShot12StageHandle,
+} from "../characters/sotr/HaymitchShot12Stage";
 import { type HaymitchShot1Settings } from "../logic/haymitchShot1State";
 import { type Shot2Settings } from "../logic/sotrShot2State";
 import { type Shot3Settings } from "../logic/sotrShot3State";
@@ -48,6 +60,9 @@ import { type Shot6Settings } from "../logic/sotrShot6State";
 import { type Shot7Settings } from "../logic/sotrShot7State";
 import { type Shot8Settings } from "../logic/sotrShot8State";
 import { type Shot9Settings } from "../logic/sotrShot9State";
+import { type Shot10Settings } from "../logic/sotrShot10State";
+import { type Shot11Settings } from "../logic/sotrShot11State";
+import { type Shot12Settings } from "../logic/sotrShot12State";
 import { type SotrShotTag } from "../library/sotrPropRegistry";
 
 interface SotrShotViewportProps {
@@ -62,6 +77,9 @@ interface SotrShotViewportProps {
   shot7Ref: React.MutableRefObject<HaymitchShot7StageHandle | null>;
   shot8Ref: React.MutableRefObject<HaymitchShot8StageHandle | null>;
   shot9Ref: React.MutableRefObject<HaymitchShot9StageHandle | null>;
+  shot10Ref: React.MutableRefObject<HaymitchShot10StageHandle | null>;
+  shot11Ref: React.MutableRefObject<HaymitchShot11StageHandle | null>;
+  shot12Ref: React.MutableRefObject<HaymitchShot12StageHandle | null>;
   haymitch: HaymitchShot1Settings;
   shot2: Shot2Settings;
   shot3: Shot3Settings;
@@ -71,6 +89,9 @@ interface SotrShotViewportProps {
   shot7: Shot7Settings;
   shot8: Shot8Settings;
   shot9: Shot9Settings;
+  shot10: Shot10Settings;
+  shot11: Shot11Settings;
+  shot12: Shot12Settings;
   silhouetteMode: boolean;
   grainEnabled: boolean;
   grainIntensity: number;
@@ -94,6 +115,9 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
   shot7Ref,
   shot8Ref,
   shot9Ref,
+  shot10Ref,
+  shot11Ref,
+  shot12Ref,
   haymitch,
   shot2,
   shot3,
@@ -103,6 +127,9 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
   shot7,
   shot8,
   shot9,
+  shot10,
+  shot11,
+  shot12,
   silhouetteMode,
   grainEnabled,
   grainIntensity,
@@ -314,6 +341,72 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
           grainEnabled={grainEnabled}
           grainIntensity={grainIntensity}
           idPrefix="haymitch-shot9"
+          className="h-full w-full"
+        />
+      )}
+
+      {activeShot === "shot10" && (
+        <HaymitchShot10Stage
+          ref={shot10Ref}
+          phaseMode={shot10.phaseMode}
+          playbackTick={shot10.playbackTick}
+          dawnStrength={shot10.dawnStrength}
+          draftStrength={shot10.draftStrength}
+          showCaptions={shot10.showCaptions}
+          showHerbs={shot10.showHerbs}
+          showHaymitchAndBed={shot10.showHaymitchAndBed}
+          showRoom={shot10.showRoom}
+          showWindow={shot10.showWindow}
+          showSunbeamFx={shot10.showSunbeamFx}
+          animate={shot10.playing}
+          silhouetteMode={silhouetteMode}
+          grainEnabled={grainEnabled}
+          grainIntensity={grainIntensity}
+          idPrefix="haymitch-shot10"
+          className="h-full w-full"
+        />
+      )}
+
+      {activeShot === "shot11" && (
+        <HaymitchShot11Stage
+          ref={shot11Ref}
+          phaseMode={shot11.phaseMode}
+          playbackTick={shot11.playbackTick}
+          fireIntensity={shot11.fireIntensity}
+          steamIntensity={shot11.steamIntensity}
+          showCaptions={shot11.showCaptions}
+          showFamilyCast={shot11.showFamilyCast}
+          showHearthAndPot={shot11.showHearthAndPot}
+          showMugsCutlery={shot11.showMugsCutlery}
+          showWindowAndLaundry={shot11.showWindowAndLaundry}
+          showHearthFx={shot11.showHearthFx}
+          animate={shot11.playing}
+          silhouetteMode={silhouetteMode}
+          grainEnabled={grainEnabled}
+          grainIntensity={grainIntensity}
+          idPrefix="haymitch-shot11"
+          className="h-full w-full"
+        />
+      )}
+
+      {activeShot === "shot12" && (
+        <HaymitchShot12Stage
+          ref={shot12Ref}
+          phaseMode={shot12.phaseMode}
+          playbackTick={shot12.playbackTick}
+          fireIntensity={shot12.fireIntensity}
+          smokeDensity={shot12.smokeDensity}
+          showCaptions={shot12.showCaptions}
+          showRescueMiners={shot12.showRescueMiners}
+          showWheelAndBell={shot12.showWheelAndBell}
+          showSootSplinters={shot12.showSootSplinters}
+          showUphillFamilies={shot12.showUphillFamilies}
+          showMineFireFx={shot12.showMineFireFx}
+          animate={shot12.playing}
+          silhouetteMode={silhouetteMode}
+          grainEnabled={grainEnabled}
+          grainIntensity={grainIntensity}
+          idPrefix="haymitch-shot12"
           className="h-full w-full"
         />
       )}

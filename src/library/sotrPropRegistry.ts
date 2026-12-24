@@ -1,7 +1,10 @@
 import sotrLibraryData from "./sotrLibrary.json";
 import sotrShot9LibraryData from "./sotrShot9Library.json";
+import sotrShot10LibraryData from "./sotrShot10Library.json";
+import sotrShot11LibraryData from "./sotrShot11Library.json";
+import sotrShot12LibraryData from "./sotrShot12Library.json";
 
-export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9";
+export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9" | "shot10" | "shot11" | "shot12";
 export type SotrItemCategory =
   | "character"
   | "creature"
@@ -19,6 +22,8 @@ export interface SotrLibraryItem {
   shots: SotrShotTag[];
   layer: "hero" | "foreground" | "mid" | "back";
   reusedFrom: string | null;
+  modulePath?: string;
+  defaultScale?: number;
   description: string;
   tags: string[];
   previewBg: SotrPreviewBg;
@@ -46,6 +51,9 @@ export class SotrPropRegistry {
       items: [
         ...((sotrLibraryData as SotrLibraryCatalog).items),
         ...((sotrShot9LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot10LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot11LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot12LibraryData as { items: SotrLibraryItem[] }).items),
       ],
     }
   ) {
@@ -107,6 +115,7 @@ export class SotrPropRegistry {
 
   public getCountsByShot(): Record<SotrShotTag, number> {
     return {
+      shot0: this.getByShot("shot0").length,
       shot1: this.getByShot("shot1").length,
       shot2: this.getByShot("shot2").length,
       shot3: this.getByShot("shot3").length,
@@ -116,6 +125,9 @@ export class SotrPropRegistry {
       shot7: this.getByShot("shot7").length,
       shot8: this.getByShot("shot8").length,
       shot9: this.getByShot("shot9").length,
+      shot10: this.getByShot("shot10").length,
+      shot11: this.getByShot("shot11").length,
+      shot12: this.getByShot("shot12").length,
     };
   }
 }

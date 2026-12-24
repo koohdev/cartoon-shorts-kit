@@ -9,6 +9,9 @@ export type SotrViewId =
   | "shot7"
   | "shot8"
   | "shot9"
+  | "shot10"
+  | "shot11"
+  | "shot12"
   | "library";
 
 export function resolveInitialSotrShot(): SotrViewId {
@@ -24,6 +27,9 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (v === "shot7" || v === "seam" || v === "wall") return "shot7";
     if (v === "shot8" || v === "bowls" || v === "reaping") return "shot8";
     if (v === "shot9" || v === "arena" || v === "meadow") return "shot9";
+    if (v === "shot10" || v === "bedroom" || v === "birthday") return "shot10";
+    if (v === "shot11" || v === "hearth" || v === "abernathy" || v === "sid") return "shot11";
+    if (v === "shot12" || v === "mine" || v === "minefire" || v === "shaft4") return "shot12";
     if (v === "library") return "library";
     const s = params.get("shot")?.toLowerCase();
     if (s === "0" || s === "shot0") return "shot0";
@@ -35,6 +41,9 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (s === "7" || s === "shot7") return "shot7";
     if (s === "8" || s === "shot8") return "shot8";
     if (s === "9" || s === "shot9") return "shot9";
+    if (s === "10" || s === "shot10") return "shot10";
+    if (s === "11" || s === "shot11") return "shot11";
+    if (s === "12" || s === "shot12") return "shot12";
     if (s === "library") return "library";
   } catch {
     // ignore malformed query

@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "id": "sotr_soot_miner_rescuer",
+      "label": "Soot Miner Rescuer",
+      "category": "character",
+      "shots": ["shot12"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot12Cast.ts#SOOT_MINER_RESCUER_A_DEF",
+      "defaultScale": 1.04,
+      "reusedFrom": "Universal Doomstyle 2.5D CharacterRig (citizen-coat + brutus-buzz + carbide helmet)",
+      "description": "Coughing soot-covered District 12 coal miner in a charred slate coat leaning back to haul an injured teammate through mud puddles away from Shaft 4.",
+      "tags": ["miner", "rescuer", "soot", "district-12", "mine-fire", "rigged"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_injured_coal_miner",
+      "label": "Injured Coal Miner",
+      "category": "character",
+      "shots": ["shot12"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot12Cast.ts#INJURED_MINER_DEF",
+      "defaultScale": 0.94,
+      "reusedFrom": "Universal Doomstyle 2.5D CharacterRig (citizen-coat + beetee-curls)",
+      "description": "Exhausted ash-covered District 12 worker in dusty coveralls slumped in a teammate's grip while escaping the roaring timber tunnel blaze.",
+      "tags": ["miner", "injured", "soot", "coal", "rescue", "rigged"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_miner_helmet_lamp",
+      "label": "Miner Helmet & Carbide Lamp",
+      "category": "prop",
+      "shots": ["shot12"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot12MineProps.tsx#MinerHelmetProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Ribbed dark-steel District 12 coal miner helmet fitted with a brass-rimmed carbide headlamp emitting a warm amber glow beam.",
+      "tags": ["helmet", "lamp", "carbide", "miner", "coal", "prop"],
+      "previewBg": "earth"
+    },
+    {
+      "id": "sotr_timber_mine_portal",
+      "label": "Collapsed Timber Mine Portal",
+      "category": "object",
+      "shots": ["shot12"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot12MineProps.tsx#TimberMinePortalProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Dark hillside coal shaft framed by charred vertical beams, snapped diagonal cross-brace, curved iron rail tracks, and roaring interior flames.",
+      "tags": ["mine", "portal", "shaft", "timber", "fire", "rails"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_rusted_mine_wheel",
+      "label": "Rusted Steel Mine Wheel",
+      "category": "object",
+      "shots": ["shot12"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot12MineProps.tsx#SteelMineWheelProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Spinning weathered steel headframe winding pulley wheel with riveted iron spokes, axle hub, sagging hoist cables, and warm fire rim glint.",
+      "tags": ["wheel", "pulley", "headframe", "rusted", "steel", "mine"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_iron_warning_bell",
+      "label": "Iron Mine Warning Bell",
+      "category": "prop",
+      "shots": ["shot12"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot12MineProps.tsx#WarningBellProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Cast-iron warning bell mounted on a timber yoke swinging wildly back and forth with a lagging bronze clapper and pulsing amber sound arcs.",
+      "tags": ["bell", "warning", "iron", "alarm", "mine", "prop"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_mine_fire_splinters_fx",
+      "label": "Mine Fire, Smoke & Splinters FX",
+      "category": "fx",
+      "shots": ["shot12"],
+      "layer": "foreground",
+      "modulePath": "src/shaders/sotrShot12Glsl.ts#SHOT12_MINE_FIRE_FRAG",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Camera-locked custom GLSL shader generating roaring tunnel fire, billowing black coal smoke, fiery under-lit clouds, swirling soot, and burning wood splinters.",
+      "tags": ["glsl", "shader", "fire", "smoke", "soot", "splinters", "fx"],
+      "previewBg": "district"
+    }
+  ]
+}

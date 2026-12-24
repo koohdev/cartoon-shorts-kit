@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "id": "sotr_ma_abernathy",
+      "label": "Ma Abernathy",
+      "category": "character",
+      "shots": ["shot11"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot11Cast.ts#MA_ABERNATHY_RIG_DEF",
+      "defaultScale": 1.0,
+      "reusedFrom": "Universal Doomstyle 2.5D CharacterRig (citizen-shawl + mags-bun + flour apron)",
+      "description": "Haymitch and Sid's warm Seam mother dressed in a patched russet wool dress, knit shawl, and flour-dusted apron while stirring steaming oats over the brick hearth.",
+      "tags": ["ma", "mother", "abernathy", "seam", "kitchen", "apron", "rigged"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_sid_abernathy",
+      "label": "Sid Abernathy (Age 10)",
+      "category": "character",
+      "shots": ["shot11"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot11Cast.ts#SID_ABERNATHY_RIG_DEF",
+      "defaultScale": 0.78,
+      "reusedFrom": "Universal Doomstyle 2.5D CharacterRig (citizen-vest + peeta-tousled child scale)",
+      "description": "Ten-year-old little brother Sid in a patched olive knit vest over an oatmeal shirt, hopping excitedly around the scarred oak table waving Haymitch's birthday biscuit.",
+      "tags": ["sid", "brother", "abernathy", "kid", "seam", "birthday", "rigged"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_birthday_biscuit",
+      "label": "Birthday Biscuit & Napkin",
+      "category": "prop",
+      "shots": ["shot11"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot11KitchenProps.tsx#BirthdayBiscuitProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Warm split golden biscuit topped with a melting pat of butter and rising steam curl on a folded striped linen napkin.",
+      "tags": ["biscuit", "birthday", "food", "napkin", "seam", "prop"],
+      "previewBg": "earth"
+    },
+    {
+      "id": "sotr_brick_hearth_pot",
+      "label": "Brick Hearth & Cast-Iron Pot",
+      "category": "object",
+      "shots": ["shot11"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot11KitchenProps.tsx#BrickHearthAndPotProp",
+      "defaultScale": 1.0,
+      "reusedFrom": "Winter Camp cast-iron cauldron & Shot 3 enamel kettle",
+      "description": "Weathered brick fireplace arch with oak mantel, stacked plates, crackling charred logs, glowing embers, swinging crane hook, and steaming cast-iron pot of oats.",
+      "tags": ["hearth", "fireplace", "brick", "cauldron", "pot", "oats", "kitchen"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_scarred_oak_table_mugs",
+      "label": "Steaming Tin Mugs & Cutlery",
+      "category": "prop",
+      "shots": ["shot11"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot11KitchenProps.tsx#TinMugProp",
+      "defaultScale": 1.0,
+      "reusedFrom": "Shot 3 tin mugs adapted with foreground parallax steam",
+      "description": "Cluster of dented steel, enamel, and copper tin mugs steaming alongside a carved wooden spoon and fork over scarred oak kitchen planks.",
+      "tags": ["mugs", "tin", "cutlery", "spoon", "fork", "steam", "foreground"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_seam_window_laundry",
+      "label": "Seam Window & Fluttering Laundry",
+      "category": "object",
+      "shots": ["shot11"],
+      "layer": "back",
+      "modulePath": "src/characters/sotr/props/Shot11KitchenProps.tsx#FlutteringLaundryLine",
+      "defaultScale": 1.0,
+      "reusedFrom": "Shot 3 paned window architecture with golden HDRI sky",
+      "description": "Lit paned kitchen window framed by swaying laced curtains and a potted sill herb overlooking neighboring Seam clapboard shacks, smoking chimneys, and fluttering laundry.",
+      "tags": ["window", "curtains", "lace", "laundry", "seam", "shacks"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_hearth_steam_sparks_fx",
+      "label": "Hearth Fire, Sparks & Steam FX",
+      "category": "fx",
+      "shots": ["shot11"],
+      "layer": "foreground",
+      "modulePath": "src/shaders/sotrShot11Glsl.ts#SHOT11_HEARTH_FRAG",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Custom GLSL shader combining crackling hearth flames, flickering amber wall glow, popping chimney sparks, curling oat steam plumes, and a golden morning window beam.",
+      "tags": ["glsl", "shader", "fire", "sparks", "steam", "hearth", "fx"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_wooden_ladle",
+      "label": "Carved Wooden Stirring Ladle",
+      "category": "prop",
+      "shots": ["shot11"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot11KitchenProps.tsx#WoodenStirringLadleProp",
+      "defaultScale": 1.0,
+      "reusedFrom": null,
+      "description": "Hand-carved wooden oat-stirring ladle with tapered firelit shaft, rounded hanging knob, and toggleable bowl visibility for submerged cauldron stirring.",
+      "tags": ["ladle", "spoon", "wooden", "cooking", "stir", "hearth", "prop"],
+      "previewBg": "kitchen"
+    }
+  ]
+}

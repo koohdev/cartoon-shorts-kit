@@ -29,3 +29,66 @@ test("sotrLibrary.json registers props, mutts, characters, and reused assets for
   assert.equal(searchHits.length, 1);
   assert.equal(searchHits[0].id, "sotr_brass_flint_striker");
 });
+
+test("sotrShot10Library.json registers all 6 standalone Shot 10 assets with metadata", () => {
+  const shot10Items = sotrPropRegistry.getByShot("shot10");
+  assert.equal(shot10Items.length, 6);
+  const expectedIds = [
+    "sotr_haymitch_d12_home",
+    "sotr_patched_quilt_bed",
+    "sotr_laced_leather_boots",
+    "sotr_chipped_washbasin",
+    "sotr_miner_lunchbox_npc",
+    "sotr_dried_herbs_sunbeam",
+  ];
+  for (const id of expectedIds) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 10 library asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.equal(typeof item.defaultScale, "number");
+    assert.ok(item.tags.length >= 4);
+  }
+});
+
+test("sotrShot11Library.json registers all 8 standalone Shot 11 assets with metadata", () => {
+  const shot11Items = sotrPropRegistry.getByShot("shot11");
+  assert.equal(shot11Items.length, 8);
+  const expectedIds = [
+    "sotr_ma_abernathy",
+    "sotr_sid_abernathy",
+    "sotr_birthday_biscuit",
+    "sotr_brick_hearth_pot",
+    "sotr_scarred_oak_table_mugs",
+    "sotr_seam_window_laundry",
+    "sotr_hearth_steam_sparks_fx",
+    "sotr_wooden_ladle",
+  ];
+  for (const id of expectedIds) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 11 library asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.equal(typeof item.defaultScale, "number");
+    assert.ok(item.tags.length >= 4);
+  }
+});
+
+test("sotrShot12Library.json registers all 7 standalone Shot 12 assets with metadata", () => {
+  const shot12Items = sotrPropRegistry.getByShot("shot12");
+  assert.equal(shot12Items.length, 7);
+  const expectedIds = [
+    "sotr_soot_miner_rescuer",
+    "sotr_injured_coal_miner",
+    "sotr_miner_helmet_lamp",
+    "sotr_timber_mine_portal",
+    "sotr_rusted_mine_wheel",
+    "sotr_iron_warning_bell",
+    "sotr_mine_fire_splinters_fx",
+  ];
+  for (const id of expectedIds) {
+    const item = sotrPropRegistry.getById(id);
+    assert.ok(item, `Missing Shot 12 library asset: ${id}`);
+    assert.ok(item.modulePath, `Missing modulePath for ${id}`);
+    assert.equal(typeof item.defaultScale, "number");
+    assert.ok(item.tags.length >= 4);
+  }
+});

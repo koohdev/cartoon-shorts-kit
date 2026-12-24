@@ -85,28 +85,43 @@ export const RigCitizenOutfit: React.FC<CitizenOutfitProps> = ({
   if (torsoStyle === "citizen-shawl") {
     return (
       <g>
-        {/* Modest District 12 wool dress / coat */}
+        {/* Modest District 12 wool dress / coat with gentle waist shaping */}
         <path
-          d={`M-18.5,-58 L18.5,-58 L18,-34 L21,${hemY + 4} L-21,${hemY + 4} L-18,-34 Z`}
+          d={`M-16.8,-58 L16.8,-58 L15.8,-34 L19.8,${hemY + 4} L-19.8,${hemY + 4} L-15.8,-34 Z`}
           fill={`url(#${pid}-suit)`}
         />
         <path
-          d={`M-18.5,-58 L18.5,-58 L18,-34 L21,${hemY + 4} L-21,${hemY + 4} L-18,-34 Z`}
+          d={`M-16.8,-58 L16.8,-58 L15.8,-34 L19.8,${hemY + 4} L-19.8,${hemY + 4} L-15.8,-34 Z`}
           fill={torsoTex}
           opacity="0.7"
         />
-        {/* Draped knit Seam shawl wrapped around shoulders (no harness!) */}
+        {/* Soft vertical dress folds */}
         <path
-          d="M-21,-57 Q0,-62 21,-57 L19,-42 Q0,-33 -19,-42 Z"
-          fill={palette.accent}
-          stroke="#261F1A"
-          strokeWidth="0.9"
-          opacity="0.94"
+          d={`M-7.5,-34 L-9.5,${hemY + 3} M7.5,-34 L9.5,${hemY + 3}`}
+          fill="none"
+          stroke={palette.suitShadow}
+          strokeWidth="1.0"
+          opacity="0.45"
         />
-        <path d="M-17,-44 Q0,-37 17,-44" fill="none" stroke={palette.suitShadow} strokeWidth="0.9" opacity="0.55" />
-        {/* Simple cloth apron front & pleats */}
-        <path d={`M-10,-32 L10,-32 L12,${hemY + 4} L-12,${hemY + 4} Z`} fill={palette.accent} opacity="0.34" />
-        <rect x="-18" y="-33.5" width="36" height="3.2" rx="1" fill={palette.belt} opacity="0.75" />
+        {/* Draped knit Seam shawl sitting cleanly across collarbone (keeps arms & sleeves visible!) */}
+        <path
+          d="M-17.2,-57.5 Q0,-61.5 17.2,-57.5 Q14.8,-48 0,-41 Q-14.8,-48 -17.2,-57.5 Z"
+          fill={palette.accent}
+          stroke="#4E4034"
+          strokeWidth="0.9"
+          opacity="0.96"
+        />
+        <path
+          d="M-14.2,-52 Q0,-45 14.2,-52"
+          fill="none"
+          stroke={palette.suitShadow}
+          strokeWidth="0.9"
+          opacity="0.42"
+        />
+        {/* Small wooden shawl pin at center throat */}
+        <circle cx="0" cy="-49.5" r="2.1" fill={palette.buckle} stroke="#4A321B" strokeWidth="0.65" />
+        {/* Waist sash tie */}
+        <rect x="-16" y="-33.5" width="32" height="3.2" rx="1" fill={palette.belt} opacity="0.82" />
       </g>
     );
   }
