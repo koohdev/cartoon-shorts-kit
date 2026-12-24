@@ -1,5 +1,9 @@
 import React from "react";
-import { type CampLandmarkId } from "../../logic/studioState";
+import {
+  DEFAULT_SEA_BACKGROUND_LAYERS,
+  type CampLandmarkId,
+  type SeaBackgroundLayers,
+} from "../../logic/studioState";
 import { SilhouetteFilterDef, StageLandmarkGroup } from "../../stage";
 import { type SeaHdriPalette } from "./seaHdri";
 
@@ -7,19 +11,22 @@ interface SeaLayersProps {
   idPrefix: string;
   palette: SeaHdriPalette;
   waveIntensity: number;
+  backgroundLayers?: SeaBackgroundLayers;
   animate: boolean;
   silhouetteMode: boolean;
   onSelectLandmark?: (id: CampLandmarkId) => void;
 }
 
 /**
- * Bright Earth Afternoon Cartoon-Kit 2.5D Ocean Swells, Sunlit Coastal Headlands,
- * Red-and-White Seaside Lighthouse, Gliding Seagulls, and Curling Turquoise Surf Wave Wall
- * behind Silver Surfer.
+ * Bright Earth Afternoon Cartoon-Kit 2.5D Ocean Swells, Multi-Plane Coastal Islands,
+ * Sunlit Headlands, Vintage Horizon Sailboat, Red-and-White Seaside Lighthouse,
+ * Drifting Cloud Wisps, Gliding Seagulls, and Curling Turquoise Surf Wave Wall.
  */
 export const SeaCartoonBackdropWaves: React.FC<SeaLayersProps> = ({
   idPrefix,
   palette,
+  backgroundLayers = DEFAULT_SEA_BACKGROUND_LAYERS,
+  animate,
   silhouetteMode,
   onSelectLandmark,
 }) => (
@@ -55,20 +62,78 @@ export const SeaCartoonBackdropWaves: React.FC<SeaLayersProps> = ({
       <rect x="0" y="0" width="686" height="190" fill="transparent" />
     </StageLandmarkGroup>
 
+    {/* Layered Painterly Afternoon Cloud Wisps over the HDRI Sky Horizon */}
+    {backgroundLayers.clouds && (
+      <g
+        opacity={silhouetteMode ? 0.28 : 0.72}
+        className={animate ? "anim-smoke" : undefined}
+      >
+        <path
+          d="M52,118 Q84,96 122,108 Q154,90 192,108 Q220,104 236,120 Z"
+          fill={palette.cloudHighlight}
+          opacity="0.78"
+        />
+        <path
+          d="M366,102 Q396,84 434,94 Q468,78 504,96 Q532,92 548,106 Z"
+          fill={palette.cloudHighlight}
+          opacity="0.68"
+        />
+        <path
+          d="M226,144 Q264,132 308,140 Q346,130 388,144 Z"
+          fill={palette.cloudShadow}
+          opacity="0.45"
+        />
+      </g>
+    )}
+
     {/* Sunlit Earth Seagulls Soaring in the Afternoon Sky */}
-    <g
-      fill="none"
-      stroke="#FFFFFF"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      opacity={silhouetteMode ? 0.45 : 0.9}
-    >
-      <path d="M128,88 Q135,81 142,87 Q149,81 156,88" />
-      <path d="M174,72 Q179,67 184,71 Q189,67 194,72" strokeWidth="1.3" />
-      <path d="M468,94 Q474,88 480,93 Q486,88 492,94" strokeWidth="1.4" />
-      <path d="M518,76 Q522,72 526,75 Q530,72 534,76" strokeWidth="1.15" />
-    </g>
+    {backgroundLayers.seagulls && (
+      <g
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={silhouetteMode ? 0.45 : 0.9}
+        className={animate ? "anim-breathe" : undefined}
+      >
+        <path d="M128,88 Q135,81 142,87 Q149,81 156,88" />
+        <path d="M174,72 Q179,67 184,71 Q189,67 194,72" strokeWidth="1.3" />
+        <path d="M468,94 Q474,88 480,93 Q486,88 492,94" strokeWidth="1.4" />
+        <path d="M518,76 Q522,72 526,75 Q530,72 534,76" strokeWidth="1.15" />
+      </g>
+    )}
+
+    {/* Distant Hazy Coastal Archipelago Islands behind the Main Bluffs */}
+    {backgroundLayers.islands && (
+      <g opacity={silhouetteMode ? 0.45 : 0.56}>
+        <path
+          d="M148,192 Q188,164 232,174 Q268,158 308,182 L332,192 Z"
+          fill={palette.cliffBody}
+        />
+        <path
+          d="M388,192 Q428,168 470,176 Q504,162 546,184 L568,192 Z"
+          fill={palette.cliffBody}
+          opacity="0.82"
+        />
+      </g>
+    )}
+
+    {/* Gently Bobbing Coastal Sailboat Silhouette on the Afternoon Horizon */}
+    {backgroundLayers.sailboat && (
+      <g transform="translate(262, 188)" opacity={silhouetteMode ? 0.72 : 0.92}>
+        <g className={animate ? "anim-breathe" : undefined}>
+          {/* Crisp white mainsail & jib */}
+          <path d="M0,-2 L0,-24 L13,-4 Z" fill="#FFFFFF" />
+          <path d="M-2,-3 L-2,-19 L-10,-4 Z" fill={palette.cloudHighlight} opacity="0.88" />
+          <line x1="-1" y1="-25" x2="-1" y2="0" stroke="#3B495E" strokeWidth="1.1" />
+          {/* Wooden hull & sunlit reflection shimmer */}
+          <path d="M-12,-1 L15,-1 L11,4 L-9,4 Z" fill="#324259" />
+          <line x1="-9" y1="0.4" x2="12" y2="0.4" stroke="#E05A47" strokeWidth="1.1" />
+          <ellipse cx="1" cy="6.2" rx="13" ry="1.4" fill="#FFFFFF" opacity="0.55" />
+        </g>
+      </g>
+    )}
 
     {/* Sunlit Earth Coastal Cliffs, Grassy Headlands & Striped Seaside Lighthouse */}
     <g filter={silhouetteMode ? `url(#${idPrefix}-sea-back-sil)` : undefined}>

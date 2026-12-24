@@ -1,6 +1,8 @@
 import React, { forwardRef, useRef } from "react";
 import {
   CAMP_MOODS,
+  DEFAULT_CAMP_BACKGROUND_LAYERS,
+  type CampBackgroundLayers,
   type CampCastLayout,
   type CampExtraObjectId,
   type CampLandmarkId,
@@ -10,10 +12,18 @@ import {
 } from "../../logic/studioState";
 import {
   CompositeStage25D,
+  HdriSkyCanvas,
   SilhouetteFilterDef,
+  type HdriSkyCanvasHandle,
   type Stage25DHandle,
 } from "../../stage";
-import { CharacterRig, type CharacterAnimAction, type CharacterId } from "../system";
+import {
+  CharacterRig,
+  CombatClashOverlay,
+  type CharacterAnimAction,
+  type CharacterHeldPropId,
+  type CharacterId,
+} from "../system";
 import { CampShaderCanvas, type CampShaderCanvasHandle } from "./CampShaderCanvas";
 import { WinterCampBackdrop } from "./WinterCampBackdrop";
 import { WinterCampDefs } from "./WinterCampDefs";
@@ -23,6 +33,8 @@ export interface WinterCampStageProps {
   mood: CampMoodId;
   pose: TravelerPoseId;
   animAction: CharacterAnimAction;
+  heldProp?: CharacterHeldPropId;
+  backgroundLayers?: CampBackgroundLayers;
   castLayout: CampCastLayout;
   leftCharacter: CharacterId;
   rightCharacter: CharacterId;
@@ -44,8 +56,12 @@ export interface WinterCampStageProps {
 export type WinterCampStageHandle = Stage25DHandle;
 
 /**
- * 3-Layer Doomstyle Composite Stage for Winter Camp (viewBox="0 0 686 386"),
- * powered by the reusable CompositeStage25D, SilhouetteFilterDef & CharacterRig kit.
+ * Multi-Layer 2.5D Doomstyle Composite Stage for Winter Camp (viewBox="0 0 686 386"):
+ * - Layer 0: Live Three.js WebGL Equirectangular HDRI Afternoon / Golden Sky Dome
+ * - Layer 1: Multi-Plane Alpine Backdrop SVG (Far Peaks, Clouds, Chevron Peaks, Two-Tier Forest, Tents, Caravan)
+ * - Layer 2: Live Three.js GLSL Campfire, Embers & Drifting Snow Shader Canvas
+ * - Layer 3: Foreground Props & Animated Characters (Walk L->R, Carry Walk, Held Props)
+ * - Layer 4: Analog Film Grain Overlay
  */
 export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStageProps>(
   (
@@ -53,6 +69,8 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
       mood,
       pose,
       animAction,
+      heldProp = "none",
+      backgroundLayers = DEFAULT_CAMP_BACKGROUND_LAYERS,
       castLayout,
       leftCharacter,
       rightCharacter,
@@ -72,9 +90,12 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
     },
     ref
   ) => {
+    const skyCanvasRef = useRef<HdriSkyCanvasHandle | null>(null);
     const shaderCanvasRef = useRef<CampShaderCanvasHandle | null>(null);
     const palette = CAMP_MOODS[mood];
+    const useLiveHdriSky = Boolean(palette.hdriPreset && backgroundLayers.hdriSky);
     const useShaderCanvas = fireMode !== "vector" || snowIntensity > 0.02;
+    const isDuel = animAction === "duel";
 
     return (
       <CompositeStage25D
@@ -85,8 +106,23 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
         grainIntensity={grainIntensity}
         animateGrain={animate}
         grainIdPrefix={`${idPrefix}-grain`}
-        backdropLabel="Doomstyle illustrated winter night campsite with patched tents, crimson caravan, and tripod campfire"
-        foregroundLabel="Campfire cauldron and characters foreground"
+        backdropLabel="Doomstyle illustrated alpine campsite with HDRI afternoon sky, layered mountains, pine forest, patched tents, crimson caravan, and tripod campfire"
+        foregroundLabel="Campfire cauldron and animated characters foreground"
+        skyLayer={
+          useLiveHdriSky && palette.hdriPreset ? (
+            <HdriSkyCanvas
+              ref={skyCanvasRef}
+              preset={palette.hdriPreset}
+              showClouds={backgroundLayers.clouds}
+              animate={animate}
+              silhouetteMode={silhouetteMode}
+              className="absolute inset-0 z-0 h-full w-full"
+            />
+          ) : undefined
+        }
+        captureSkyCanvas={
+          useLiveHdriSky ? () => skyCanvasRef.current?.captureCanvas() ?? null : undefined
+        }
         captureShaderCanvas={() => shaderCanvasRef.current?.captureCanvas() ?? null}
         useShaderInPngExport={useShaderCanvas}
         backdropContent={
@@ -104,6 +140,8 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
             <WinterCampBackdrop
               idPrefix={`${idPrefix}-back`}
               mood={palette}
+              useLiveHdriSky={useLiveHdriSky}
+              backgroundLayers={backgroundLayers}
               animate={animate}
               silhouetteMode={silhouetteMode}
               onSelectLandmark={onSelectLandmark}
@@ -159,6 +197,8 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   variantId={variants.beast}
                   pose={pose}
                   animAction={animAction}
+                  heldProp={heldProp}
+                  walkRange={64}
                   phaseOffset={0}
                   side="left"
                   x={190}
@@ -174,7 +214,9 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   variantId={variants.nightcrawler}
                   pose={pose}
                   animAction={animAction}
-                  phaseOffset={2}
+                  heldProp={heldProp}
+                  walkRange={72}
+                  phaseOffset={isDuel ? 0 : 6}
                   side="left"
                   x={262}
                   y={352}
@@ -189,7 +231,9 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   variantId={variants.magneto}
                   pose={pose}
                   animAction={animAction}
-                  phaseOffset={4}
+                  heldProp={heldProp}
+                  walkRange={72}
+                  phaseOffset={isDuel ? 0 : 12}
                   side="right"
                   x={426}
                   y={345}
@@ -204,7 +248,9 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   variantId={variants.doom}
                   pose={pose}
                   animAction={animAction}
-                  phaseOffset={6}
+                  heldProp={heldProp}
+                  walkRange={64}
+                  phaseOffset={isDuel ? 0 : 18}
                   side="right"
                   x={504}
                   y={355}
@@ -214,6 +260,9 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   idPrefix={`${idPrefix}-front-s3`}
                   onSelectLandmark={onSelectLandmark}
                 />
+                {isDuel && animate && (
+                  <CombatClashOverlay x={344} y={310} animate={animate} scale={1.1} />
+                )}
               </>
             )}
             {castLayout === "duo" && (
@@ -223,6 +272,8 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   variantId={variants[leftCharacter]}
                   pose={pose}
                   animAction={animAction}
+                  heldProp={heldProp}
+                  walkRange={96}
                   phaseOffset={0}
                   side="left"
                   x={236}
@@ -238,7 +289,9 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   variantId={variants[rightCharacter]}
                   pose={pose}
                   animAction={animAction}
-                  phaseOffset={3}
+                  heldProp={heldProp}
+                  walkRange={96}
+                  phaseOffset={isDuel ? 0 : 10}
                   side="right"
                   x={454}
                   y={344}
@@ -248,6 +301,9 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                   idPrefix={`${idPrefix}-front-right`}
                   onSelectLandmark={onSelectLandmark}
                 />
+                {isDuel && animate && (
+                  <CombatClashOverlay x={345} y={306} animate={animate} scale={1.25} />
+                )}
               </>
             )}
             {castLayout === "solo" && (
@@ -256,10 +312,12 @@ export const WinterCampStage = forwardRef<WinterCampStageHandle, WinterCampStage
                 variantId={variants[soloCharacter]}
                 pose={pose}
                 animAction={animAction}
+                heldProp={heldProp}
+                walkRange={156}
                 phaseOffset={0}
                 side="right"
-                x={454}
-                y={344}
+                x={343}
+                y={348}
                 scale={1}
                 animate={animate}
                 silhouetteMode={silhouetteMode}

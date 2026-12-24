@@ -3,6 +3,13 @@ import { SilhouetteFilterDef } from "../../stage/stageDefs";
 import { resolveCharacterConfig } from "./roster";
 import { RigArms, RigBackCapeAndTail, RigLegsAndBoots, RigTorso } from "./RigBody";
 import { RigHeadAndAccessories } from "./RigHead";
+import {
+  RigCarriedProp,
+  isTwoHandProp,
+  resolveEffectiveHeldProp,
+} from "./RigHeldProps";
+import { RigCombatVfx, resolveWeaponCombatVfx } from "./RigCombatVfx";
+import { isCombatAction } from "./combatFrames";
 import { RigMountProp } from "./RigMountsAndAuras";
 import { RigTextureDefs } from "./RigTextures";
 import { type CharacterRigProps } from "./types";
@@ -10,16 +17,18 @@ import { useCutoutFrame } from "./useCutoutFrame";
 
 /**
  * Universal 2.5D Paper-Cutout Character Rig reusable across all Doomstyle scenes:
- * - Directional cast shadows & ground bounce beneath boots (or hovering cosmic glow under mount props)
+ * - Directional cast shadows & ground bounce beneath boots (traveling smoothly with horizontal walk!)
  * - Reusable SilhouetteFilterDef rim halo while keeping eyes & cosmic energy luminous
- * - Full South Park stepped cutout animation system (Hop-Waddle, Talk, Flap Head, Gesture, Flip Turn)
- * - Supports rideable 2.5D mount props (e.g., Silver Surfer's Cosmic Surfboard)
+ * - Extended stepped cutout animation system (Walk L->R, March, Carry Walk, Hold Prop, Cheer, Hop-Waddle, Talk, Flap, Gesture, Flip Turn)
+ * - Supports rideable 2.5D mount props and one-hand / two-hand held & carried props
  */
 export const CharacterRig: React.FC<CharacterRigProps> = ({
   characterId,
   variantId,
   pose,
   animAction = "idle",
+  heldProp = "none",
+  walkRange = 76,
   phaseOffset = 0,
   side = "left",
   x,
@@ -30,12 +39,56 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
   surfing = false,
   idPrefix,
   onSelectLandmark,
+  frameOverride,
+  propOverride,
+  facingOverride,
+  definitionOverride,
+  hearthGlow = true,
 }) => {
-  const config = resolveCharacterConfig(characterId, variantId);
-  const frame = useCutoutFrame(animAction, animate, phaseOffset);
+  const config = definitionOverride
+    ? {
+        definition: definitionOverride,
+        variant: definitionOverride.variants[0],
+        palette: definitionOverride.palette,
+        hairStyle: definitionOverride.anatomy.hairStyle,
+        headgear: definitionOverride.anatomy.headgear,
+        facialMarks: definitionOverride.anatomy.facialMarks,
+        torsoStyle: definitionOverride.anatomy.torsoStyle,
+        tailStyle: definitionOverride.anatomy.tailStyle,
+        accessories: definitionOverride.anatomy.accessories,
+        aura: definitionOverride.anatomy.aura,
+        mountProp: definitionOverride.anatomy.mountProp ?? ("none" as const),
+      }
+    : resolveCharacterConfig(characterId, variantId);
+  const internalFrame = useCutoutFrame(animAction, animate && !frameOverride, phaseOffset, walkRange);
+  const frame = frameOverride ?? internalFrame;
   const { definition, palette, mountProp } = config;
   const fireOnRight = side === "left";
-  const isWalking = animAction === "walk" && animate;
+  const isWalking =
+    (animAction === "walk" ||
+      animAction === "stroll" ||
+      animAction === "march" ||
+      animAction === "carry") &&
+    animate;
+  const isExternal = Boolean(frameOverride);
+  const isCombat = isExternal
+    ? frame.combatVfx !== "none"
+    : isCombatAction(animAction) && animate;
+  // Fighters on the left face right (+1); fighters on the right face left (-1) so they actually fight each other!
+  const combatDir: 1 | -1 = fireOnRight ? 1 : -1;
+  const worldOffsetX = isExternal
+    ? frame.offsetX
+    : isCombat
+      ? frame.offsetX * combatDir
+      : frame.offsetX;
+  const worldFacingFlip: 1 | -1 =
+    facingOverride ?? (isExternal ? frame.facingFlip : isCombat ? combatDir : frame.facingFlip);
+  const effectiveProp =
+    propOverride !== undefined
+      ? propOverride
+      : resolveEffectiveHeldProp(heldProp, animAction, characterId);
+  const carryingTwoHanded = isTwoHandProp(effectiveProp);
+
   const pid = `${idPrefix}-${characterId}`;
   const hoverOffsetY = surfing ? 0 : (definition.proportions?.hoverOffsetY ?? 0);
 
@@ -45,7 +98,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
 
   const x1 = fireOnRight ? "1" : "0";
   const x2 = fireOnRight ? "0" : "1";
-  const gatherLean = surfing
+  const gatherLean = surfing || isExternal
     ? 0
     : isWalking
       ? 0
@@ -60,7 +113,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
 
   return (
     <g
-      transform={`translate(${x}, ${y}) scale(${scale})`}
+      transform={`translate(${x + worldOffsetX}, ${y}) scale(${scale})`}
       onClick={() => onSelectLandmark?.(definition.landmarkId)}
       className={onSelectLandmark ? "cursor-pointer pointer-events-auto" : undefined}
       role={onSelectLandmark ? "button" : undefined}
@@ -99,23 +152,27 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           <stop offset="100%" stopColor="#84878C" />
         </linearGradient>
 
-        <radialGradient id={`${pid}-hearth-bounce`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={mountProp !== "none" ? palette.auraPrimary : "#FFB84D"} stopOpacity="0.46" />
-          <stop offset="60%" stopColor={mountProp !== "none" ? palette.rimLight : "#E67A28"} stopOpacity="0.16" />
-          <stop offset="100%" stopColor="#E67A28" stopOpacity="0" />
-        </radialGradient>
+        {hearthGlow && (
+          <radialGradient id={`${pid}-hearth-bounce`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={mountProp !== "none" ? palette.auraPrimary : "#FFB84D"} stopOpacity="0.46" />
+            <stop offset="60%" stopColor={mountProp !== "none" ? palette.rimLight : "#E67A28"} stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#E67A28" stopOpacity="0" />
+          </radialGradient>
+        )}
 
         <filter id={`${pid}-shadow`} x="-25%" y="-25%" width="150%" height="150%">
           <feDropShadow dx="0" dy="1.4" stdDeviation="1.3" floodColor="#0B0F1A" floodOpacity="0.34" />
         </filter>
 
         {/* Reusable Backlit 2.5D Silhouette Filter with Rim Halo */}
-        <SilhouetteFilterDef
-          id={`${pid}-silhouette`}
-          preset="character"
-          rimColor={palette.rimLight}
-          rimOpacity={0.78}
-        />
+        {silhouetteMode && (
+          <SilhouetteFilterDef
+            id={`${pid}-silhouette`}
+            preset="character"
+            rimColor={palette.rimLight}
+            rimOpacity={0.78}
+          />
+        )}
 
         <clipPath id={`${pid}-head-clip`}>
           <path d={faceShapeD} />
@@ -140,19 +197,21 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
             opacity={mountProp !== "none" ? 0.34 : frame.bodyBounceY < -2 ? 0.34 : 0.48}
           />
           <ellipse cx="0" cy="2" rx={mountProp !== "none" ? 36 : 24} ry="5.2" fill="#0B0E1E" opacity="0.46" />
-          <ellipse
-            cx={mountProp !== "none" ? 0 : fireOnRight ? 18 : -18}
-            cy="1.5"
-            rx={mountProp !== "none" ? 46 : 26}
-            ry="7"
-            fill={`url(#${pid}-hearth-bounce)`}
-          />
+          {hearthGlow && (
+            <ellipse
+              cx={mountProp !== "none" ? 0 : fireOnRight ? 18 : -18}
+              cy="1.5"
+              rx={mountProp !== "none" ? 46 : 26}
+              ry="7"
+              fill={`url(#${pid}-hearth-bounce)`}
+            />
+          )}
         </>
       )}
 
-      {/* Stepped Cutout Transform + natural gather/surf lean + hover offset */}
+      {/* Stepped Cutout Transform + natural gather/surf lean + squash/stretch + combat orientation */}
       <g
-        transform={`translate(0, ${frame.bodyBounceY + hoverOffsetY}) rotate(${frame.bodyTiltDeg + gatherLean}) scale(${frame.facingFlip}, 1)`}
+        transform={`translate(0, ${frame.bodyBounceY + hoverOffsetY}) rotate(${frame.bodyTiltDeg * (isExternal ? worldFacingFlip : isCombat ? combatDir : 1) + gatherLean}) scale(${worldFacingFlip * frame.bodySquashX}, ${frame.bodySquashY})`}
       >
         <g filter={silhouetteMode ? `url(#${pid}-silhouette)` : undefined}>
           <RigMountProp
@@ -181,15 +240,19 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
             surfing={surfing}
           />
           <g transform={upperBodyTransform}>
-            <RigArms
-              config={config}
-              pid={pid}
-              pose={pose}
-              frame={frame}
-              isWalking={isWalking}
-              fireOnRight={fireOnRight}
-              surfing={surfing}
-            />
+            {!carryingTwoHanded && (
+              <RigArms
+                config={config}
+                pid={pid}
+                pose={pose}
+                frame={frame}
+                isWalking={isWalking}
+                fireOnRight={fireOnRight}
+                surfing={surfing}
+                heldProp={effectiveProp}
+                animate={animate}
+              />
+            )}
             <RigTorso
               config={config}
               pid={pid}
@@ -199,6 +262,22 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
               fireOnRight={fireOnRight}
               surfing={surfing}
             />
+            {carryingTwoHanded && (
+              <>
+                <RigCarriedProp prop={effectiveProp} propBobY={frame.propBobY} />
+                <RigArms
+                  config={config}
+                  pid={pid}
+                  pose={pose}
+                  frame={frame}
+                  isWalking={isWalking}
+                  fireOnRight={fireOnRight}
+                  surfing={surfing}
+                  heldProp={effectiveProp}
+                  animate={animate}
+                />
+              </>
+            )}
             <RigHeadAndAccessories
               config={config}
               pid={pid}
@@ -248,6 +327,16 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
               </g>
             </g>
           </g>
+        )}
+
+        {/* Dynamic weapon slash trails, slam shockwaves, arrows, blades, energy blasts, parry ripples & hit sparks */}
+        {isCombat && (
+          <RigCombatVfx
+            vfx={resolveWeaponCombatVfx(frame.combatVfx, effectiveProp)}
+            intensity={frame.vfxIntensity}
+            facingFlip={worldFacingFlip}
+            accentColor={palette.auraPrimary}
+          />
         )}
       </g>
     </g>

@@ -1,10 +1,16 @@
 import React, { forwardRef, useRef } from "react";
 import {
+  DEFAULT_SEA_BACKGROUND_LAYERS,
   type CampLandmarkId,
+  type SeaBackgroundLayers,
   type TravelerPoseId,
 } from "../../logic/studioState";
 import { CompositeStage25D, type Stage25DHandle } from "../../stage";
-import { CharacterRig, type CharacterAnimAction } from "../system";
+import {
+  CharacterRig,
+  type CharacterAnimAction,
+  type CharacterHeldPropId,
+} from "../system";
 import {
   SeaCartoonBackdropWaves,
   SeaForegroundWavesAndWake,
@@ -17,6 +23,8 @@ export interface SeaStageProps {
   surferVariant: string;
   pose: TravelerPoseId;
   animAction: CharacterAnimAction;
+  heldProp?: CharacterHeldPropId;
+  backgroundLayers?: SeaBackgroundLayers;
   waveIntensity: number;
   animate: boolean;
   silhouetteMode: boolean;
@@ -32,8 +40,8 @@ export type SeaStageHandle = Stage25DHandle;
 /**
  * Cosmic Sea 2.5D Composite Stage (686x386):
  * - Layer 0 (WebGL): Custom GLSL Sky + Procedural Equirectangular HDRI + Reflective Ocean + Spray Particles
- * - Layer 1 (SVG): Distant Coastal Silhouettes + Cartoon-Kit 2.5D Scalloped Ocean Swells
- * - Layer 2 (SVG): Silver Surfer Carving Dynamically ON TOP of the Wave Crest + Rooster-Tail Spray + Crash Wave Framing
+ * - Layer 1 (SVG): Multi-Depth Coastal Archipelago, Sailboat, Cloud Wisps, Seagulls & Cartoon-Kit Ocean Swells
+ * - Layer 2 (SVG): Silver Surfer Carving Dynamically ON TOP of the Wave Crest + Held Props + Rooster-Tail Spray
  * - Layer 3 (Overlay): Analog Cinema Film Grain
  */
 export const SeaStage = forwardRef<SeaStageHandle, SeaStageProps>(
@@ -43,6 +51,8 @@ export const SeaStage = forwardRef<SeaStageHandle, SeaStageProps>(
       surferVariant,
       pose,
       animAction,
+      heldProp = "none",
+      backgroundLayers = DEFAULT_SEA_BACKGROUND_LAYERS,
       waveIntensity,
       animate,
       silhouetteMode,
@@ -85,6 +95,7 @@ export const SeaStage = forwardRef<SeaStageHandle, SeaStageProps>(
             idPrefix={`${idPrefix}-back`}
             palette={palette}
             waveIntensity={waveIntensity}
+            backgroundLayers={backgroundLayers}
             animate={animate}
             silhouetteMode={silhouetteMode}
             onSelectLandmark={onSelectLandmark}
@@ -99,6 +110,8 @@ export const SeaStage = forwardRef<SeaStageHandle, SeaStageProps>(
                 variantId={surferVariant}
                 pose={pose}
                 animAction={animAction}
+                heldProp={heldProp}
+                walkRange={110}
                 phaseOffset={0}
                 side="left"
                 x={0}

@@ -1,6 +1,16 @@
 import React from "react";
 import { EyesCutout, MouthCutout } from "./RigFaceExpressions";
 import { RigAuraOverlay } from "./RigMountsAndAuras";
+import {
+  RigCapitolCrownHair,
+  RigCapitolFacialMarks,
+  RigCapitolHeadgear,
+} from "./RigCapitolNpc";
+import {
+  RigTributeBackHair,
+  RigTributeCrownHair,
+  RigTributeFacialMarks,
+} from "./RigTributeHair";
 import { type CutoutFrameState, type ResolvedCharacterConfig } from "./types";
 import { type TravelerPoseId } from "../../logic/studioState";
 
@@ -106,10 +116,10 @@ export const RigHeadAndAccessories: React.FC<RigHeadProps> = ({
       )}
 
       {/* Rounded Human Ears */}
-      {definition.anatomy.ears === "round" && showHumanLeft && headgear !== "magneto-helmet" && (
+      {definition.anatomy.ears === "round" && showHumanLeft && headgear !== "magneto-helmet" && headgear !== "peacekeeper-helmet" && (
         <ellipse cx="-20.5" cy="-19" rx="3.4" ry="5" fill={palette.skinMid} />
       )}
-      {definition.anatomy.ears === "round" && showHumanRight && headgear !== "magneto-helmet" && (
+      {definition.anatomy.ears === "round" && showHumanRight && headgear !== "magneto-helmet" && headgear !== "peacekeeper-helmet" && (
         <ellipse cx="20.5" cy="-19" rx="3.4" ry="5" fill={palette.skinShadow} />
       )}
 
@@ -126,6 +136,7 @@ export const RigHeadAndAccessories: React.FC<RigHeadProps> = ({
           fill={palette.hair}
         />
       )}
+      <RigTributeBackHair hairStyle={hairStyle} palette={palette} />
 
       {/* ----- FACE CLIPPED TO SYMMETRICAL ROUNDED OVAL ----- */}
       <g clipPath={`url(#${pid}-head-clip)`}>
@@ -260,6 +271,8 @@ export const RigHeadAndAccessories: React.FC<RigHeadProps> = ({
                 <path d="M-14,-32 L-8,-26 L-12,-14 M13,-30 L7,-23 L11,-11" stroke={palette.auraPrimary} strokeWidth="1.15" opacity="0.86" />
               </g>
             )}
+            <RigTributeFacialMarks facialMarks={facialMarks} palette={palette} />
+            <RigCapitolFacialMarks facialMarks={facialMarks} palette={palette} />
 
             {/* Doom Swept Dark Hair */}
             {hairStyle === "doom-swept" && (
@@ -371,6 +384,14 @@ export const RigHeadAndAccessories: React.FC<RigHeadProps> = ({
           <path d="M-12,-41 Q0,-46 12,-41" fill="none" stroke={palette.rimLight} strokeWidth="1.4" strokeLinecap="round" opacity="0.55" />
         </g>
       )}
+      <RigTributeCrownHair hairStyle={hairStyle} palette={palette} />
+      <RigCapitolCrownHair hairStyle={hairStyle} palette={palette} />
+      <RigCapitolHeadgear
+        headgear={headgear}
+        pid={pid}
+        palette={palette}
+        fireOnRight={fireOnRight}
+      />
 
       {/* Kang Conqueror Translucent Glowing Blue Visor Helmet */}
       {headgear === "kang-visor" && (

@@ -16,11 +16,20 @@ import { SEA_HDRI_LIST } from "../characters/sea/seaHdri";
 import {
   CAMP_CHARACTER_LIST,
   CHARACTER_ROSTER,
-  CUTOUT_ANIMATION_OPTIONS,
   type CharacterId,
 } from "../characters/system";
 import { CampObjectsPanel } from "./CampObjectsPanel";
-import { ChoiceButton, SliderControl } from "./DockPrimitives";
+import {
+  BackgroundLayerStrip,
+  CharacterActionStrip,
+} from "./CharacterActionStrip";
+import {
+  ChoiceButton,
+  ControlRow,
+  SegmentedGroup,
+  SliderControl,
+  ToggleChip,
+} from "./DockPrimitives";
 
 const TIMELINE_MODES: { id: CitadelTimelineMode; label: string }[] = [
   { id: "sacred", label: "Sacred Timeline" },
@@ -35,7 +44,7 @@ const FIRE_MODES: { id: FireStyleMode; label: string }[] = [
 ];
 
 const POSE_OPTIONS: { id: TravelerPoseId; label: string }[] = [
-  { id: "wave", label: "Classic Stance" },
+  { id: "wave", label: "Classic" },
   { id: "warm", label: "Warm Hands" },
   { id: "stargaze", label: "Stargaze" },
 ];
@@ -47,6 +56,7 @@ const DOOM_MASK_MODES: { id: DoomMaskMode; label: string }[] = [
 ];
 
 const CAMP_LAYOUT_OPTIONS: { id: CampCastLayout; label: string }[] = [
+  { id: "none", label: "None" },
   { id: "squad", label: "All 4" },
   { id: "duo", label: "Duo" },
   { id: "solo", label: "Solo" },
@@ -63,50 +73,69 @@ export const SeaDockPanels: React.FC<{
   onUpdateGrainIntensity: (intensity: number) => void;
 }> = ({ tab, sea, grainEnabled, grainIntensity, onUpdateSea, onUpdateGrainIntensity }) => {
   if (tab === "ocean") {
+    const layers = sea.backgroundLayers;
+    const toggleLayer = (key: keyof typeof layers) =>
+      onUpdateSea({
+        backgroundLayers: { ...layers, [key]: !layers[key] },
+      });
+
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          {SEA_HDRI_LIST.map((preset) => (
-            <ChoiceButton
-              key={preset.id}
-              active={sea.hdriPreset === preset.id}
-              onClick={() => onUpdateSea({ hdriPreset: preset.id })}
-              label={preset.label}
-              testId={`sea-hdri-${preset.id}`}
+      <div className="flex flex-col gap-2">
+        <ControlRow label="HDRI Sky">
+          <SegmentedGroup>
+            {SEA_HDRI_LIST.map((preset) => (
+              <ChoiceButton
+                key={preset.id}
+                active={sea.hdriPreset === preset.id}
+                onClick={() => onUpdateSea({ hdriPreset: preset.id })}
+                label={preset.label}
+                testId={`sea-hdri-${preset.id}`}
+              />
+            ))}
+          </SegmentedGroup>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <SliderControl
+              id="sea-wave-chop"
+              label="Wave Chop"
+              value={sea.waveIntensity}
+              min={0.3}
+              max={1.6}
+              step={0.05}
+              display={`${Math.round(sea.waveIntensity * 100)}%`}
+              onChange={(v) => onUpdateSea({ waveIntensity: v })}
             />
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-          <SliderControl
-            id="sea-wave-chop"
-            label="Wave Chop"
-            value={sea.waveIntensity}
-            min={0.3}
-            max={1.6}
-            step={0.05}
-            display={`${Math.round(sea.waveIntensity * 100)}%`}
-            onChange={(v) => onUpdateSea({ waveIntensity: v })}
-          />
-          <SliderControl
-            id="studio-film-grain"
-            label="Film Grain"
-            value={grainEnabled ? grainIntensity : 0}
-            min={0}
-            max={1}
-            step={0.02}
-            display={`${Math.round((grainEnabled ? grainIntensity : 0) * 100)}%`}
-            onChange={onUpdateGrainIntensity}
-          />
-        </div>
+            <SliderControl
+              id="studio-film-grain"
+              label="Film Grain"
+              value={grainEnabled ? grainIntensity : 0}
+              min={0}
+              max={1}
+              step={0.02}
+              display={`${Math.round((grainEnabled ? grainIntensity : 0) * 100)}%`}
+              onChange={onUpdateGrainIntensity}
+            />
+          </div>
+        </ControlRow>
+
+        <BackgroundLayerStrip
+          prefix="sea"
+          items={[
+            { id: "clouds", label: "Cloud Wisps", active: layers.clouds, onToggle: () => toggleLayer("clouds") },
+            { id: "islands", label: "Far Islands", active: layers.islands, onToggle: () => toggleLayer("islands") },
+            { id: "sailboat", label: "Sailboat", active: layers.sailboat, onToggle: () => toggleLayer("sailboat") },
+            { id: "seagulls", label: "Seagulls", active: layers.seagulls, onToggle: () => toggleLayer("seagulls") },
+          ]}
+        />
       </div>
     );
   }
 
   const surferDef = CHARACTER_ROSTER.surfer;
   return (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+    <div className="flex flex-col gap-2">
+      <ControlRow label="Style">
+        <SegmentedGroup>
           {surferDef.variants.map((v) => (
             <ChoiceButton
               key={v.id}
@@ -116,8 +145,9 @@ export const SeaDockPanels: React.FC<{
               testId={`sea-surfer-${v.id}`}
             />
           ))}
-        </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        </SegmentedGroup>
+
+        <SegmentedGroup>
           {POSE_OPTIONS.map((p) => (
             <ChoiceButton
               key={p.id}
@@ -127,23 +157,16 @@ export const SeaDockPanels: React.FC<{
               testId={`sea-pose-${p.id}`}
             />
           ))}
-        </div>
-      </div>
+        </SegmentedGroup>
+      </ControlRow>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-white/[0.06] pt-2">
-        <span className="mr-1 text-[11px] font-medium text-[#8D9AB5] whitespace-nowrap">
-          Animation
-        </span>
-        {CUTOUT_ANIMATION_OPTIONS.map((a) => (
-          <ChoiceButton
-            key={a.id}
-            active={sea.animAction === a.id}
-            onClick={() => onUpdateSea({ animAction: a.id })}
-            label={a.label}
-            testId={`sea-anim-${a.id}`}
-          />
-        ))}
-      </div>
+      <CharacterActionStrip
+        prefix="sea"
+        animAction={sea.animAction}
+        heldProp={sea.heldProp}
+        onChangeAnim={(animAction) => onUpdateSea({ animAction })}
+        onChangeProp={(heldProp) => onUpdateSea({ heldProp })}
+      />
     </div>
   );
 };
@@ -160,8 +183,8 @@ export const CitadelDockPanels: React.FC<{
 
   if (tab === "timeline") {
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <ControlRow label="Timeline">
+        <SegmentedGroup>
           {TIMELINE_MODES.map((m) => (
             <ChoiceButton
               key={m.id}
@@ -171,7 +194,7 @@ export const CitadelDockPanels: React.FC<{
               testId={`citadel-timeline-${m.id}`}
             />
           ))}
-        </div>
+        </SegmentedGroup>
         <SliderControl
           id="citadel-glow"
           label="Timeline Glow"
@@ -182,85 +205,77 @@ export const CitadelDockPanels: React.FC<{
           display={`${Math.round(citadel.glowIntensity * 100)}%`}
           onChange={(v) => onUpdateCitadel({ glowIntensity: v })}
         />
-      </div>
+      </ControlRow>
     );
   }
 
   return (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <ChoiceButton
-            active={selectedCitadelChar === "kang"}
-            onClick={() => setSelectedCitadelChar("kang")}
-            label="He Who Remains"
-            testId="citadel-select-kang"
-          />
-          <ChoiceButton
-            active={selectedCitadelChar === "surfer"}
-            onClick={() => {
-              setSelectedCitadelChar("surfer");
-              if (!citadel.showSurfer) onUpdateCitadel({ showSurfer: true });
-            }}
-            label="Silver Surfer"
-            testId="citadel-select-surfer"
-          />
-          <span className="mx-1 h-4 w-px bg-white/[0.12] shrink-0" aria-hidden="true" />
-          {activeDef.variants.map((v) => (
+    <div className="flex flex-col gap-2">
+      <ControlRow label="Cast">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <SegmentedGroup>
             <ChoiceButton
-              key={v.id}
-              active={activeVariantId === v.id}
-              onClick={() =>
-                selectedCitadelChar === "kang"
-                  ? onUpdateCitadel({ kangVariant: v.id })
-                  : onUpdateCitadel({ surferVariant: v.id, showSurfer: true })
-              }
-              label={v.label}
-              testId={`citadel-${selectedCitadelChar}-${v.id}`}
+              active={selectedCitadelChar === "kang"}
+              onClick={() => setSelectedCitadelChar("kang")}
+              label="He Who Remains"
+              testId="citadel-select-kang"
             />
-          ))}
+            <ChoiceButton
+              active={selectedCitadelChar === "surfer"}
+              onClick={() => {
+                setSelectedCitadelChar("surfer");
+                if (!citadel.showSurfer) onUpdateCitadel({ showSurfer: true });
+              }}
+              label="Silver Surfer"
+              testId="citadel-select-surfer"
+            />
+          </SegmentedGroup>
+
+          <SegmentedGroup>
+            {activeDef.variants.map((v) => (
+              <ChoiceButton
+                key={v.id}
+                active={activeVariantId === v.id}
+                onClick={() =>
+                  selectedCitadelChar === "kang"
+                    ? onUpdateCitadel({ kangVariant: v.id })
+                    : onUpdateCitadel({ surferVariant: v.id, showSurfer: true })
+                }
+                label={v.label}
+                testId={`citadel-${selectedCitadelChar}-${v.id}`}
+              />
+            ))}
+          </SegmentedGroup>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button
-            type="button"
+        <div className="flex flex-wrap items-center gap-2">
+          <ToggleChip
+            active={citadel.showSurfer}
             onClick={() => onUpdateCitadel({ showSurfer: !citadel.showSurfer })}
-            aria-pressed={citadel.showSurfer}
-            data-testid="citadel-toggle-surfer"
-            className={`min-h-[38px] rounded-lg px-3 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B942] ${
-              citadel.showSurfer
-                ? "bg-[#70E4FF]/15 text-[#CCF7FF] border border-[#70E4FF]/40"
-                : "bg-white/[0.04] text-[#9AA6C4] border border-white/[0.08] hover:text-white"
-            }`}
-          >
-            {citadel.showSurfer ? "Surfer: On" : "Surfer: Off"}
-          </button>
-          {POSE_OPTIONS.map((p) => (
-            <ChoiceButton
-              key={p.id}
-              active={citadel.pose === p.id}
-              onClick={() => onUpdateCitadel({ pose: p.id })}
-              label={p.label}
-              testId={`citadel-pose-${p.id}`}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-white/[0.06] pt-2">
-        <span className="mr-1 text-[11px] font-medium text-[#8D9AB5] whitespace-nowrap">
-          Animation
-        </span>
-        {CUTOUT_ANIMATION_OPTIONS.map((a) => (
-          <ChoiceButton
-            key={a.id}
-            active={citadel.animAction === a.id}
-            onClick={() => onUpdateCitadel({ animAction: a.id })}
-            label={a.label}
-            testId={`citadel-anim-${a.id}`}
+            label="Silver Surfer"
+            testId="citadel-toggle-surfer"
           />
-        ))}
-      </div>
+          <SegmentedGroup>
+            {POSE_OPTIONS.map((p) => (
+              <ChoiceButton
+                key={p.id}
+                active={citadel.pose === p.id}
+                onClick={() => onUpdateCitadel({ pose: p.id })}
+                label={p.label}
+                testId={`citadel-pose-${p.id}`}
+              />
+            ))}
+          </SegmentedGroup>
+        </div>
+      </ControlRow>
+
+      <CharacterActionStrip
+        prefix="citadel"
+        animAction={citadel.animAction}
+        heldProp={citadel.heldProp}
+        onChangeAnim={(animAction) => onUpdateCitadel({ animAction })}
+        onChangeProp={(heldProp) => onUpdateCitadel({ heldProp })}
+      />
     </div>
   );
 };
@@ -278,14 +293,15 @@ export const CampDockPanels: React.FC<{
 
   const handleSelectCharacter = (id: CharacterId) => {
     onSelectChar(id);
-    if (camp.castLayout === "solo") {
+    if (camp.castLayout === "none") {
+      onUpdateCamp({ castLayout: "solo", soloCharacter: id });
+    } else if (camp.castLayout === "solo") {
       onUpdateCamp({ soloCharacter: id });
     } else if (camp.castLayout === "duo") {
       if (id !== camp.leftCharacter && id !== camp.rightCharacter) {
         onUpdateCamp({ leftCharacter: camp.rightCharacter, rightCharacter: id });
       }
     } else if (!SQUAD_CHARACTER_IDS.includes(id)) {
-      // Automatically switch to Duo so guest heroes like Silver Surfer appear immediately in Winter Camp
       onUpdateCamp({
         castLayout: "duo",
         leftCharacter: "doom",
@@ -301,49 +317,68 @@ export const CampDockPanels: React.FC<{
   };
 
   if (tab === "atmosphere") {
+    const layers = camp.backgroundLayers;
+    const toggleLayer = (key: keyof typeof layers) =>
+      onUpdateCamp({
+        backgroundLayers: { ...layers, [key]: !layers[key] },
+      });
+
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          {CAMP_MOOD_LIST.map((m) => (
-            <ChoiceButton
-              key={m.id}
-              active={camp.mood === m.id}
-              onClick={() => onUpdateCamp({ mood: m.id as CampMoodId })}
-              label={m.label}
-              testId={`camp-mood-${m.id}`}
+      <div className="flex flex-col gap-2">
+        <ControlRow label="Lighting">
+          <SegmentedGroup>
+            {CAMP_MOOD_LIST.map((m) => (
+              <ChoiceButton
+                key={m.id}
+                active={camp.mood === m.id}
+                onClick={() => onUpdateCamp({ mood: m.id as CampMoodId })}
+                label={m.label}
+                testId={`camp-mood-${m.id}`}
+              />
+            ))}
+          </SegmentedGroup>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <SliderControl
+              id="camp-fire-intensity"
+              label="Fire Heat"
+              value={camp.fireIntensity}
+              min={0.4}
+              max={1.6}
+              step={0.05}
+              display={`${Math.round(camp.fireIntensity * 100)}%`}
+              onChange={(v) => onUpdateCamp({ fireIntensity: v })}
             />
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-          <SliderControl
-            id="camp-fire-intensity"
-            label="Fire Heat"
-            value={camp.fireIntensity}
-            min={0.4}
-            max={1.6}
-            step={0.05}
-            display={`${Math.round(camp.fireIntensity * 100)}%`}
-            onChange={(v) => onUpdateCamp({ fireIntensity: v })}
-          />
-          <SliderControl
-            id="camp-snow-intensity"
-            label="Snowfall"
-            value={camp.snowIntensity}
-            min={0}
-            max={1.5}
-            step={0.05}
-            display={`${Math.round((camp.snowIntensity / 1.5) * 100)}%`}
-            onChange={(v) => onUpdateCamp({ snowIntensity: v })}
-          />
-        </div>
+            <SliderControl
+              id="camp-snow-intensity"
+              label="Snowfall"
+              value={camp.snowIntensity}
+              min={0}
+              max={1.5}
+              step={0.05}
+              display={`${Math.round((camp.snowIntensity / 1.5) * 100)}%`}
+              onChange={(v) => onUpdateCamp({ snowIntensity: v })}
+            />
+          </div>
+        </ControlRow>
+
+        <BackgroundLayerStrip
+          prefix="camp"
+          items={[
+            { id: "hdriSky", label: "HDRI Sky", active: layers.hdriSky, onToggle: () => toggleLayer("hdriSky") },
+            { id: "clouds", label: "Clouds & Mist", active: layers.clouds, onToggle: () => toggleLayer("clouds") },
+            { id: "farPeaks", label: "Far Peaks", active: layers.farPeaks, onToggle: () => toggleLayer("farPeaks") },
+            { id: "forest", label: "Pine Forest", active: layers.forest, onToggle: () => toggleLayer("forest") },
+          ]}
+        />
       </div>
     );
   }
 
   if (tab === "fire") {
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <ControlRow label="Style">
+        <SegmentedGroup>
           {FIRE_MODES.map((m) => (
             <ChoiceButton
               key={m.id}
@@ -353,7 +388,7 @@ export const CampDockPanels: React.FC<{
               testId={`camp-fire-${m.id}`}
             />
           ))}
-        </div>
+        </SegmentedGroup>
         <SliderControl
           id="camp-fire-scale"
           label="Flame Intensity"
@@ -364,7 +399,7 @@ export const CampDockPanels: React.FC<{
           display={`${Math.round(camp.fireIntensity * 100)}%`}
           onChange={(v) => onUpdateCamp({ fireIntensity: v })}
         />
-      </div>
+      </ControlRow>
     );
   }
 
@@ -372,31 +407,40 @@ export const CampDockPanels: React.FC<{
     return <CampObjectsPanel camp={camp} onUpdateCamp={onUpdateCamp} />;
   }
 
+  const activeVariantHint = activeCharDef.variants.find(
+    (v) => v.id === activeVariantId
+  )?.actorHint;
+
   return (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {CAMP_LAYOUT_OPTIONS.map((opt) => (
-            <ChoiceButton
-              key={opt.id}
-              active={camp.castLayout === opt.id}
-              onClick={() => onUpdateCamp({ castLayout: opt.id })}
-              label={opt.label}
-              testId={`camp-layout-${opt.id}`}
-            />
-          ))}
-          <span className="mx-1 h-4 w-px bg-white/[0.12] shrink-0" aria-hidden="true" />
-          {CAMP_CHARACTER_LIST.map((ch) => (
-            <ChoiceButton
-              key={ch.id}
-              active={activeCharId === ch.id}
-              onClick={() => handleSelectCharacter(ch.id)}
-              label={ch.shortLabel}
-              testId={`camp-char-${ch.id}`}
-            />
-          ))}
+    <div className="flex flex-col gap-2">
+      <ControlRow label="Cast">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <SegmentedGroup>
+            {CAMP_LAYOUT_OPTIONS.map((opt) => (
+              <ChoiceButton
+                key={opt.id}
+                active={camp.castLayout === opt.id}
+                onClick={() => onUpdateCamp({ castLayout: opt.id })}
+                label={opt.label}
+                testId={`camp-layout-${opt.id}`}
+              />
+            ))}
+          </SegmentedGroup>
+
+          <SegmentedGroup>
+            {CAMP_CHARACTER_LIST.map((ch) => (
+              <ChoiceButton
+                key={ch.id}
+                active={activeCharId === ch.id}
+                onClick={() => handleSelectCharacter(ch.id)}
+                label={ch.shortLabel}
+                testId={`camp-char-${ch.id}`}
+              />
+            ))}
+          </SegmentedGroup>
         </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+
+        <SegmentedGroup>
           {POSE_OPTIONS.map((p) => (
             <ChoiceButton
               key={p.id}
@@ -406,19 +450,22 @@ export const CampDockPanels: React.FC<{
               testId={`camp-pose-${p.id}`}
             />
           ))}
-        </div>
-      </div>
+        </SegmentedGroup>
+      </ControlRow>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-2">
-        <div className="flex items-center gap-2 text-xs text-[#A7B3CC]">
+      <ControlRow label="Variant" bordered>
+        <div className="flex items-center gap-1.5 text-xs text-[#94A1BE] min-w-0 truncate">
           <span className="font-semibold text-[#F5EFE0]">{activeCharDef.name}</span>
-          {activeCharDef.variants.find((v) => v.id === activeVariantId)?.actorHint && (
-            <span className="hidden sm:inline text-[#8D9AB5]">
-              — {activeCharDef.variants.find((v) => v.id === activeVariantId)?.actorHint}
-            </span>
+          {activeVariantHint && (
+            <>
+              <span aria-hidden="true" className="hidden sm:inline text-[#5C6884]">·</span>
+              <span className="hidden sm:inline truncate text-[#8592AE]">
+                {activeVariantHint}
+              </span>
+            </>
           )}
         </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <SegmentedGroup>
           {activeCharDef.variants.map((v) => (
             <ChoiceButton
               key={v.id}
@@ -428,23 +475,16 @@ export const CampDockPanels: React.FC<{
               testId={`camp-variant-${activeCharId}-${v.id}`}
             />
           ))}
-        </div>
-      </div>
+        </SegmentedGroup>
+      </ControlRow>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-white/[0.06] pt-2">
-        <span className="mr-1 text-[11px] font-medium text-[#8D9AB5] whitespace-nowrap">
-          Animation
-        </span>
-        {CUTOUT_ANIMATION_OPTIONS.map((a) => (
-          <ChoiceButton
-            key={a.id}
-            active={camp.animAction === a.id}
-            onClick={() => onUpdateCamp({ animAction: a.id })}
-            label={a.label}
-            testId={`camp-anim-${a.id}`}
-          />
-        ))}
-      </div>
+      <CharacterActionStrip
+        prefix="camp"
+        animAction={camp.animAction}
+        heldProp={camp.heldProp}
+        onChangeAnim={(animAction) => onUpdateCamp({ animAction })}
+        onChangeProp={(heldProp) => onUpdateCamp({ heldProp })}
+      />
     </div>
   );
 };
@@ -456,30 +496,25 @@ export const DoomDockPanels: React.FC<{
 }> = ({ tab, doom, onUpdateDoom }) => {
   if (tab === "doom") {
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          {DOOM_MASK_MODES.map((m) => (
-            <ChoiceButton
-              key={m.id}
-              active={doom.maskMode === m.id}
-              onClick={() => onUpdateDoom({ maskMode: m.id })}
-              label={m.label}
-              testId={`doom-mask-${m.id}`}
-            />
-          ))}
-          <button
-            type="button"
+      <ControlRow label="Mask">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <SegmentedGroup>
+            {DOOM_MASK_MODES.map((m) => (
+              <ChoiceButton
+                key={m.id}
+                active={doom.maskMode === m.id}
+                onClick={() => onUpdateDoom({ maskMode: m.id })}
+                label={m.label}
+                testId={`doom-mask-${m.id}`}
+              />
+            ))}
+          </SegmentedGroup>
+          <ToggleChip
+            active={doom.showBrokenOverlay}
             onClick={() => onUpdateDoom({ showBrokenOverlay: !doom.showBrokenOverlay })}
-            aria-pressed={doom.showBrokenOverlay}
-            data-testid="doom-toggle-broken"
-            className={`min-h-[38px] rounded-lg px-3.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B942] ${
-              doom.showBrokenOverlay
-                ? "bg-white/[0.12] text-[#FFF4D2] border border-white/[0.2]"
-                : "bg-white/[0.04] text-[#9AA6C4] border border-white/[0.08] hover:text-white"
-            }`}
-          >
-            &ldquo;broken&rdquo; Title
-          </button>
+            label="Title Overlay"
+            testId="doom-toggle-broken"
+          />
         </div>
         <SliderControl
           id="doom-eye-glow"
@@ -491,13 +526,13 @@ export const DoomDockPanels: React.FC<{
           display={`${Math.round(doom.glowIntensity * 100)}%`}
           onChange={(v) => onUpdateDoom({ glowIntensity: v })}
         />
-      </div>
+      </ControlRow>
     );
   }
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+    <ControlRow label="Style">
+      <SegmentedGroup>
         {FIRE_MODES.map((m) => (
           <ChoiceButton
             key={m.id}
@@ -507,7 +542,7 @@ export const DoomDockPanels: React.FC<{
             testId={`doom-fire-${m.id}`}
           />
         ))}
-      </div>
+      </SegmentedGroup>
       <SliderControl
         id="doom-fire-intensity"
         label="Inferno Heat"
@@ -518,6 +553,6 @@ export const DoomDockPanels: React.FC<{
         display={`${Math.round(doom.fireIntensity * 100)}%`}
         onChange={(v) => onUpdateDoom({ fireIntensity: v })}
       />
-    </div>
+    </ControlRow>
   );
 };

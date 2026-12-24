@@ -1,3 +1,4 @@
+import { TRIBUTE_ROSTER } from "./tributeRoster";
 import {
   type CharacterDefinition,
   type CharacterId,
@@ -597,9 +598,19 @@ export const CHARACTER_ROSTER: Record<CharacterId, CharacterDefinition> = {
       auraSecondary: "#F2FCFF",
     },
   }),
+
+  ...TRIBUTE_ROSTER,
 };
 
 export const ALL_CHARACTER_LIST: CharacterDefinition[] = Object.values(CHARACTER_ROSTER);
+
+export const CLOCK_CHARACTER_LIST: CharacterDefinition[] = ALL_CHARACTER_LIST.filter((ch) =>
+  ch.scenes.includes("clock")
+);
+
+export const CROSSOVER_CHARACTER_LIST: CharacterDefinition[] = ALL_CHARACTER_LIST.filter(
+  (ch) => !ch.scenes.includes("clock")
+);
 
 export const CAMP_CHARACTER_LIST: CharacterDefinition[] = ALL_CHARACTER_LIST.filter((ch) =>
   ch.scenes.includes("camp")

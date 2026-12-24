@@ -1,0 +1,153 @@
+import React from "react";
+import { ArrowLeft, Download, Library, Pause, Play } from "lucide-react";
+import { sotrPropRegistry } from "../library/sotrPropRegistry";
+import { type ReelStatus } from "../logic/sotrReelController";
+import { type SotrViewId } from "./sotrStudioHelpers";
+
+interface SotrStudioHeaderProps {
+  activeShot: SotrViewId;
+  isBusy: boolean;
+  reelPlaying: boolean;
+  reelStatus: ReelStatus;
+  onToggleReel: () => void;
+  onSelectShot: (shot: SotrViewId) => void;
+  onBackToMainStudio: () => void;
+  onExportPng: () => void;
+}
+
+/**
+ * Extracted compact studio navigation header so SotrStudioPage.tsx remains well below 24 KB.
+ */
+export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
+  activeShot,
+  isBusy,
+  reelPlaying,
+  reelStatus,
+  onToggleReel,
+  onSelectShot,
+  onBackToMainStudio,
+  onExportPng,
+}) => {
+  const navItems: Array<{ id: SotrViewId; label: string; shortLabel: string; testId: string }> = [
+    { id: "shot1", label: "S1 · Sub-A", shortLabel: "S1", testId: "sotr-nav-shot1" },
+    { id: "shot2", label: "S2 · Montage", shortLabel: "S2", testId: "sotr-nav-shot2" },
+    { id: "shot3", label: "S3 · Kitchen", shortLabel: "S3", testId: "sotr-nav-shot3" },
+    { id: "shot4", label: "S4 · Square", shortLabel: "S4", testId: "sotr-nav-shot4" },
+    { id: "shot5", label: "S5 · Archive", shortLabel: "S5", testId: "sotr-nav-shot5" },
+    { id: "shot6", label: "S6 · Snow TV", shortLabel: "S6", testId: "sotr-nav-shot6" },
+    { id: "shot7", label: "S7 · Seam Wall", shortLabel: "S7", testId: "sotr-nav-shot7" },
+    { id: "shot8", label: "S8 · Bowls", shortLabel: "S8", testId: "sotr-nav-shot8" },
+    { id: "shot9", label: "S9 · Arena", shortLabel: "S9", testId: "sotr-nav-shot9" },
+    {
+      id: "library",
+      label: `Library (${sotrPropRegistry.getAll().length})`,
+      shortLabel: "Lib",
+      testId: "sotr-nav-library",
+    },
+  ];
+
+  return (
+    <header className="relative z-30 w-full shrink-0 border-b border-white/[0.08] bg-[#101421]">
+      <div className="mx-auto flex h-13 max-w-[1440px] items-center justify-between gap-2.5 px-3 sm:px-6">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onBackToMainStudio}
+            data-testid="btn-back-studio"
+            aria-label="Back to Doomstyle Studio"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.04] px-2.5 text-xs font-medium text-[#B8C4DC] transition-colors hover:bg-white/[0.1] hover:text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B942]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Studio</span>
+          </button>
+          <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[#F6F2E9] whitespace-nowrap">
+            50th Studio
+          </span>
+        </div>
+
+        <nav
+          aria-label="Shots and prop library"
+          className="flex min-w-0 items-center gap-2 sm:gap-2.5 lg:gap-3 overflow-x-auto no-scrollbar"
+        >
+          {navItems.map((item) => {
+            const active = activeShot === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectShot(item.id)}
+                aria-current={active ? "page" : undefined}
+                data-testid={item.testId}
+                className={`relative inline-flex h-13 items-center gap-1 px-0.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  active ? "text-[#FAF5E8]" : "text-[#8B97B4] hover:text-[#E2E8F5]"
+                }`}
+              >
+                {item.id === "library" && <Library className="h-3.5 w-3.5" aria-hidden="true" />}
+                <span className="hidden sm:inline">{item.label}</span>
+                <span className="sm:hidden">{item.shortLabel}</span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#F5B942]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleReel}
+            aria-pressed={reelPlaying}
+            aria-label={reelPlaying ? "Stop continuous shot playback" : "Play all shots continuously"}
+            data-testid="btn-play-all"
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 sm:px-3.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B942] ${
+              reelPlaying
+                ? "border-[#F5B942] bg-[#F5B942]/20 text-[#FFE19A] hover:bg-[#F5B942]/30"
+                : "border-white/[0.14] bg-white/[0.06] text-[#EEF1F8] hover:bg-white/[0.12] hover:text-white"
+            }`}
+          >
+            {reelPlaying ? (
+              <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            ) : (
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">
+              {reelPlaying
+                ? `Stop · ${reelStatus.index + 1}/${reelStatus.totalShots}`
+                : "Play All"}
+            </span>
+            <span className="sm:hidden">{reelPlaying ? `${reelStatus.index + 1}/${reelStatus.totalShots}` : "All"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onExportPng}
+            disabled={isBusy || activeShot === "library"}
+            data-testid="btn-export-png"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#F5B942] px-3 sm:px-4 text-xs font-bold text-[#141724] transition-colors hover:bg-[#FFC95E] disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">{isBusy ? "Exporting..." : "Export PNG"}</span>
+            <span className="sm:hidden">{isBusy ? "..." : "PNG"}</span>
+          </button>
+        </div>
+      </div>
+
+      {reelPlaying && (
+        <div
+          aria-hidden="true"
+          data-testid="reel-progress-bar"
+          className="h-[2px] w-full bg-white/[0.08]"
+        >
+          <div
+            className="h-full bg-[#F5B942] transition-none"
+            style={{ width: `${Math.round(reelStatus.totalProgress * 1000) / 10}%` }}
+          />
+        </div>
+      )}
+    </header>
+  );
+};

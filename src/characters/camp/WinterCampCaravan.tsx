@@ -58,10 +58,13 @@ export const WinterCampCaravan: React.FC<WinterCampCaravanProps> = ({
       <line x1="642" y1="268.6" x2="686" y2="286.6" stroke="#946E78" strokeWidth="0.9" opacity="0.55" />
       <polygon points="638,278 686,298 686,302 636,283" fill="#2A1B24" />
 
-      {/* Stovepipe chimney atop arched roof */}
+      {/* Stovepipe chimney firmly anchored into arched roof */}
       <g>
-        <rect x="615" y="122" width="9" height="32" fill="#25283C" />
-        <rect x="615" y="122" width="2.4" height="32" fill="#8C7476" opacity="0.55" />
+        <rect x="615" y="122" width="9" height="48" fill="#25283C" />
+        <rect x="615" y="122" width="2.4" height="48" fill="#8C7476" opacity="0.55" />
+        {/* Roof flashing collar & snow ring at mount seam */}
+        <polygon points="611,164 628,162 629,169 610,169" fill="#181A2B" />
+        <ellipse cx="619.5" cy="162.5" rx="7.5" ry="2.2" fill="#DCE6F5" opacity="0.88" />
         <polygon points="611,123 628,123 625,118 614,118" fill="#1B1D2E" />
         <line x1="613" y1="118.4" x2="624" y2="118.4" stroke="#B6C6E0" strokeWidth="0.9" opacity="0.7" />
       </g>

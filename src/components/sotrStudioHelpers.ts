@@ -1,0 +1,58 @@
+export type SotrViewId =
+  | "shot1"
+  | "shot2"
+  | "shot3"
+  | "shot4"
+  | "shot5"
+  | "shot6"
+  | "shot7"
+  | "shot8"
+  | "shot9"
+  | "library";
+
+export function resolveInitialSotrShot(): SotrViewId {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get("view")?.toLowerCase();
+    if (v === "shot2" || v === "montage") return "shot2";
+    if (v === "shot3" || v === "kitchen") return "shot3";
+    if (v === "shot4" || v === "square") return "shot4";
+    if (v === "shot5" || v === "archive") return "shot5";
+    if (v === "shot6" || v === "broadcast") return "shot6";
+    if (v === "shot7" || v === "seam" || v === "wall") return "shot7";
+    if (v === "shot8" || v === "bowls" || v === "reaping") return "shot8";
+    if (v === "shot9" || v === "arena" || v === "meadow") return "shot9";
+    if (v === "library") return "library";
+    const s = params.get("shot")?.toLowerCase();
+    if (s === "2" || s === "shot2") return "shot2";
+    if (s === "3" || s === "shot3") return "shot3";
+    if (s === "4" || s === "shot4") return "shot4";
+    if (s === "5" || s === "shot5") return "shot5";
+    if (s === "6" || s === "shot6") return "shot6";
+    if (s === "7" || s === "shot7") return "shot7";
+    if (s === "8" || s === "shot8") return "shot8";
+    if (s === "9" || s === "shot9") return "shot9";
+    if (s === "library") return "library";
+  } catch {
+    // ignore malformed query
+  }
+  return "shot1";
+}
+
+export function loadShotSettings<T>(key: string, sanitize: (raw: Partial<T> | null) => T): T {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (raw) return sanitize(JSON.parse(raw) as Partial<T>);
+  } catch {
+    // ignore storage errors
+  }
+  return sanitize(null);
+}
+
+export function saveShotSettings(key: string, value: unknown): void {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore storage errors
+  }
+}

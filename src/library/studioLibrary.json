@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "doomstyle-studio-library",
+  "description": "Canonical JSON catalog of reusable, remixable scenes, atmospheres, HDRI skies, fire styles, layers, sliders, characters, variants, motions, combat moves, weapons, props, objects, and ready-to-run remix recipes.",
+  "scenes": [
+    { "id": "sea", "label": "Earth Ocean", "tags": ["hdri", "ocean", "daylight", "surf"] },
+    { "id": "citadel", "label": "End of Time", "tags": ["citadel", "timeline", "cosmic", "silhouette"] },
+    { "id": "camp", "label": "Winter Camp", "tags": ["campfire", "snow", "alpine", "hdri", "ensemble"] },
+    { "id": "clock", "label": "The Clock", "tags": ["arena", "cornucopia", "lagoon", "jungle", "hdri", "lightning"] },
+    { "id": "katniss", "label": "Katniss POV", "tags": ["75th", "katniss", "story", "pov", "cornucopia"] },
+    { "id": "doomstadt", "label": "Doomstadt", "tags": ["fire", "doom", "castle", "dramatic"] }
+  ],
+  "atmosphere": {
+    "campMoods": [
+      { "id": "afternoon", "label": "Alpine Afternoon", "isDaylight": true, "hdriPreset": "alpine-afternoon", "tags": ["day", "hdri", "crisp", "blue"] },
+      { "id": "golden", "label": "Golden Afternoon", "isDaylight": true, "hdriPreset": "golden-afternoon", "tags": ["day", "hdri", "warm", "sunset"] },
+      { "id": "midnight", "label": "Midnight Camp", "isDaylight": false, "hdriPreset": null, "tags": ["night", "moon", "stars", "cozy"] },
+      { "id": "aurora", "label": "Aurora Sky", "isDaylight": false, "hdriPreset": null, "tags": ["night", "aurora", "teal", "magical"] },
+      { "id": "dusk", "label": "Twilight Dusk", "isDaylight": false, "hdriPreset": null, "tags": ["evening", "purple", "amber"] }
+    ],
+    "seaHdriPresets": [
+      { "id": "afternoon-earth", "label": "Sunny Afternoon", "tags": ["day", "bright", "ocean"] },
+      { "id": "golden-hour", "label": "Golden Afternoon", "tags": ["warm", "sunset", "ocean"] },
+      { "id": "coastal-breeze", "label": "Tropical Coast", "tags": ["turquoise", "bright", "coastal"] }
+    ],
+    "citadelTimelines": [
+      { "id": "sacred", "label": "Sacred Timeline", "tags": ["gold", "calm"] },
+      { "id": "branching", "label": "Branching", "tags": ["split", "dynamic"] },
+      { "id": "shattered", "label": "Shattered", "tags": ["chaos", "dramatic"] }
+    ],
+    "doomMaskModes": [
+      { "id": "split", "label": "Split" },
+      { "id": "masked", "label": "Mask" },
+      { "id": "unmasked", "label": "Unmasked" }
+    ],
+    "clockMoods": [
+      { "id": "haze", "label": "Golden Haze", "isDaylight": true, "hdriPreset": "golden-afternoon", "tags": ["day", "hdri", "arena", "warm"] },
+      { "id": "afternoon", "label": "Tropical Day", "isDaylight": true, "hdriPreset": "alpine-afternoon", "tags": ["day", "hdri", "lagoon", "bright"] },
+      { "id": "storm", "label": "Lightning Storm", "isDaylight": false, "hdriPreset": null, "tags": ["night", "lightning", "storm"] },
+      { "id": "fog", "label": "Poison Fog", "isDaylight": false, "hdriPreset": null, "tags": ["mist", "toxic", "green"] },
+      { "id": "blood", "label": "Blood Rain", "isDaylight": false, "hdriPreset": null, "tags": ["crimson", "rain", "dramatic"] }
+    ],
+    "clockHazards": [
+      { "id": "lightning", "label": "Lightning", "tags": ["bolt", "storm", "12-oclock"] },
+      { "id": "fog", "label": "Poison Fog", "tags": ["mist", "toxic"] },
+      { "id": "bloodrain", "label": "Blood Rain", "tags": ["rain", "crimson"] },
+      { "id": "tidal", "label": "Tidal Wave", "tags": ["water", "spray"] }
+    ],
+    "clockCameraModes": [
+      { "id": "cornucopia", "label": "Cornucopia", "tags": ["island", "ground", "hero"] },
+      { "id": "tribute", "label": "Tribute POV", "tags": ["circle", "pedestal", "first-person", "lagoon"] },
+      { "id": "interior", "label": "Inside Room", "tags": ["room", "cornucopia", "interior", "chamber"] },
+      { "id": "aerial", "label": "Aerial Dial", "tags": ["overhead", "clock", "12-spokes"] }
+    ]
+  },
+  "fireStyles": [
+    { "id": "painterly", "label": "Painterly", "tags": ["stylized", "warm"] },
+    { "id": "realistic", "label": "Realistic", "tags": ["glsl", "intense"] },
+    { "id": "vector", "label": "Vector", "tags": ["svg", "crisp"] }
+  ],
+  "layers": {
+    "camp": [
+      { "id": "hdriSky", "label": "HDRI Sky", "default": true },
+      { "id": "clouds", "label": "Clouds & Mist", "default": true },
+      { "id": "farPeaks", "label": "Far Peaks", "default": true },
+      { "id": "forest", "label": "Pine Forest", "default": true }
+    ],
+    "sea": [
+      { "id": "clouds", "label": "Cloud Wisps", "default": true },
+      { "id": "islands", "label": "Far Islands", "default": true },
+      { "id": "sailboat", "label": "Sailboat", "default": true },
+      { "id": "seagulls", "label": "Seagulls", "default": true }
+    ],
+    "clock": [
+      { "id": "hdriSky", "label": "HDRI Sky", "default": true },
+      { "id": "jungle", "label": "Jungle Canopy", "default": true },
+      { "id": "spokes", "label": "12 Spokes", "default": true },
+      { "id": "mist", "label": "Valley Mist", "default": true }
+    ]
+  },
+  "sliders": {
+    "fireIntensity": { "label": "Fire Heat", "min": 0.4, "max": 1.6, "step": 0.05, "default": 1.0 },
+    "snowIntensity": { "label": "Snowfall", "min": 0, "max": 1.5, "step": 0.05, "default": 0.45 },
+    "waveIntensity": { "label": "Wave Chop", "min": 0.3, "max": 1.6, "step": 0.05, "default": 1.0 },
+    "glowIntensity": { "label": "Glow", "min": 0.3, "max": 1.6, "step": 0.05, "default": 1.0 },
+    "grainIntensity": { "label": "Film Grain", "min": 0, "max": 1, "step": 0.02, "default": 0.42 }
+  },
+  "castLayouts": [
+    { "id": "none", "label": "None" },
+    { "id": "squad", "label": "All 4" },
+    { "id": "full", "label": "All 11" },
+    { "id": "duo", "label": "Duo" },
+    { "id": "solo", "label": "Solo" }
+  ],
+  "poses": [
+    { "id": "wave", "label": "Classic" },
+    { "id": "warm", "label": "Warm Hands" },
+    { "id": "stargaze", "label": "Stargaze" }
+  ],
+  "characters": [
+    {
+      "id": "doom",
+      "label": "Doctor Doom",
+      "scenes": ["camp"],
+      "defaultVariant": "unmasked",
+      "variants": ["masked", "split", "unmasked"],
+      "defaultWeapon": "staff",
+      "tags": ["villain", "magic", "armor"]
+    },
+    {
+      "id": "magneto",
+      "label": "Magneto",
+      "scenes": ["camp"],
+      "defaultVariant": "helmet",
+      "variants": ["helmet", "unhelmeted"],
+      "defaultWeapon": "katana",
+      "tags": ["xmen", "metal", "cape"]
+    },
+    {
+      "id": "beast",
+      "label": "Beast",
+      "scenes": ["camp"],
+      "defaultVariant": "classic",
+      "variants": ["classic", "young"],
+      "defaultWeapon": "axe",
+      "tags": ["xmen", "blue", "scholar"]
+    },
+    {
+      "id": "nightcrawler",
+      "label": "Nightcrawler",
+      "scenes": ["camp"],
+      "defaultVariant": "classic",
+      "variants": ["classic", "young"],
+      "defaultWeapon": "sword",
+      "tags": ["xmen", "swashbuckler", "teleporter"]
+    },
+    {
+      "id": "kang",
+      "label": "He Who Remains / Kang",
+      "scenes": ["citadel"],
+      "defaultVariant": "remains",
+      "variants": ["remains", "conqueror", "visor"],
+      "defaultWeapon": "spear",
+      "tags": ["citadel", "time", "armor"]
+    },
+    {
+      "id": "surfer",
+      "label": "Silver Surfer",
+      "scenes": ["sea", "citadel", "camp"],
+      "defaultVariant": "classic",
+      "variants": ["classic", "cosmic", "black"],
+      "defaultWeapon": "cosmic-orb",
+      "tags": ["cosmic", "chrome", "surfboard"]
+    },
+    { "id": "katniss", "label": "Katniss Everdeen", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "mockingjay"], "defaultWeapon": "bow", "tags": ["tribute", "75th", "d12", "archer"] },
+    { "id": "peeta", "label": "Peeta Mellark", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "sword", "tags": ["tribute", "75th", "d12"] },
+    { "id": "finnick", "label": "Finnick Odair", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "trident", "tags": ["tribute", "75th", "d4", "trident"] },
+    { "id": "johanna", "label": "Johanna Mason", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "axe", "tags": ["tribute", "75th", "d7", "axe"] },
+    { "id": "beetee", "label": "Beetee Latier", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "wire-spool", "tags": ["tribute", "75th", "d3", "wire"] },
+    { "id": "wiress", "label": "Wiress", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "spyglass", "tags": ["tribute", "75th", "d3", "clock"] },
+    { "id": "mags", "label": "Mags Flanagan", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "fishing-net", "tags": ["tribute", "75th", "d4", "mentor"] },
+    { "id": "brutus", "label": "Brutus", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "spear", "tags": ["tribute", "75th", "d2", "career"] },
+    { "id": "enobaria", "label": "Enobaria", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "dagger", "tags": ["tribute", "75th", "d2", "career"] },
+    { "id": "gloss", "label": "Gloss", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "gladius", "tags": ["tribute", "75th", "d1", "career"] },
+    { "id": "cashmere", "label": "Cashmere", "scenes": ["clock"], "defaultVariant": "arena", "variants": ["arena", "chariot"], "defaultWeapon": "throwing-knives", "tags": ["tribute", "75th", "d1", "career"] }
+  ],
+  "motions": [
+    { "id": "idle", "label": "Idle", "tags": ["calm", "loop"] },
+    { "id": "stroll", "label": "Walk L → R", "tags": ["walk", "patrol", "horizontal"] },
+    { "id": "march", "label": "March Across", "tags": ["walk", "parade", "horizontal"] },
+    { "id": "carry", "label": "Carry Walk", "tags": ["walk", "prop", "two-hand"] },
+    { "id": "hold", "label": "Hold Prop", "tags": ["prop", "inspect", "one-hand"] },
+    { "id": "cheer", "label": "Cheer & Wave", "tags": ["happy", "hop", "wave"] },
+    { "id": "walk", "label": "Hop-Waddle", "tags": ["walk", "bounce"] },
+    { "id": "talk", "label": "Talk", "tags": ["dialogue", "mouth"] },
+    { "id": "flap", "label": "Flap Head", "tags": ["comic", "talk"] },
+    { "id": "gesture", "label": "Gesture", "tags": ["point", "expressive"] },
+    { "id": "turn", "label": "Flip Turn", "tags": ["flip", "react"] }
+  ],
+  "combat": [
+    { "id": "duel", "label": "Duel", "vfx": "impact", "tags": ["fight", "pair", "clash", "weapons"] },
+    { "id": "slash", "label": "Slash", "vfx": "slash", "tags": ["fight", "melee", "arc"] },
+    { "id": "strike", "label": "Heavy Strike", "vfx": "slam", "tags": ["fight", "slam", "shockwave"] },
+    { "id": "shoot", "label": "Ranged Attack", "vfx": "blast", "tags": ["fight", "ranged", "projectile"] },
+    { "id": "block", "label": "Block / Parry", "vfx": "block", "tags": ["defense", "shield", "parry"] },
+    { "id": "hit", "label": "Hit Recoil", "vfx": "hit", "tags": ["damage", "stun", "recoil"] }
+  ],
+  "weapons": [
+    { "id": "sword", "label": "Sword", "tags": ["melee", "blade"] },
+    { "id": "katana", "label": "Katana", "tags": ["melee", "blade"] },
+    { "id": "shield", "label": "Shield", "tags": ["defense", "parry"] },
+    { "id": "blaster", "label": "Blaster", "tags": ["ranged", "energy"] },
+    { "id": "hammer", "label": "Hammer", "tags": ["heavy", "slam"] },
+    { "id": "spear", "label": "Spear", "tags": ["reach", "energy"] },
+    { "id": "axe", "label": "Axe", "tags": ["heavy", "camp"] },
+    { "id": "staff", "label": "Staff", "tags": ["magic", "arcane"] },
+    { "id": "cosmic-orb", "label": "Orb", "tags": ["cosmic", "energy"] },
+    { "id": "bow", "label": "Bow", "tags": ["ranged", "tribute", "katniss"] },
+    { "id": "trident", "label": "Trident", "tags": ["reach", "tribute", "finnick"] },
+    { "id": "wire-spool", "label": "Wire Spool", "tags": ["gear", "tribute", "beetee"] },
+    { "id": "fishing-net", "label": "Net", "tags": ["gear", "tribute", "mags"] },
+    { "id": "dagger", "label": "Dagger", "tags": ["melee", "tribute", "enobaria"] },
+    { "id": "gladius", "label": "Gladius", "tags": ["melee", "tribute", "gloss"] },
+    { "id": "throwing-knives", "label": "Knives", "tags": ["ranged", "tribute", "cashmere"] }
+  ],
+  "props": [
+    { "id": "none", "label": "Empty", "twoHanded": false },
+    { "id": "lantern", "label": "Lantern", "twoHanded": false },
+    { "id": "firewood", "label": "Firewood", "twoHanded": true },
+    { "id": "crate", "label": "Crate", "twoHanded": true },
+    { "id": "mug", "label": "Cocoa", "twoHanded": false },
+    { "id": "spyglass", "label": "Spyglass", "twoHanded": false }
+  ],
+  "objects": [
+    { "id": "camp_signpost", "label": "Signpost", "layer": "back" },
+    { "id": "camp_snowshoes", "label": "Snowshoes", "layer": "back" },
+    { "id": "camp_rack", "label": "Gear Rack", "layer": "back" },
+    { "id": "camp_snowman", "label": "Snowman", "layer": "back" },
+    { "id": "camp_sled", "label": "Cargo Sled", "layer": "back" },
+    { "id": "camp_ice_chest", "label": "Travel Chest", "layer": "back" },
+    { "id": "camp_chopping_axe", "label": "Camp Axe", "layer": "front" },
+    { "id": "camp_log_bench", "label": "Log Bench", "layer": "front" },
+    { "id": "camp_cooking_kit", "label": "Hearth Meal", "layer": "front" },
+    { "id": "camp_telescope", "label": "Telescope", "layer": "front" }
+  ],
+  "clockObjects": [
+    { "id": "clock_forcefield", "label": "Forcefield", "layer": "back" },
+    { "id": "clock_lightning_tree", "label": "Lightning Tree", "layer": "back" },
+    { "id": "clock_tribute_pedestals", "label": "Pedestals", "layer": "back" },
+    { "id": "clock_weapon_rack", "label": "Weapon Rack", "layer": "back" },
+    { "id": "clock_supply_crates", "label": "Supply Crates", "layer": "back" },
+    { "id": "clock_wire_coil", "label": "Wire Spool", "layer": "back" },
+    { "id": "clock_bow_quiver", "label": "Bow & Quiver", "layer": "front" },
+    { "id": "clock_spile_tap", "label": "Tree Spile", "layer": "front" },
+    { "id": "clock_beacon_flare", "label": "Signal Flare", "layer": "front" },
+    { "id": "clock_raft_debris", "label": "Ration Pack", "layer": "front" }
+  ],
+  "remixRecipes": [
+    {
+      "id": "alpine-duel",
+      "label": "Alpine Sword Duel",
+      "description": "Nightcrawler vs. Doom clashing swords in crisp HDRI afternoon light.",
+      "tags": ["camp", "duel", "afternoon", "combat"],
+      "spec": {
+        "view": "camp",
+        "mood": "afternoon",
+        "castLayout": "duo",
+        "leftCharacter": "nightcrawler",
+        "rightCharacter": "doom",
+        "action": "duel",
+        "heldProp": "none",
+        "fireMode": "painterly",
+        "fireIntensity": 1.0,
+        "snowIntensity": 0.3,
+        "grainEnabled": true,
+        "grainIntensity": 0.34,
+        "silhouetteMode": false,
+        "variants": { "doom": "masked", "nightcrawler": "classic" }
+      }
+    },
+    {
+      "id": "golden-expedition",
+      "label": "Golden Carry Walk",
+      "description": "Full squad hauling firewood & crates across a golden afternoon camp.",
+      "tags": ["camp", "golden", "carry", "cozy"],
+      "spec": {
+        "view": "camp",
+        "mood": "golden",
+        "castLayout": "squad",
+        "action": "carry",
+        "heldProp": "none",
+        "fireMode": "painterly",
+        "fireIntensity": 1.2,
+        "snowIntensity": 0.25,
+        "grainEnabled": true,
+        "grainIntensity": 0.44,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "aurora-showdown",
+      "label": "Aurora Blast Battle",
+      "description": "Kang armor vs. Silver Surfer firing energy blasts under glowing auroras.",
+      "tags": ["citadel", "shoot", "cosmic", "silhouette"],
+      "spec": {
+        "view": "citadel",
+        "timelineMode": "shattered",
+        "showSurfer": true,
+        "action": "shoot",
+        "heldProp": "blaster",
+        "glowIntensity": 1.4,
+        "grainEnabled": true,
+        "grainIntensity": 0.42,
+        "silhouetteMode": true,
+        "variants": { "kang": "visor", "surfer": "black" }
+      }
+    },
+    {
+      "id": "midnight-hearth",
+      "label": "Midnight Hearth Talk",
+      "description": "Cozy midnight campfire conversation with roaring realistic flames.",
+      "tags": ["camp", "midnight", "talk", "fire"],
+      "spec": {
+        "view": "camp",
+        "mood": "midnight",
+        "castLayout": "squad",
+        "action": "talk",
+        "heldProp": "mug",
+        "fireMode": "realistic",
+        "fireIntensity": 1.45,
+        "snowIntensity": 0.9,
+        "grainEnabled": true,
+        "grainIntensity": 0.52,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "coastal-striker",
+      "label": "Ocean Hammer Strike",
+      "description": "Silver Surfer charging a heavy strike across tropical afternoon waves.",
+      "tags": ["sea", "strike", "coastal", "weapon"],
+      "spec": {
+        "view": "sea",
+        "hdriPreset": "coastal-breeze",
+        "waveIntensity": 1.35,
+        "action": "strike",
+        "heldProp": "hammer",
+        "grainEnabled": true,
+        "grainIntensity": 0.3,
+        "silhouetteMode": false,
+        "variants": { "surfer": "cosmic" }
+      }
+    },
+    {
+      "id": "citadel-duel",
+      "label": "End of Time Duel",
+      "description": "He Who Remains and Silver Surfer locked in a branching timeline duel.",
+      "tags": ["citadel", "duel", "branching", "combat"],
+      "spec": {
+        "view": "citadel",
+        "timelineMode": "branching",
+        "showSurfer": true,
+        "action": "duel",
+        "heldProp": "none",
+        "glowIntensity": 1.25,
+        "grainEnabled": true,
+        "grainIntensity": 0.4,
+        "silhouetteMode": false,
+        "variants": { "kang": "conqueror", "surfer": "classic" }
+      }
+    },
+    {
+      "id": "clock-cornucopia-duel",
+      "label": "Cornucopia Duel",
+      "description": "Nightcrawler vs. Doom dueling across dark volcanic basalt before the brutalist Cornucopia.",
+      "tags": ["clock", "duel", "cornucopia", "combat"],
+      "spec": {
+        "view": "clock",
+        "clockMood": "haze",
+        "clockCameraMode": "cornucopia",
+        "clockHazardMode": "lightning",
+        "clockHour": 12,
+        "castLayout": "duo",
+        "leftCharacter": "nightcrawler",
+        "rightCharacter": "doom",
+        "action": "duel",
+        "heldProp": "none",
+        "grainEnabled": true,
+        "grainIntensity": 0.36,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "clock-lightning-storm",
+      "label": "Arena Midnight Strike",
+      "description": "Aerial view of the 12-spoke lagoon illuminated by the 12 o'clock lightning storm.",
+      "tags": ["clock", "aerial", "storm", "lightning"],
+      "spec": {
+        "view": "clock",
+        "clockMood": "storm",
+        "clockCameraMode": "aerial",
+        "clockHazardMode": "lightning",
+        "clockHour": 12,
+        "grainEnabled": true,
+        "grainIntensity": 0.4,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "clock-tribute-pov",
+      "label": "Tribute Pedestal POV",
+      "description": "Stand on a launch pedestal in the saltwater circle looking across the spokes at the Cornucopia.",
+      "tags": ["clock", "tribute", "circle", "pedestal", "pov"],
+      "spec": {
+        "view": "clock",
+        "clockMood": "afternoon",
+        "clockCameraMode": "tribute",
+        "clockHazardMode": "tidal",
+        "clockHour": 12,
+        "castLayout": "squad",
+        "action": "idle",
+        "heldProp": "none",
+        "grainEnabled": true,
+        "grainIntensity": 0.34,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "clock-inside-room",
+      "label": "Inside the Cornucopia",
+      "description": "Stand inside the central brutalist chamber looking out across the spokes and lagoon with characters hidden.",
+      "tags": ["clock", "room", "interior", "cornucopia", "empty"],
+      "spec": {
+        "view": "clock",
+        "clockMood": "haze",
+        "clockCameraMode": "interior",
+        "clockHazardMode": "lightning",
+        "clockHour": 12,
+        "castLayout": "none",
+        "action": "idle",
+        "heldProp": "none",
+        "grainEnabled": true,
+        "grainIntensity": 0.36,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "clock-quarter-quell-cast",
+      "label": "75th Quarter Quell Cast",
+      "description": "All 11 named 75th Hunger Games victors assembled before the brutalist Cornucopia in Quarter Quell arena wetsuits.",
+      "tags": ["clock", "75th", "tribute", "cast", "cornucopia"],
+      "spec": {
+        "view": "clock",
+        "clockMood": "haze",
+        "clockCameraMode": "cornucopia",
+        "clockHazardMode": "lightning",
+        "clockHour": 12,
+        "castLayout": "full",
+        "action": "idle",
+        "heldProp": "none",
+        "grainEnabled": true,
+        "grainIntensity": 0.36,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "clock-room-scramble",
+      "label": "Cornucopia Room Scramble",
+      "description": "Inside the Cornucopia chamber: all 11 tributes sprint empty-handed for their own signature weapon, then perform distinct fights or non-combat evasions.",
+      "tags": ["clock", "room", "interior", "75th", "scramble", "combat"],
+      "spec": {
+        "view": "clock",
+        "clockMood": "haze",
+        "clockCameraMode": "interior",
+        "clockHazardMode": "lightning",
+        "clockHour": 12,
+        "castLayout": "full",
+        "clockRoomScramble": true,
+        "action": "idle",
+        "heldProp": "none",
+        "grainEnabled": true,
+        "grainIntensity": 0.36,
+        "silhouetteMode": false
+      }
+    },
+    {
+      "id": "katniss-pov-launch",
+      "label": "Katniss POV: Launch to Cornucopia",
+      "description": "5-act Catching Fire sequence from the Capitol launch tube and 60s countdown into the Cornucopia bow grab, Finnick's gold bangle, and Career fight.",
+      "tags": ["katniss", "75th", "pov", "story", "cornucopia"],
+      "spec": {
+        "view": "katniss",
+        "katnissAct": "tube",
+        "katnissAutoPlay": true,
+        "katnissCaptions": true,
+        "katnissLightningTree": true,
+        "clockMood": "haze",
+        "variants": { "katniss": "arena" },
+        "grainEnabled": true,
+        "grainIntensity": 0.38,
+        "silhouetteMode": false
+      }
+    }
+  ]
+}

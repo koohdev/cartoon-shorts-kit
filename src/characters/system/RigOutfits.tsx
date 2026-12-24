@@ -1,4 +1,7 @@
 import React from "react";
+import { RigCapitolOutfit } from "./RigCapitolNpc";
+import { RigCitizenOutfit } from "./RigCitizenOutfits";
+import { RigTributeOutfit } from "./RigTributeOutfits";
 import { type ResolvedCharacterConfig } from "./types";
 
 interface OutfitProps {
@@ -20,6 +23,36 @@ export const RigOutfitDetail: React.FC<OutfitProps> = ({
   fireOnRight,
 }) => {
   const { definition, palette, torsoStyle } = config;
+  if (torsoStyle.startsWith("tribute-")) {
+    return (
+      <RigTributeOutfit
+        config={config}
+        pid={pid}
+        hemY={hemY}
+        fireOnRight={fireOnRight}
+      />
+    );
+  }
+  if (torsoStyle.startsWith("npc-")) {
+    return (
+      <RigCapitolOutfit
+        config={config}
+        pid={pid}
+        hemY={hemY}
+        fireOnRight={fireOnRight}
+      />
+    );
+  }
+  if (torsoStyle.startsWith("citizen-") || torsoStyle.startsWith("capitol-")) {
+    return (
+      <RigCitizenOutfit
+        config={config}
+        pid={pid}
+        hemY={hemY}
+        fireOnRight={fireOnRight}
+      />
+    );
+  }
   const torsoTex = `url(#${pid}-tex-${definition.textures.torso})`;
   const rimX = fireOnRight ? 1 : -1;
 

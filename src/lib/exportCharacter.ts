@@ -133,13 +133,14 @@ export async function downloadSceneAsPng(
   triggerCanvasDownload(canvas, fileName);
 }
 
-/** Composite 3-layer stage PNG: SVG backdrop + live GLSL WebGL canvas + foreground SVG */
+/** Composite multi-layer stage PNG: optional HDRI sky canvas + SVG backdrop + live GLSL WebGL canvas + foreground SVG */
 export async function downloadCompositeStageAsPng(
   backdropSvg: SVGSVGElement,
   fireCanvas: HTMLCanvasElement | null,
   foregroundSvg: SVGSVGElement,
   fileName: string,
-  shaderFirst = false
+  shaderFirst = false,
+  skyCanvas: HTMLCanvasElement | null = null
 ) {
   const { w, h } = getSvgAspect(backdropSvg);
   const targetH = 1440;
@@ -156,6 +157,10 @@ export async function downloadCompositeStageAsPng(
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+
+  if (skyCanvas && skyCanvas.width > 0 && skyCanvas.height > 0) {
+    ctx.drawImage(skyCanvas, 0, 0, width, height);
+  }
 
   if (shaderFirst) {
     if (fireCanvas && fireCanvas.width > 0 && fireCanvas.height > 0) {

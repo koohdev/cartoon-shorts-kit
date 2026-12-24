@@ -5,7 +5,12 @@ import {
   type TravelerPoseId,
 } from "../../logic/studioState";
 import { CompositeStage25D, type Stage25DHandle } from "../../stage";
-import { CharacterRig, type CharacterAnimAction } from "../system";
+import {
+  CharacterRig,
+  CombatClashOverlay,
+  type CharacterAnimAction,
+  type CharacterHeldPropId,
+} from "../system";
 import { CitadelArchitecture } from "./CitadelArchitecture";
 import { CitadelBackdrop } from "./CitadelBackdrop";
 import { CitadelDefs } from "./CitadelDefs";
@@ -22,6 +27,7 @@ export interface CitadelStageProps {
   surferVariant: string;
   pose: TravelerPoseId;
   animAction: CharacterAnimAction;
+  heldProp?: CharacterHeldPropId;
   glowIntensity: number;
   animate: boolean;
   silhouetteMode: boolean;
@@ -50,6 +56,7 @@ export const CitadelStage = forwardRef<CitadelStageHandle, CitadelStageProps>(
       surferVariant,
       pose,
       animAction,
+      heldProp = "none",
       glowIntensity,
       animate,
       silhouetteMode,
@@ -62,6 +69,7 @@ export const CitadelStage = forwardRef<CitadelStageHandle, CitadelStageProps>(
     ref
   ) => {
     const shaderCanvasRef = useRef<CitadelShaderCanvasHandle | null>(null);
+    const isDuel = animAction === "duel";
 
     return (
       <CompositeStage25D
@@ -119,6 +127,8 @@ export const CitadelStage = forwardRef<CitadelStageHandle, CitadelStageProps>(
               variantId={kangVariant}
               pose={pose}
               animAction={animAction}
+              heldProp={heldProp}
+              walkRange={74}
               phaseOffset={0}
               side="left"
               x={343}
@@ -136,7 +146,9 @@ export const CitadelStage = forwardRef<CitadelStageHandle, CitadelStageProps>(
                 variantId={surferVariant}
                 pose={pose}
                 animAction={animAction}
-                phaseOffset={3}
+                heldProp={heldProp}
+                walkRange={68}
+                phaseOffset={isDuel ? 0 : 8}
                 side="right"
                 x={518}
                 y={274}
@@ -146,6 +158,9 @@ export const CitadelStage = forwardRef<CitadelStageHandle, CitadelStageProps>(
                 idPrefix={`${idPrefix}-surfer`}
                 onSelectLandmark={onSelectLandmark}
               />
+            )}
+            {isDuel && showSurfer && animate && (
+              <CombatClashOverlay x={432} y={258} animate={animate} scale={1.1} color="#7CEBFF" />
             )}
             {/* Desk, TemPad, Bitten Green Apple & Foreground 2.5D Silhouette Framing */}
             <CitadelForegroundProps

@@ -1,0 +1,123 @@
+import sotrLibraryData from "./sotrLibrary.json";
+import sotrShot9LibraryData from "./sotrShot9Library.json";
+
+export type SotrShotTag = "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9";
+export type SotrItemCategory =
+  | "character"
+  | "creature"
+  | "npc"
+  | "weapon"
+  | "prop"
+  | "object"
+  | "fx";
+export type SotrPreviewBg = "forest" | "sky" | "earth" | "kitchen" | "rain" | "district" | "capitol";
+
+export interface SotrLibraryItem {
+  id: string;
+  label: string;
+  category: SotrItemCategory;
+  shots: SotrShotTag[];
+  layer: "hero" | "foreground" | "mid" | "back";
+  reusedFrom: string | null;
+  description: string;
+  tags: string[];
+  previewBg: SotrPreviewBg;
+}
+
+export interface SotrLibraryCatalog {
+  schemaVersion: string;
+  id: string;
+  description: string;
+  items: SotrLibraryItem[];
+}
+
+/**
+ * Object-oriented registry wrapping `sotrLibrary.json` for Shots 1–5.
+ * Supports fast ID lookup, shot/category filtering, cross-scene reuse queries,
+ * and JSON export for external tooling or preview inspection.
+ */
+export class SotrPropRegistry {
+  public readonly catalog: SotrLibraryCatalog;
+  private readonly itemMap: Map<string, SotrLibraryItem>;
+
+  constructor(
+    catalog: SotrLibraryCatalog = {
+      ...(sotrLibraryData as SotrLibraryCatalog),
+      items: [
+        ...((sotrLibraryData as SotrLibraryCatalog).items),
+        ...((sotrShot9LibraryData as { items: SotrLibraryItem[] }).items),
+      ],
+    }
+  ) {
+    this.catalog = catalog;
+    this.itemMap = new Map(catalog.items.map((item) => [item.id, item]));
+  }
+
+  public getAll(): SotrLibraryItem[] {
+    return [...this.catalog.items];
+  }
+
+  public getById(id: string): SotrLibraryItem | undefined {
+    return this.itemMap.get(id);
+  }
+
+  public getByShot(shot: SotrShotTag): SotrLibraryItem[] {
+    return this.catalog.items.filter((item) => item.shots.includes(shot));
+  }
+
+  public getByCategory(category: SotrItemCategory): SotrLibraryItem[] {
+    return this.catalog.items.filter((item) => item.category === category);
+  }
+
+  public getReusedItems(): SotrLibraryItem[] {
+    return this.catalog.items.filter((item) => item.reusedFrom !== null);
+  }
+
+  public filter(options: {
+    shot?: SotrShotTag | "all";
+    category?: SotrItemCategory | "all";
+    query?: string;
+  }): SotrLibraryItem[] {
+    const q = (options.query ?? "").trim().toLowerCase();
+    return this.catalog.items.filter((item) => {
+      if (options.shot && options.shot !== "all" && !item.shots.includes(options.shot)) {
+        return false;
+      }
+      if (
+        options.category &&
+        options.category !== "all" &&
+        item.category !== options.category
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.id.toLowerCase().includes(q) ||
+        item.label.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.tags.some((t) => t.toLowerCase().includes(q)) ||
+        (item.reusedFrom?.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }
+
+  public toJson(pretty = true): string {
+    return JSON.stringify(this.catalog, null, pretty ? 2 : 0);
+  }
+
+  public getCountsByShot(): Record<SotrShotTag, number> {
+    return {
+      shot1: this.getByShot("shot1").length,
+      shot2: this.getByShot("shot2").length,
+      shot3: this.getByShot("shot3").length,
+      shot4: this.getByShot("shot4").length,
+      shot5: this.getByShot("shot5").length,
+      shot6: this.getByShot("shot6").length,
+      shot7: this.getByShot("shot7").length,
+      shot8: this.getByShot("shot8").length,
+      shot9: this.getByShot("shot9").length,
+    };
+  }
+}
+
+export const sotrPropRegistry = new SotrPropRegistry();

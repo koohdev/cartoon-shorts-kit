@@ -1,6 +1,12 @@
 import React from "react";
+import { RigOneHandProp, isTwoHandProp } from "./RigHeldProps";
 import { RigOutfitDetail } from "./RigOutfits";
-import { type CutoutFrameState, type CutoutHandSwap, type ResolvedCharacterConfig } from "./types";
+import {
+  type CharacterHeldPropId,
+  type CutoutFrameState,
+  type CutoutHandSwap,
+  type ResolvedCharacterConfig,
+} from "./types";
 import { type TravelerPoseId } from "../../logic/studioState";
 
 interface RigBodyProps {
@@ -11,6 +17,8 @@ interface RigBodyProps {
   isWalking: boolean;
   fireOnRight: boolean;
   surfing?: boolean;
+  heldProp?: CharacterHeldPropId;
+  animate?: boolean;
 }
 
 export const RigBackCapeAndTail: React.FC<RigBodyProps> = ({
@@ -181,7 +189,15 @@ export const RigLegsAndBoots: React.FC<RigBodyProps> = ({
             y="-22"
             width="10.2"
             height={isBareSkinFoot ? 16 : 18}
-            fill={isBareSkinFoot ? `url(#${pid}-suit)` : `url(#${pid}-suit-limb)`}
+            fill={
+              isBareSkinFoot ||
+              config.torsoStyle.startsWith("tribute-") ||
+              config.torsoStyle.startsWith("npc-") ||
+              config.torsoStyle.startsWith("citizen-") ||
+              config.torsoStyle.startsWith("capitol-")
+                ? `url(#${pid}-suit)`
+                : `url(#${pid}-suit-limb)`
+            }
           />
           <rect x="-13.5" y="-22" width="10.2" height={isBareSkinFoot ? 16 : 18} fill={legTex} />
           <rect
@@ -189,7 +205,15 @@ export const RigLegsAndBoots: React.FC<RigBodyProps> = ({
             y="-22"
             width="10.2"
             height={isBareSkinFoot ? 16 : 18}
-            fill={isBareSkinFoot ? `url(#${pid}-suit)` : `url(#${pid}-suit-limb)`}
+            fill={
+              isBareSkinFoot ||
+              config.torsoStyle.startsWith("tribute-") ||
+              config.torsoStyle.startsWith("npc-") ||
+              config.torsoStyle.startsWith("citizen-") ||
+              config.torsoStyle.startsWith("capitol-")
+                ? `url(#${pid}-suit)`
+                : `url(#${pid}-suit-limb)`
+            }
           />
           <rect x="3.3" y="-22" width="10.2" height={isBareSkinFoot ? 16 : 18} fill={legTex} />
           {footStyle === "cuffed-boot" && (
@@ -251,7 +275,7 @@ export const RigHand: React.FC<{
   fill: string;
   flip?: boolean;
 }> = ({ swap, style, fill, flip = false }) => (
-  <g transform={`translate(0, 26) scale(${flip ? -1 : 1}, 1)`}>
+  <g transform={`translate(0, 21.5) scale(${flip ? -1 : 1}, 1)`}>
     {swap === "point" ? (
       <g fill={fill}>
         <ellipse cx="0" cy="4.2" rx="5.6" ry="5" />
@@ -286,6 +310,8 @@ export const RigArms: React.FC<RigBodyProps> = ({
   frame,
   fireOnRight,
   surfing = false,
+  heldProp = "none",
+  animate = true,
 }) => {
   const { definition, palette, torsoStyle } = config;
   const isWarm = pose === "warm";
@@ -295,6 +321,12 @@ export const RigArms: React.FC<RigBodyProps> = ({
   const isKurtJacket =
     torsoStyle === "kurt-classic-jacket" || torsoStyle === "kurt-young-jacket";
   const isSurfer = torsoStyle === "surfer-chrome";
+  const isTribute = torsoStyle.startsWith("tribute-");
+  const isNpc =
+    torsoStyle.startsWith("npc-") ||
+    torsoStyle.startsWith("citizen-") ||
+    torsoStyle.startsWith("capitol-");
+  const isPeacekeeper = torsoStyle === "npc-peacekeeper";
   const isBeast = definition.id === "beast";
   const armOffsetX =
     definition.proportions?.armOffsetX ?? (isBeast ? 21 : isKurtJacket ? 17 : 18.5);
@@ -303,58 +335,74 @@ export const RigArms: React.FC<RigBodyProps> = ({
 
   const sleeveFill = isKurtJacket
     ? "#9C2630"
-    : isBeast || isSurfer
+    : isBeast || isSurfer || isTribute || isNpc
       ? `url(#${pid}-suit)`
       : `url(#${pid}-suit-limb)`;
-  const handFill =
-    isBeast || definition.id === "nightcrawler" || isSurfer
+  const handFill = isPeacekeeper
+    ? palette.glove
+    : isBeast || definition.id === "nightcrawler" || isSurfer || isTribute || isNpc
       ? palette.skinMid
       : palette.glove;
 
-  const gesturedRight = frame.armPose === "raised" && !fireOnRight;
-  const gesturedLeft = frame.armPose === "raised" && fireOnRight;
+  const twoHandCarry = isTwoHandProp(heldProp) || frame.carryMode === "two-hand";
+  const hasOneHandProp = heldProp !== "none" && !isTwoHandProp(heldProp);
 
-  // Recalibrated arms:
-  // - Active Surfing (`surfing=true`): true athletic surfer carving balance (front arm forward toward wave nose, back arm counterbalancing behind)
-  // - Standard Idle (`surfing=false`): natural relaxed hang tucked cleanly alongside the hips (+3° right / -3° left)
+  const gesturedRight = frame.armPose === "raised" && (!fireOnRight || frame.rightArmAngleDelta !== 0);
+  const gesturedLeft = frame.armPose === "raised" && (fireOnRight || frame.leftArmAngleDelta !== 0);
+
   const baseRight = surfing
     ? -76
-    : isWarm && fireOnRight
-      ? -58
-      : isWarm
-        ? 12
-        : isSurfer
-          ? fireOnRight
-            ? -5
-            : 2
-          : 3;
+    : twoHandCarry
+      ? 28
+      : hasOneHandProp
+        ? -42
+        : isWarm && fireOnRight
+          ? -58
+          : isWarm
+            ? 12
+            : isSurfer
+              ? fireOnRight
+                ? -5
+                : 2
+              : 3;
   const baseLeft = surfing
     ? 58
-    : isWarm && !fireOnRight
-      ? 58
-      : isWarm
-        ? -12
-        : isSurfer
-          ? fireOnRight
-            ? -2
-            : 5
-          : -3;
+    : twoHandCarry
+      ? -28
+      : isWarm && !fireOnRight
+        ? 58
+        : isWarm
+          ? -12
+          : isSurfer
+            ? fireOnRight
+              ? -2
+              : 5
+            : -3;
 
-  const rightAngle = gesturedRight ? -104 : isStargaze && !surfing ? -5 : baseRight;
-  const leftAngle = gesturedLeft ? 104 : isStargaze && !surfing ? 5 : baseLeft;
+  const rightAngle =
+    (gesturedRight && !twoHandCarry ? -104 : isStargaze && !surfing && !twoHandCarry ? -5 : baseRight) +
+    (twoHandCarry ? 0 : frame.rightArmAngleDelta);
+  const leftAngle =
+    (gesturedLeft && !twoHandCarry ? 104 : isStargaze && !surfing && !twoHandCarry ? 5 : baseLeft) +
+    (twoHandCarry ? 0 : frame.leftArmAngleDelta);
   const shoulderOffsetX = armOffsetX - 2.2;
 
   const renderArm = (dir: -1 | 1) => {
     const isRight = dir === 1;
     const angle = isRight ? rightAngle : leftAngle;
     const isRaised = isRight ? gesturedRight : gesturedLeft;
-    const swap: CutoutHandSwap = isRaised ? frame.handSwap : surfing ? "open" : "mitten";
+    const swap: CutoutHandSwap = twoHandCarry
+      ? "mitten"
+      : isRaised
+        ? frame.handSwap
+        : surfing
+          ? "open"
+          : "mitten";
 
     return (
       <g key={dir} transform={`translate(${dir * shoulderOffsetX}, -50) rotate(${angle})`}>
         <rect x={-armW / 2} y="-2" width={armW} height="26.5" rx={armW / 2} fill={sleeveFill} />
         <rect x={-armW / 2} y="-2" width={armW} height="26.5" rx={armW / 2} fill={limbTex} />
-        {/* Distinct Character Cuff / Gauntlet / Chrome Shine / Fur Wrist Details */}
         {definition.id === "magneto" && (
           <>
             <rect x={-armW / 2 - 0.5} y="12.5" width={armW + 1} height="13" rx="3" fill={palette.glove} />
@@ -390,6 +438,32 @@ export const RigArms: React.FC<RigBodyProps> = ({
             <rect x={-armW / 2 - 0.4} y="14" width={armW + 0.8} height="11.5" rx="2.6" fill="#221D2C" />
             <line x1={-armW / 2} y1="14" x2={armW / 2} y2="14" stroke="#E0B046" strokeWidth="1.1" opacity="0.72" />
           </>
+        )}
+        {isTribute && (
+          <line
+            x1={-armW / 2 + 0.4}
+            y1="21.5"
+            x2={armW / 2 - 0.4}
+            y2="21.5"
+            stroke={palette.accent}
+            strokeWidth="1.5"
+            opacity="0.82"
+          />
+        )}
+        {/* One-handed held prop / weapon locked right into the character's right hand */}
+        {isRight && hasOneHandProp && (
+          <RigOneHandProp
+            prop={heldProp}
+            armAngleDeg={angle}
+            weaponAngleOffset={frame.weaponAngleOffset}
+            firing={
+              frame.combatVfx === "blast" ||
+              frame.combatVfx === "arrow" ||
+              frame.combatVfx === "knife"
+            }
+            animate={animate}
+            pid={pid}
+          />
         )}
         <RigHand
           swap={swap}

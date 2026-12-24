@@ -8,17 +8,34 @@ import {
   CitadelStage,
   type CitadelStageHandle,
 } from "./characters/citadel/CitadelStage";
+import {
+  ClockStage,
+  type ClockStageHandle,
+} from "./characters/clock/ClockStage";
 import { DrDoomStage, type DrDoomStageHandle } from "./characters/doom/DrDoomStage";
+import { type HaymitchShot1StageHandle } from "./characters/haymitch/HaymitchShot1Stage";
+import {
+  KatnissPovStage,
+  type KatnissPovStageHandle,
+} from "./characters/katniss/KatnissPovStage";
 import { SeaStage, type SeaStageHandle } from "./characters/sea/SeaStage";
 import { LandmarkCard } from "./components/LandmarkCard";
+import { SotrStudioPage } from "./components/SotrStudioPage";
 import { StudioDock } from "./components/StudioDock";
 import { TopBar } from "./components/TopBar";
 import {
   createDefaultCampObjects,
+  createDefaultClockObjects,
+  DEFAULT_CAMP_BACKGROUND_LAYERS,
   DEFAULT_CAMP_SETTINGS,
   DEFAULT_CHARACTER_VARIANTS,
   DEFAULT_CITADEL_SETTINGS,
+  DEFAULT_CLOCK_BACKGROUND_LAYERS,
+  DEFAULT_CLOCK_SETTINGS,
   DEFAULT_DOOM_SETTINGS,
+  DEFAULT_HAYMITCH_SETTINGS,
+  DEFAULT_KATNISS_SETTINGS,
+  DEFAULT_SEA_BACKGROUND_LAYERS,
   DEFAULT_SEA_SETTINGS,
   DEFAULT_STUDIO_STATE,
   resolveInitialViewFromSearch,
@@ -26,13 +43,17 @@ import {
   type CampLandmarkId,
   type CampSettings,
   type CitadelSettings,
+  type ClockSettings,
   type DoomSettings,
+  type HaymitchShot1Settings,
+  type KatnissActId,
+  type KatnissSettings,
   type SeaSettings,
   type StudioState,
   type StudioViewId,
 } from "./logic/studioState";
 
-const STORAGE_KEY = "doomstyle_studio_state_v9";
+const STORAGE_KEY = "doomstyle_studio_state_v10";
 
 function loadInitialStudioState(): StudioState {
   let base: StudioState = DEFAULT_STUDIO_STATE;
@@ -62,6 +83,9 @@ export function App() {
   const seaStageRef = useRef<SeaStageHandle | null>(null);
   const citadelStageRef = useRef<CitadelStageHandle | null>(null);
   const campStageRef = useRef<WinterCampStageHandle | null>(null);
+  const clockStageRef = useRef<ClockStageHandle | null>(null);
+  const haymitchStageRef = useRef<HaymitchShot1StageHandle | null>(null);
+  const katnissStageRef = useRef<KatnissPovStageHandle | null>(null);
   const doomStageRef = useRef<DrDoomStageHandle | null>(null);
   const audioRef = useRef<CampAudioSynth | null>(null);
 
@@ -142,6 +166,34 @@ export function App() {
     }));
   }, []);
 
+  const handleUpdateClock = useCallback((patch: Partial<ClockSettings>) => {
+    setState((prev) => ({
+      ...prev,
+      clock: { ...prev.clock, ...patch },
+    }));
+  }, []);
+
+  const handleUpdateKatniss = useCallback((patch: Partial<KatnissSettings>) => {
+    setState((prev) => ({
+      ...prev,
+      katniss: { ...prev.katniss, ...patch },
+    }));
+  }, []);
+
+  const handleAdvanceKatnissAct = useCallback((nextAct: KatnissActId) => {
+    setState((prev) => ({
+      ...prev,
+      katniss: { ...prev.katniss, act: nextAct },
+    }));
+  }, []);
+
+  const handleUpdateHaymitch = useCallback((patch: Partial<HaymitchShot1Settings>) => {
+    setState((prev) => ({
+      ...prev,
+      haymitch: { ...prev.haymitch, ...patch },
+    }));
+  }, []);
+
   const handleUpdateDoom = useCallback((patch: Partial<DoomSettings>) => {
     setState((prev) => ({
       ...prev,
@@ -164,7 +216,10 @@ export function App() {
           ...prev,
           grainEnabled: DEFAULT_STUDIO_STATE.grainEnabled,
           grainIntensity: DEFAULT_STUDIO_STATE.grainIntensity,
-          sea: { ...DEFAULT_SEA_SETTINGS },
+          sea: {
+            ...DEFAULT_SEA_SETTINGS,
+            backgroundLayers: { ...DEFAULT_SEA_BACKGROUND_LAYERS },
+          },
         };
       }
       if (prev.activeView === "citadel") {
@@ -175,10 +230,28 @@ export function App() {
           ...prev,
           camp: {
             ...DEFAULT_CAMP_SETTINGS,
+            backgroundLayers: { ...DEFAULT_CAMP_BACKGROUND_LAYERS },
             variants: { ...DEFAULT_CHARACTER_VARIANTS },
             enabledObjects: createDefaultCampObjects(),
           },
         };
+      }
+      if (prev.activeView === "clock") {
+        return {
+          ...prev,
+          clock: {
+            ...DEFAULT_CLOCK_SETTINGS,
+            backgroundLayers: { ...DEFAULT_CLOCK_BACKGROUND_LAYERS },
+            variants: { ...DEFAULT_CHARACTER_VARIANTS },
+            enabledObjects: createDefaultClockObjects(),
+          },
+        };
+      }
+      if (prev.activeView === "haymitch") {
+        return { ...prev, haymitch: { ...DEFAULT_HAYMITCH_SETTINGS } };
+      }
+      if (prev.activeView === "katniss") {
+        return { ...prev, katniss: { ...DEFAULT_KATNISS_SETTINGS } };
       }
       return { ...prev, doom: { ...DEFAULT_DOOM_SETTINGS } };
     });
@@ -196,6 +269,16 @@ export function App() {
         );
       } else if (state.activeView === "camp") {
         await campStageRef.current?.exportPng(`winter-camp-${state.camp.mood}.png`);
+      } else if (state.activeView === "clock") {
+        await clockStageRef.current?.exportPng(
+          `the-clock-${state.clock.cameraMode}-${state.clock.mood}.png`
+        );
+      } else if (state.activeView === "haymitch") {
+        await haymitchStageRef.current?.exportPng(`shot1-sub-a-tunnel.png`);
+      } else if (state.activeView === "katniss") {
+        await katnissStageRef.current?.exportPng(
+          `katniss-pov-${state.katniss.act}-${state.katniss.mood}.png`
+        );
       } else {
         await doomStageRef.current?.exportPng(`doomstadt-${state.doom.maskMode}.png`);
       }
@@ -208,6 +291,10 @@ export function App() {
     state.sea.hdriPreset,
     state.citadel.timelineMode,
     state.camp.mood,
+    state.clock.cameraMode,
+    state.clock.mood,
+    state.katniss.act,
+    state.katniss.mood,
     state.doom.maskMode,
   ]);
 
@@ -220,6 +307,16 @@ export function App() {
       );
     } else if (state.activeView === "camp") {
       campStageRef.current?.exportSvg(`winter-camp-${state.camp.mood}.svg`);
+    } else if (state.activeView === "clock") {
+      clockStageRef.current?.exportSvg(
+        `the-clock-${state.clock.cameraMode}-${state.clock.mood}.svg`
+      );
+    } else if (state.activeView === "haymitch") {
+      haymitchStageRef.current?.exportSvg(`shot1-sub-a-tunnel.svg`);
+    } else if (state.activeView === "katniss") {
+      katnissStageRef.current?.exportSvg(
+        `katniss-pov-${state.katniss.act}-${state.katniss.mood}.svg`
+      );
     } else {
       doomStageRef.current?.exportSvg(`doomstadt-${state.doom.maskMode}.svg`);
     }
@@ -228,6 +325,10 @@ export function App() {
     state.sea.hdriPreset,
     state.citadel.timelineMode,
     state.camp.mood,
+    state.clock.cameraMode,
+    state.clock.mood,
+    state.katniss.act,
+    state.katniss.mood,
     state.doom.maskMode,
   ]);
 
@@ -251,6 +352,10 @@ export function App() {
       } else if (e.key === "3") {
         handleSelectView("camp");
       } else if (e.key === "4") {
+        handleSelectView("clock");
+      } else if (e.key === "5") {
+        handleSelectView("katniss");
+      } else if (e.key === "6") {
         handleSelectView("doomstadt");
       } else if (e.key === "s" || e.key === "S") {
         handleToggleSilhouette();
@@ -267,6 +372,15 @@ export function App() {
           }
           if (prev.activeView === "camp") {
             return { ...prev, camp: { ...prev.camp, playing: !prev.camp.playing } };
+          }
+          if (prev.activeView === "clock") {
+            return { ...prev, clock: { ...prev.clock, playing: !prev.clock.playing } };
+          }
+          if (prev.activeView === "haymitch") {
+            return { ...prev, haymitch: { ...prev.haymitch, playing: !prev.haymitch.playing } };
+          }
+          if (prev.activeView === "katniss") {
+            return { ...prev, katniss: { ...prev.katniss, playing: !prev.katniss.playing } };
           }
           return { ...prev, doom: { ...prev.doom, playing: !prev.doom.playing } };
         });
@@ -286,7 +400,31 @@ export function App() {
   const showLandmarks =
     state.activeView === "sea" ||
     state.activeView === "camp" ||
+    state.activeView === "clock" ||
+    state.activeView === "katniss" ||
     state.activeView === "citadel";
+
+  if (state.activeView === "haymitch") {
+    return (
+      <SotrStudioPage
+        stageRef={haymitchStageRef}
+        haymitch={state.haymitch}
+        silhouetteMode={state.silhouetteMode}
+        grainEnabled={state.grainEnabled}
+        grainIntensity={state.grainIntensity}
+        dockOpen={dockOpen}
+        exporting={exporting}
+        onBackToMainStudio={() => handleSelectView("sea")}
+        onToggleDockOpen={() => setDockOpen((prev) => !prev)}
+        onToggleSilhouette={handleToggleSilhouette}
+        onToggleGrain={handleToggleGrain}
+        onUpdateHaymitch={handleUpdateHaymitch}
+        onExportPng={handleExportPng}
+        onExportSvg={handleExportSvg}
+        onReset={handleReset}
+      />
+    );
+  }
 
   return (
     <div
@@ -312,6 +450,10 @@ export function App() {
       data-camp-magneto-variant={state.camp.variants.magneto}
       data-camp-doom-variant={state.camp.variants.doom}
       data-camp-fire-mode={state.camp.fireMode}
+      data-clock-mood={state.clock.mood}
+      data-clock-cam={state.clock.cameraMode}
+      data-clock-hazard={state.clock.hazardMode}
+      data-katniss-act={state.katniss.act}
       data-doom-mask={state.doom.maskMode}
       data-doom-fire-mode={state.doom.fireMode}
     >
@@ -322,15 +464,11 @@ export function App() {
         onExportPng={handleExportPng}
       />
 
-      {/* Centered Theatrical 16:9 Stage (matches 686x386 Doomstyle artwork ratio) */}
-      <main className="relative flex flex-1 min-h-0 items-center justify-center overflow-hidden p-3 sm:p-5 md:p-6">
-        <div
-          className={`relative aspect-[686/386] max-h-full max-w-[1280px] overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0B0C18] shadow-[0_24px_80px_rgba(0,0,0,0.68)] transition-[width] duration-200 ${
-            dockOpen
-              ? "w-[min(100%,calc((100vh-204px)*686/386))]"
-              : "w-[min(100%,calc((100vh-142px)*686/386))]"
-          }`}
-        >
+      {/* Centered Theatrical 16:9 Stage (strictly locked to 686x386 artwork ratio) */}
+      <main className="relative flex flex-1 min-h-0 items-center justify-center overflow-hidden p-3 sm:p-4 md:p-5">
+        <div className="stage-viewport-wrap relative flex h-full w-full items-center justify-center">
+          <div className="stage-viewport-frame relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0B0C18] shadow-[0_24px_80px_rgba(0,0,0,0.68)]">
+
           {state.activeView === "sea" && (
             <SeaStage
               ref={seaStageRef}
@@ -338,6 +476,8 @@ export function App() {
               surferVariant={state.sea.surferVariant}
               pose={state.sea.pose}
               animAction={state.sea.animAction}
+              heldProp={state.sea.heldProp}
+              backgroundLayers={state.sea.backgroundLayers}
               waveIntensity={state.sea.waveIntensity}
               animate={state.sea.playing}
               silhouetteMode={state.silhouetteMode}
@@ -358,6 +498,7 @@ export function App() {
               surferVariant={state.citadel.surferVariant}
               pose={state.citadel.pose}
               animAction={state.citadel.animAction}
+              heldProp={state.citadel.heldProp}
               glowIntensity={state.citadel.glowIntensity}
               animate={state.citadel.playing}
               silhouetteMode={state.silhouetteMode}
@@ -375,6 +516,8 @@ export function App() {
               mood={state.camp.mood}
               pose={state.camp.pose}
               animAction={state.camp.animAction}
+              heldProp={state.camp.heldProp}
+              backgroundLayers={state.camp.backgroundLayers}
               castLayout={state.camp.castLayout}
               leftCharacter={state.camp.leftCharacter}
               rightCharacter={state.camp.rightCharacter}
@@ -389,6 +532,56 @@ export function App() {
               grainEnabled={state.grainEnabled}
               grainIntensity={state.grainIntensity}
               idPrefix="winter-camp"
+              onSelectLandmark={setSelectedLandmark}
+              className="h-full w-full"
+            />
+          )}
+
+          {state.activeView === "clock" && (
+            <ClockStage
+              ref={clockStageRef}
+              mood={state.clock.mood}
+              cameraMode={state.clock.cameraMode}
+              hazardMode={state.clock.hazardMode}
+              clockHour={state.clock.clockHour}
+              hazardIntensity={state.clock.hazardIntensity}
+              mistIntensity={state.clock.mistIntensity}
+              castLayout={state.clock.castLayout}
+              leftCharacter={state.clock.leftCharacter}
+              rightCharacter={state.clock.rightCharacter}
+              soloCharacter={state.clock.soloCharacter}
+              variants={state.clock.variants}
+              pose={state.clock.pose}
+              animAction={state.clock.animAction}
+              heldProp={state.clock.heldProp}
+              roomScramble={state.clock.roomScramble}
+              backgroundLayers={state.clock.backgroundLayers}
+              enabledObjects={state.clock.enabledObjects}
+              animate={state.clock.playing}
+              silhouetteMode={state.silhouetteMode}
+              grainEnabled={state.grainEnabled}
+              grainIntensity={state.grainIntensity}
+              idPrefix="clock-arena"
+              onSelectLandmark={setSelectedLandmark}
+              className="h-full w-full"
+            />
+          )}
+
+          {state.activeView === "katniss" && (
+            <KatnissPovStage
+              ref={katnissStageRef}
+              act={state.katniss.act}
+              autoPlay={state.katniss.autoPlay}
+              showCaptions={state.katniss.showCaptions}
+              showLightningTree={state.katniss.showLightningTree}
+              mood={state.katniss.mood}
+              katnissVariant={state.katniss.katnissVariant}
+              animate={state.katniss.playing}
+              silhouetteMode={state.silhouetteMode}
+              grainEnabled={state.grainEnabled}
+              grainIntensity={state.grainIntensity}
+              idPrefix="katniss-pov"
+              onAdvanceAct={handleAdvanceKatnissAct}
               onSelectLandmark={setSelectedLandmark}
               className="h-full w-full"
             />
@@ -410,6 +603,7 @@ export function App() {
               className="h-full w-full"
             />
           )}
+          </div>
         </div>
 
         {showLandmarks && selectedLandmark && (
@@ -421,6 +615,7 @@ export function App() {
       </main>
 
       <StudioDock
+        studioState={state}
         activeView={state.activeView}
         silhouetteMode={state.silhouetteMode}
         grainEnabled={state.grainEnabled}
@@ -428,6 +623,9 @@ export function App() {
         sea={state.sea}
         citadel={state.citadel}
         camp={state.camp}
+        clock={state.clock}
+        katniss={state.katniss}
+        haymitch={state.haymitch}
         doom={state.doom}
         open={dockOpen}
         onToggleOpen={() => setDockOpen((prev) => !prev)}
@@ -437,7 +635,11 @@ export function App() {
         onUpdateSea={handleUpdateSea}
         onUpdateCitadel={handleUpdateCitadel}
         onUpdateCamp={handleUpdateCamp}
+        onUpdateClock={handleUpdateClock}
+        onUpdateKatniss={handleUpdateKatniss}
+        onUpdateHaymitch={handleUpdateHaymitch}
         onUpdateDoom={handleUpdateDoom}
+        onApplyState={setState}
         onToggleAudio={handleToggleAudio}
         onExportSvg={handleExportSvg}
         onReset={handleReset}

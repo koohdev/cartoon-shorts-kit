@@ -5,7 +5,7 @@ import {
   type CampExtraObjectId,
   type CampSettings,
 } from "../logic/studioState";
-import { ChoiceButton } from "./DockPrimitives";
+import { ChoiceButton, ControlRow, SegmentedGroup, ToggleChip } from "./DockPrimitives";
 
 interface CampObjectsPanelProps {
   camp: CampSettings;
@@ -39,37 +39,41 @@ export const CampObjectsPanel: React.FC<CampObjectsPanelProps> = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <ChoiceButton
-            active={activeCount === CAMP_EXTRA_OBJECT_IDS.length}
-            onClick={() => setAll(true)}
-            label={`All ${CAMP_EXTRA_OBJECT_IDS.length}`}
-            testId="camp-objects-all"
-          />
-          <ChoiceButton
-            active={activeCount === 0}
-            onClick={() => setAll(false)}
-            label="Hide Extra"
-            testId="camp-objects-none"
-          />
-          <span className="ml-1 text-[11px] font-medium text-[#8D9AB5] whitespace-nowrap">
-            {activeCount}/{CAMP_EXTRA_OBJECT_IDS.length} placed — click any object in camp to inspect
+      <ControlRow label="Presets">
+        <div className="flex flex-wrap items-center gap-3 min-w-0">
+          <SegmentedGroup>
+            <ChoiceButton
+              active={activeCount === CAMP_EXTRA_OBJECT_IDS.length}
+              onClick={() => setAll(true)}
+              label={`Show All (${CAMP_EXTRA_OBJECT_IDS.length})`}
+              testId="camp-objects-all"
+            />
+            <ChoiceButton
+              active={activeCount === 0}
+              onClick={() => setAll(false)}
+              label="Hide Extra"
+              testId="camp-objects-none"
+            />
+          </SegmentedGroup>
+          <span className="text-xs text-[#8592AE] tabular-nums">
+            {activeCount}/{CAMP_EXTRA_OBJECT_IDS.length} visible · Click any prop on stage to inspect
           </span>
         </div>
-      </div>
+      </ControlRow>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-white/[0.06] pt-2">
-        {CAMP_EXTRA_OBJECT_LIST.map((obj) => (
-          <ChoiceButton
-            key={obj.id}
-            active={camp.enabledObjects[obj.id] !== false}
-            onClick={() => toggleOne(obj.id)}
-            label={obj.shortLabel}
-            testId={`camp-obj-${obj.id}`}
-          />
-        ))}
-      </div>
+      <ControlRow label="Props" bordered>
+        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {CAMP_EXTRA_OBJECT_LIST.map((obj) => (
+            <ToggleChip
+              key={obj.id}
+              active={camp.enabledObjects[obj.id] !== false}
+              onClick={() => toggleOne(obj.id)}
+              label={obj.shortLabel}
+              testId={`camp-obj-${obj.id}`}
+            />
+          ))}
+        </div>
+      </ControlRow>
     </div>
   );
 };

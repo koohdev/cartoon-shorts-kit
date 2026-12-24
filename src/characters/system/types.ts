@@ -1,8 +1,28 @@
 import { type CampLandmarkId, type TravelerPoseId } from "../../logic/studioState";
 
-export type CharacterId = "doom" | "magneto" | "beast" | "nightcrawler" | "kang" | "surfer";
+export type TributeCharacterId =
+  | "katniss"
+  | "peeta"
+  | "finnick"
+  | "johanna"
+  | "beetee"
+  | "wiress"
+  | "mags"
+  | "brutus"
+  | "enobaria"
+  | "gloss"
+  | "cashmere";
 
-export type CharacterSceneTag = "sea" | "camp" | "citadel";
+export type CharacterId =
+  | "doom"
+  | "magneto"
+  | "beast"
+  | "nightcrawler"
+  | "kang"
+  | "surfer"
+  | TributeCharacterId;
+
+export type CharacterSceneTag = "sea" | "camp" | "citadel" | "clock";
 
 export type CharacterFacingSide = "left" | "right";
 
@@ -62,9 +82,28 @@ export type HairStyleId =
   | "beast-young-spiky"
   | "kurt-classic-shag"
   | "kurt-young-wave"
-  | "kang-curly";
+  | "kang-curly"
+  | "katniss-braid"
+  | "peeta-tousled"
+  | "finnick-waves"
+  | "johanna-bob"
+  | "beetee-curls"
+  | "wiress-wild"
+  | "mags-bun"
+  | "brutus-buzz"
+  | "enobaria-braids"
+  | "gloss-career"
+  | "cashmere-waves"
+  | "haymitch-locks"
+  | "cinna-crop"
+  | "tech-crop";
 
-export type HeadgearId = "none" | "doom-hood" | "magneto-helmet" | "kang-visor";
+export type HeadgearId =
+  | "none"
+  | "doom-hood"
+  | "magneto-helmet"
+  | "kang-visor"
+  | "peacekeeper-helmet";
 
 export type FacialMarksId =
   | "none"
@@ -74,7 +113,12 @@ export type FacialMarksId =
   | "kurt-young-scars"
   | "kang-scars"
   | "surfer-chrome-sheen"
-  | "surfer-black-cracks";
+  | "surfer-black-cracks"
+  | "beetee-goatee"
+  | "brutus-beard"
+  | "enobaria-fangs"
+  | "cinna-eyeliner"
+  | "tech-headset";
 
 export type TorsoStyleId =
   | "doom-tunic"
@@ -85,7 +129,25 @@ export type TorsoStyleId =
   | "kurt-young-jacket"
   | "kang-remains-robe"
   | "kang-conqueror-armor"
-  | "surfer-chrome";
+  | "surfer-chrome"
+  | "tribute-wetsuit"
+  | "tribute-wetsuit-quiver"
+  | "tribute-wetsuit-net"
+  | "tribute-wetsuit-wire"
+  | "tribute-wetsuit-career"
+  | "tribute-mockingjay"
+  | "tribute-chariot-gold"
+  | "tribute-chariot-armor"
+  | "tribute-chariot-formal"
+  | "npc-peacekeeper"
+  | "npc-cinna"
+  | "npc-tech"
+  | "citizen-coat"
+  | "citizen-vest"
+  | "citizen-shawl"
+  | "capitol-snow-suit"
+  | "capitol-cameraman"
+  | "capitol-elite-gown";
 
 export type HandStyleId = "gauntlet" | "paw" | "three-finger" | "chrome-sleek";
 
@@ -167,17 +229,64 @@ export interface ResolvedCharacterConfig {
 export type CharacterAnimAction =
   | "idle"
   | "walk"
+  | "stroll"
+  | "march"
+  | "carry"
+  | "hold"
+  | "cheer"
   | "talk"
   | "flap"
   | "gesture"
-  | "turn";
+  | "turn"
+  | "duel"
+  | "slash"
+  | "strike"
+  | "shoot"
+  | "block"
+  | "hit";
+
+export type CharacterHeldPropId =
+  | "none"
+  | "lantern"
+  | "firewood"
+  | "crate"
+  | "mug"
+  | "staff"
+  | "axe"
+  | "spyglass"
+  | "cosmic-orb"
+  | "sword"
+  | "katana"
+  | "shield"
+  | "blaster"
+  | "hammer"
+  | "spear"
+  | "bow"
+  | "trident"
+  | "wire-spool"
+  | "fishing-net"
+  | "dagger"
+  | "gladius"
+  | "throwing-knives";
 
 export type CutoutMouthShape = "closed" | "small" | "open" | "wide" | "ooh";
 export type CutoutEyeState = "neutral" | "wide" | "squint" | "angry";
 export type CutoutHandSwap = "mitten" | "open" | "point";
+export type CutoutCarryMode = "none" | "one-hand" | "two-hand";
+export type CutoutCombatVfx =
+  | "none"
+  | "slash"
+  | "slam"
+  | "blast"
+  | "arrow"
+  | "knife"
+  | "block"
+  | "impact"
+  | "hit";
 
 export interface CutoutFrameState {
   tick: number;
+  offsetX: number;
   bodyTiltDeg: number;
   bodyBounceY: number;
   bodySquashX: number;
@@ -194,6 +303,13 @@ export interface CutoutFrameState {
   eyeState: CutoutEyeState;
   armPose: "down" | "raised";
   handSwap: CutoutHandSwap;
+  leftArmAngleDelta: number;
+  rightArmAngleDelta: number;
+  carryMode: CutoutCarryMode;
+  propBobY: number;
+  combatVfx: CutoutCombatVfx;
+  vfxIntensity: number; // 0..1
+  weaponAngleOffset: number;
 }
 
 export interface CharacterRigProps {
@@ -201,6 +317,8 @@ export interface CharacterRigProps {
   variantId?: string;
   pose: TravelerPoseId;
   animAction?: CharacterAnimAction;
+  heldProp?: CharacterHeldPropId;
+  walkRange?: number;
   phaseOffset?: number;
   side?: CharacterFacingSide;
   x: number;
@@ -211,4 +329,14 @@ export interface CharacterRigProps {
   surfing?: boolean;
   idPrefix: string;
   onSelectLandmark?: (id: CampLandmarkId) => void;
+  /** Optional external stepped frame override (used by multi-phase room choreography). */
+  frameOverride?: CutoutFrameState;
+  /** When set, bypasses resolveEffectiveHeldProp (allows empty-handed sprint before weapon pickup). */
+  propOverride?: CharacterHeldPropId;
+  /** Optional facing flip override when driven by external choreography. */
+  facingOverride?: 1 | -1;
+  /** Optional NPC CharacterDefinition override so supporting cast use the full CharacterRig pipeline. */
+  definitionOverride?: CharacterDefinition;
+  /** Whether to draw the warm campfire/aura ground-bounce glow under boots (defaults to true). */
+  hearthGlow?: boolean;
 }

@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "sotr_50th_cornucopia",
+      "label": "Spiked 50th Cornucopia",
+      "category": "object",
+      "shots": ["shot9"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "description": "Faceted porcelain-white and cobalt-blue geometric arena Cornucopia bristling with sharp dorsal spikes, shadowed mouth, metallic weapon glints, and central stone plinth.",
+      "tags": ["cornucopia", "arena", "50th", "geometric", "spiked", "white-blue"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_48_white_tributes",
+      "label": "48 White-Cloaked Tributes",
+      "category": "npc",
+      "shots": ["shot9"],
+      "layer": "hero",
+      "reusedFrom": "Studio character silhouette & limb articulation (48 unique skins/hairs across 12 district trim palettes)",
+      "description": "Complete circular ring of forty-eight crouching rigged tributes in billowing white cloaks trimmed with official District 1–12 colors (2 boys and 2 girls per district).",
+      "tags": ["tributes", "48", "white-cloak", "district-trim", "npc", "ring"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_toxic_flower_stripes",
+      "label": "Toxic Meadow Flower Bands",
+      "category": "object",
+      "shots": ["shot9"],
+      "layer": "mid",
+      "reusedFrom": "Shot 2 Arena Ferns & Toxic Petals palette",
+      "description": "Vivid concentric and radial rows of poisonous magenta, marigold, violet, scarlet, and cerulean blossoms rippling like color waves across the emerald arena clearing.",
+      "tags": ["flowers", "toxic", "meadow", "waves", "stripes", "arena"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_arena_volcano_woods",
+      "label": "Snowcapped Volcano & Woods",
+      "category": "object",
+      "shots": ["shot9"],
+      "layer": "back",
+      "reusedFrom": null,
+      "description": "Lush emerald rolling meadow hills encircled by gnarled dark-barked arena trees and an overhead top-down snowcapped stratovolcano with radial basalt ridges, jagged snow tongues, glowing caldera, and drifting plume.",
+      "tags": ["volcano", "top-down", "overhead", "woods", "hills", "meadow", "arena"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_tribute_pedestal_ring",
+      "label": "Arena Pedestal Ring",
+      "category": "prop",
+      "shots": ["shot9"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "description": "Circular array of forty-eight raised brushed-steel hydraulic launch pedestals connected by radial limestone spoke walkways around the Cornucopia clearing.",
+      "tags": ["pedestal", "launch", "ring", "steel", "arena", "walkway"],
+      "previewBg": "earth"
+    },
+    {
+      "id": "sotr_meadow_cloud_pollen_fx",
+      "label": "Cloud Wisps & Meadow Pollen FX",
+      "category": "fx",
+      "shots": ["shot9"],
+      "layer": "foreground",
+      "reusedFrom": null,
+      "description": "High-speed flash-cut bloom, drifting translucent alpine cloud wisps, rotating sun rays, and golden wind-swept meadow pollen spores hovering overhead.",
+      "tags": ["clouds", "pollen", "flash-cut", "fx", "overhead", "wind"],
+      "previewBg": "sky"
+    }
+  ]
+}

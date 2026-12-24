@@ -1,4 +1,6 @@
-import { CHARACTER_ROSTER } from "../characters/system";
+import { CHARACTER_ROSTER, CLOCK_CHARACTER_LIST } from "../characters/system";
+import { type TributeCharacterId } from "../characters/system/types";
+import { CLOCK_LANDMARKS, type ClockLandmarkId } from "./clockLandmarks";
 
 export const CAMP_EXTRA_OBJECT_IDS = [
   "camp_signpost",
@@ -52,7 +54,9 @@ export type CampLandmarkId =
   | "citadel_orrery"
   | "citadel_hearth"
   | "sea_hdri"
-  | "sea_waves";
+  | "sea_waves"
+  | `tribute_${TributeCharacterId}`
+  | ClockLandmarkId;
 
 export interface CampLandmarkInfo {
   id: CampLandmarkId;
@@ -260,4 +264,16 @@ export const CAMP_LANDMARKS: Record<CampLandmarkId, CampLandmarkInfo> = {
     summary:
       "Layered turquoise cartoon-kit rolling ocean swells, curling wave barrel lip, sunlit rooster-tail water spray, and coastal cliffs with seagulls.",
   },
+  ...CLOCK_LANDMARKS,
+  ...(Object.fromEntries(
+    CLOCK_CHARACTER_LIST.map((ch) => [
+      ch.landmarkId,
+      {
+        id: ch.landmarkId,
+        title: ch.name,
+        category: ch.title,
+        summary: ch.summary,
+      },
+    ])
+  ) as Record<`tribute_${TributeCharacterId}`, CampLandmarkInfo>),
 };

@@ -21,38 +21,55 @@ body,
   background-color: #0d101b;
 }
 
+/* Exact 686:386 container-query viewport framing — prevents aspect mismatch & edge bleeding */
+.stage-viewport-wrap {
+  container-type: size;
+}
+
+.stage-viewport-frame {
+  width: min(100cqw, 1280px, calc(100cqh * 686 / 386));
+  height: min(100cqh, calc(min(100cqw, 1280px) * 386 / 686));
+}
+
 /* Custom accessible range input styling */
 input[type="range"].camp-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 6px;
+  height: 5px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.14);
   outline: none;
+  cursor: pointer;
 }
 
 input[type="range"].camp-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
   background: #f5b942;
-  border: 2px solid #141829;
+  border: 2px solid #0f1320;
+  box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.35);
   cursor: pointer;
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 input[type="range"].camp-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+  transform: scale(1.14);
+}
+
+input[type="range"].camp-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.45);
 }
 
 input[type="range"].camp-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
   background: #f5b942;
-  border: 2px solid #141829;
+  border: 2px solid #0f1320;
+  box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.35);
   cursor: pointer;
 }
 
@@ -239,6 +256,32 @@ input[type="range"].camp-slider::-moz-range-thumb {
 
 .anim-aurora {
   animation: camp-aurora-drift 9s ease-in-out infinite;
+}
+
+@keyframes combat-clash-pop {
+  0%,
+  20%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.45) rotate(0deg);
+  }
+  25%,
+  33% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+  67%,
+  75% {
+    opacity: 0.96;
+    transform: scale(0.95) rotate(-14deg);
+  }
+}
+
+.anim-combat-clash {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+  animation: combat-clash-pop 1.86s steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
