@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "id": "sotr_panache_barker",
+      "label": "Panache Barker (D1)",
+      "category": "character",
+      "shots": ["shot41", "shot47"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot41To50Cast.ts#PANACHE_BARKER_GYM_DEF",
+      "defaultScale": 1.08,
+      "reusedFrom": null,
+      "description": "Massive District 1 Career brawler who lunges at Haymitch in the training gym and dominates the Cornucopia bloodbath.",
+      "tags": ["panache", "district1", "career", "brawl", "cornucopia"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_haymitch_arena_cloak",
+      "label": "Haymitch (White Arena Cloak)",
+      "category": "character",
+      "shots": ["shot43", "shot44", "shot45", "shot46", "shot49", "shot50"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/sotrShot41To50Cast.ts#HAYMITCH_ARENA_CLOAK_DEF",
+      "defaultScale": 0.96,
+      "reusedFrom": "sotr_young_haymitch",
+      "description": "Book-canon sixteen-year-old Haymitch wearing his crisp white fireproof cloak with District 12 gold/charcoal trim and white combat boots.",
+      "tags": ["haymitch", "arena", "cloak", "district12", "fireproof"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_electric_stun_arc",
+      "label": "Stun Baton Electric Arc",
+      "category": "fx",
+      "shots": ["shot41"],
+      "layer": "foreground",
+      "modulePath": "src/characters/sotr/props/Shot41To42GymLoungeProps.tsx#ElectricStunArcProp",
+      "defaultScale": 1.3,
+      "reusedFrom": null,
+      "description": "Crackling cyan-white voltage arc fired by Peacekeeper stun batons dropping Panache.",
+      "tags": ["stun", "electric", "baton", "peacekeeper", "fx"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_holo_scoreboard_1",
+      "label": "Holographic Score: 1",
+      "category": "object",
+      "shots": ["shot42"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot41To42GymLoungeProps.tsx#HoloScoreboardOneProp",
+      "defaultScale": 0.92,
+      "reusedFrom": null,
+      "description": "Glowing Capitol training scoreboard flashing Haymitch's humiliating score of 1 beside his portrait.",
+      "tags": ["scoreboard", "hologram", "score", "one", "capitol"],
+      "previewBg": "capitol"
+    },
+    {
+      "id": "sotr_side_cornucopia_50",
+      "label": "Spiked Cornucopia (Side View)",
+      "category": "object",
+      "shots": ["shot43", "shot45", "shot46", "shot47"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot43To50ArenaProps.tsx#SideSpikedCornucopia50",
+      "defaultScale": 0.72,
+      "reusedFrom": null,
+      "description": "Monumental side-view alabaster-white and cobalt-blue spiked 50th Hunger Games Cornucopia packed with crates and blades.",
+      "tags": ["cornucopia", "arena", "spiked", "supplies", "50th"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_launch_pedestal_pad",
+      "label": "Launch Pedestal Pad",
+      "category": "prop",
+      "shots": ["shot43", "shot45"],
+      "layer": "mid",
+      "modulePath": "src/characters/sotr/props/Shot43To50ArenaProps.tsx#LaunchPedestalPadProp",
+      "defaultScale": 1.6,
+      "reusedFrom": null,
+      "description": "Hydraulic brushed-steel circular tribute elevator pad rising into the sunlit meadow.",
+      "tags": ["pedestal", "elevator", "launch", "arena", "steel"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_white_arena_rabbit",
+      "label": "White Arena Rabbit",
+      "category": "creature",
+      "shots": ["shot50"],
+      "layer": "hero",
+      "modulePath": "src/characters/sotr/props/Shot43To50ArenaProps.tsx#WhiteArenaRabbitProp",
+      "defaultScale": 2.4,
+      "reusedFrom": null,
+      "description": "Expressive fluffy white rabbit hopping cautiously to the deceptive poison crystal creek.",
+      "tags": ["rabbit", "creature", "creek", "poison", "act3"],
+      "previewBg": "forest"
+    }
+  ]
+}

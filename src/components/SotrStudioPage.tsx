@@ -175,6 +175,7 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
             s21To26={s.s21To26}
             s27To32={s.s27To32}
             s33To40={s.s33To40}
+            s41To50={s.s41To50}
           />
         )}
       </main>
@@ -345,6 +346,7 @@ export const SotrStudioPage: React.FC<SotrStudioPageProps> = ({
                   s21To26={s.s21To26}
                   s27To32={s.s27To32}
                   s33To40={s.s33To40}
+                  s41To50={s.s41To50}
                 />
               </div>
             )}

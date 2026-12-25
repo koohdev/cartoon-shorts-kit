@@ -37,6 +37,16 @@ export type SotrViewId =
   | "shot38"
   | "shot39"
   | "shot40"
+  | "shot41"
+  | "shot42"
+  | "shot43"
+  | "shot44"
+  | "shot45"
+  | "shot46"
+  | "shot47"
+  | "shot48"
+  | "shot49"
+  | "shot50"
   | "library";
 
 export function resolveInitialSotrShot(): SotrViewId {
@@ -80,6 +90,16 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (v === "shot38" || v === "gym" || v === "ampert" || v === "beetee") return "shot38";
     if (v === "shot39" || v === "plan" || v === "diagram") return "shot39";
     if (v === "shot40" || v === "pact" || v === "clasp") return "shot40";
+    if (v === "shot41" || v === "brawl" || v === "panache") return "shot41";
+    if (v === "shot42" || v === "score" || v === "lounge") return "shot42";
+    if (v === "shot43" || v === "lift" || v === "elevator") return "shot43";
+    if (v === "shot44" || v === "meadow" || v === "paradise") return "shot44";
+    if (v === "shot45" || v === "countdown" || v === "gong") return "shot45";
+    if (v === "shot46" || v === "grab" || v === "cornucopia") return "shot46";
+    if (v === "shot47" || v === "bloodbath" || v === "melee") return "shot47";
+    if (v === "shot48" || v === "fallen" || v === "eighteen") return "shot48";
+    if (v === "shot49" || v === "woods" || v === "escape") return "shot49";
+    if (v === "shot50" || v === "creek" || v === "rabbit") return "shot50";
     if (v === "library") return "library";
     const s = params.get("shot")?.toLowerCase();
     if (s === "0" || s === "shot0") return "shot0";
@@ -119,6 +139,16 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (s === "38" || s === "shot38") return "shot38";
     if (s === "39" || s === "shot39") return "shot39";
     if (s === "40" || s === "shot40") return "shot40";
+    if (s === "41" || s === "shot41") return "shot41";
+    if (s === "42" || s === "shot42") return "shot42";
+    if (s === "43" || s === "shot43") return "shot43";
+    if (s === "44" || s === "shot44") return "shot44";
+    if (s === "45" || s === "shot45") return "shot45";
+    if (s === "46" || s === "shot46") return "shot46";
+    if (s === "47" || s === "shot47") return "shot47";
+    if (s === "48" || s === "shot48") return "shot48";
+    if (s === "49" || s === "shot49") return "shot49";
+    if (s === "50" || s === "shot50") return "shot50";
     if (s === "library") return "library";
   } catch {
     // ignore malformed query

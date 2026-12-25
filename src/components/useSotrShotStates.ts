@@ -39,6 +39,7 @@ import { loadShotSettings, saveShotSettings, type SotrViewId } from "./sotrStudi
 import { isShot21To26, useSotrShot21To26States } from "./useSotrShot21To26States";
 import { isShot27To32, useSotrShot27To32States } from "./useSotrShot27To32States";
 import { isShot33To40, useSotrShot33To40States } from "./useSotrShot33To40States";
+import { isShot41To50, useSotrShot41To50States } from "./useSotrShot41To50States";
 
 interface UseSotrShotStatesOptions {
   activeShot: SotrViewId;
@@ -67,6 +68,7 @@ export function useSotrShotStates({
   const s21To26 = useSotrShot21To26States();
   const s27To32 = useSotrShot27To32States();
   const s33To40 = useSotrShot33To40States();
+  const s41To50 = useSotrShot41To50States();
   const [shot2, setShot2] = useState<Shot2Settings>(() =>
     loadShotSettings("sotr_shot2_v1", (r) => shot2Controller.sanitizeSettings(r))
   );
@@ -159,7 +161,8 @@ export function useSotrShotStates({
   const isPlaying =
     s21To26.isPlayingShot(activeShot as SotrShotTag) ??
     s27To32.isPlayingShot(activeShot as SotrShotTag) ??
-    s33To40.isPlayingShot(activeShot as SotrShotTag) ?? (
+    s33To40.isPlayingShot(activeShot as SotrShotTag) ??
+    s41To50.isPlayingShot(activeShot as SotrShotTag) ?? (
       activeShot === "shot0" ? shot0Playing
       : activeShot === "shot1" ? haymitch.playing
       : activeShot === "shot2" ? shot2.playing
@@ -185,6 +188,7 @@ export function useSotrShotStates({
     if (s21To26.activateForReel(shot)) return;
     if (s27To32.activateForReel(shot)) return;
     if (s33To40.activateForReel(shot)) return;
+    if (s41To50.activateForReel(shot)) return;
     if (shot === "shot0") {
       setShot0Tick(0);
       setShot0ResetKey((k) => k + 1);
@@ -212,6 +216,7 @@ export function useSotrShotStates({
     if (isShot21To26(activeShot) && s21To26.togglePlay(activeShot)) return;
     if (isShot27To32(activeShot) && s27To32.togglePlay(activeShot)) return;
     if (isShot33To40(activeShot) && s33To40.togglePlay(activeShot)) return;
+    if (isShot41To50(activeShot) && s41To50.togglePlay(activeShot)) return;
     if (activeShot === "shot0") setShot0Playing((p) => !p);
     else if (activeShot === "shot1") onUpdateHaymitch({ playing: !haymitch.playing });
     else if (activeShot === "shot2") setShot2((p) => ({ ...p, playing: !p.playing }));
@@ -236,6 +241,7 @@ export function useSotrShotStates({
     if (isShot21To26(activeShot) && s21To26.resetShot(activeShot)) return;
     if (isShot27To32(activeShot) && s27To32.resetShot(activeShot)) return;
     if (isShot33To40(activeShot) && s33To40.resetShot(activeShot)) return;
+    if (isShot41To50(activeShot) && s41To50.resetShot(activeShot)) return;
     if (activeShot === "shot0") {
       setShot0Tick(0);
       setShot0ResetKey((k) => k + 1);
@@ -267,6 +273,7 @@ export function useSotrShotStates({
       if (isShot21To26(activeShot) && (await s21To26.exportPng(activeShot))) return;
       if (isShot27To32(activeShot) && (await s27To32.exportPng(activeShot))) return;
       if (isShot33To40(activeShot) && (await s33To40.exportPng(activeShot))) return;
+      if (isShot41To50(activeShot) && (await s41To50.exportPng(activeShot))) return;
       if (activeShot === "shot0") await shot0Ref.current?.exportPng("shot0-intro-broll.png");
       else if (activeShot === "shot2") await shot2Ref.current?.exportPng(`shot2-${shot2.cutMode}.png`);
       else if (activeShot === "shot3") await shot3Ref.current?.exportPng(`shot3-kitchen-${shot3.phaseMode}.png`);
@@ -293,6 +300,7 @@ export function useSotrShotStates({
     if (isShot21To26(activeShot) && s21To26.exportSvg(activeShot)) return;
     if (isShot27To32(activeShot) && s27To32.exportSvg(activeShot)) return;
     if (isShot33To40(activeShot) && s33To40.exportSvg(activeShot)) return;
+    if (isShot41To50(activeShot) && s41To50.exportSvg(activeShot)) return;
     if (activeShot === "shot0") shot0Ref.current?.exportSvg("shot0-intro-broll.svg");
     else if (activeShot === "shot1") onExportShot1Svg();
     else if (activeShot === "shot2") shot2Ref.current?.exportSvg(`shot2-${shot2.cutMode}.svg`);
@@ -334,6 +342,7 @@ export function useSotrShotStates({
     s21To26.toggleCaptions(next);
     s27To32.toggleCaptions(next);
     s33To40.toggleCaptions(next);
+    s41To50.toggleCaptions(next);
   };
 
   return {
@@ -366,5 +375,6 @@ export function useSotrShotStates({
     s21To26,
     s27To32,
     s33To40,
+    s41To50,
   };
 }

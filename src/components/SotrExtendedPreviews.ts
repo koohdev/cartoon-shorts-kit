@@ -25,6 +25,7 @@ import { renderShot30PreviewArtwork } from "./SotrShot30PreviewArtwork";
 import { renderShot31PreviewArtwork } from "./SotrShot31PreviewArtwork";
 import { renderShot32PreviewArtwork } from "./SotrShot32PreviewArtwork";
 import { renderShot33To40PreviewArtwork } from "./SotrShot33To40Previews";
+import { renderShot41To50PreviewArtwork } from "./SotrShot41To50Previews";
 
 const PREVIEW_RENDERERS = [
   renderShot5PreviewArtwork,
@@ -53,6 +54,7 @@ const PREVIEW_RENDERERS = [
   renderShot31PreviewArtwork,
   renderShot32PreviewArtwork,
   renderShot33To40PreviewArtwork,
+  renderShot41To50PreviewArtwork,
 ];
 
 export function renderExtendedShotPreview(itemId: string, idPrefix: string): React.ReactNode | null {

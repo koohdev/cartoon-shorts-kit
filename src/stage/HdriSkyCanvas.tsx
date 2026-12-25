@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import * as THREE from "three";
 
-export type HdriSkyPresetId = "alpine-afternoon" | "golden-afternoon";
+export type HdriSkyPresetId = "alpine-afternoon" | "golden-afternoon" | "clear-night";
 
 export interface HdriSkyPalette {
   id: HdriSkyPresetId;
@@ -40,6 +40,18 @@ export const HDRI_SKY_PRESETS: Record<HdriSkyPresetId, HdriSkyPalette> = {
     cloudLit: "#FFF1CF",
     cloudShadow: "#C2959B",
     hazeColor: "#FFD7A3",
+  },
+  "clear-night": {
+    id: "clear-night",
+    zenith: "#070B1E",
+    midSky: "#191E45",
+    horizon: "#4E2B5C",
+    sunColor: "#C8DEFF",
+    sunX: 0.82,
+    sunY: 0.78,
+    cloudLit: "#3F4B7A",
+    cloudShadow: "#13172E",
+    hazeColor: "#3D2652",
   },
 };
 
@@ -321,6 +333,7 @@ export const HdriSkyCanvas = forwardRef<HdriSkyCanvasHandle, HdriSkyCanvasProps>
       const hdriCache: Record<HdriSkyPresetId, THREE.DataTexture> = {
         "alpine-afternoon": createSkyHdriTexture("alpine-afternoon"),
         "golden-afternoon": createSkyHdriTexture("golden-afternoon"),
+        "clear-night": createSkyHdriTexture("clear-night"),
       };
 
       const initPal = HDRI_SKY_PRESETS[propsRef.current.preset];

@@ -71,6 +71,16 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
     { id: "shot38", label: "S38 · Academy Gym", shortLabel: "S38", testId: "sotr-nav-shot38" },
     { id: "shot39", label: "S39 · Sub-A Plan", shortLabel: "S39", testId: "sotr-nav-shot39" },
     { id: "shot40", label: "S40 · Secret Pact", shortLabel: "S40", testId: "sotr-nav-shot40" },
+    { id: "shot41", label: "S41 · Training Brawl", shortLabel: "S41", testId: "sotr-nav-shot41" },
+    { id: "shot42", label: "S42 · Score of 1", shortLabel: "S42", testId: "sotr-nav-shot42" },
+    { id: "shot43", label: "S43 · Arena Lift", shortLabel: "S43", testId: "sotr-nav-shot43" },
+    { id: "shot44", label: "S44 · Poison Meadow", shortLabel: "S44", testId: "sotr-nav-shot44" },
+    { id: "shot45", label: "S45 · Countdown", shortLabel: "S45", testId: "sotr-nav-shot45" },
+    { id: "shot46", label: "S46 · Cornucopia Grab", shortLabel: "S46", testId: "sotr-nav-shot46" },
+    { id: "shot47", label: "S47 · Bloodbath", shortLabel: "S47", testId: "sotr-nav-shot47" },
+    { id: "shot48", label: "S48 · 18 Fallen", shortLabel: "S48", testId: "sotr-nav-shot48" },
+    { id: "shot49", label: "S49 · Woods Escape", shortLabel: "S49", testId: "sotr-nav-shot49" },
+    { id: "shot50", label: "S50 · Clear Creek", shortLabel: "S50", testId: "sotr-nav-shot50" },
     {
       id: "library",
       label: `Library (${sotrPropRegistry.getAll().length})`,
@@ -119,6 +129,16 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
               item.id === "shot38" ||
               item.id === "shot39" ||
               item.id === "shot40" ||
+              item.id === "shot41" ||
+              item.id === "shot42" ||
+              item.id === "shot43" ||
+              item.id === "shot44" ||
+              item.id === "shot45" ||
+              item.id === "shot46" ||
+              item.id === "shot47" ||
+              item.id === "shot48" ||
+              item.id === "shot49" ||
+              item.id === "shot50" ||
               item.id === "library";
             return (
               <button

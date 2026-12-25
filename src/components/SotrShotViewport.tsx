@@ -92,9 +92,11 @@ import { type SotrShotTag } from "../library/sotrPropRegistry";
 import { SotrShotViewport21To26 } from "./SotrShotViewport21To26";
 import { SotrShotViewport27To32 } from "./SotrShotViewport27To32";
 import { SotrShotViewport33To40 } from "./SotrShotViewport33To40";
+import { SotrShotViewport41To50 } from "./SotrShotViewport41To50";
 import { type SotrShot21To26Bundle } from "./useSotrShot21To26States";
 import { type SotrShot27To32Bundle } from "./useSotrShot27To32States";
 import { type SotrShot33To40Bundle } from "./useSotrShot33To40States";
+import { type SotrShot41To50Bundle } from "./useSotrShot41To50States";
 
 interface SotrShotViewportProps {
   activeShot: SotrShotTag;
@@ -142,6 +144,7 @@ interface SotrShotViewportProps {
   s21To26: SotrShot21To26Bundle;
   s27To32: SotrShot27To32Bundle;
   s33To40: SotrShot33To40Bundle;
+  s41To50: SotrShot41To50Bundle;
 }
 
 /**
@@ -193,6 +196,7 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
   s21To26,
   s27To32,
   s33To40,
+  s41To50,
 }) => (
   <div className="stage-viewport-wrap relative flex h-full w-full items-center justify-center">
     <div className="stage-viewport-frame relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0B0C18] shadow-[0_24px_80px_rgba(0,0,0,0.68)]">
@@ -593,6 +597,14 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
       <SotrShotViewport33To40
         activeShot={activeShot}
         bundle={s33To40}
+        silhouetteMode={silhouetteMode}
+        grainEnabled={grainEnabled}
+        grainIntensity={grainIntensity}
+      />
+
+      <SotrShotViewport41To50
+        activeShot={activeShot}
+        bundle={s41To50}
         silhouetteMode={silhouetteMode}
         grainEnabled={grainEnabled}
         grainIntensity={grainIntensity}
