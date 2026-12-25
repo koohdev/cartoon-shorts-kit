@@ -46,6 +46,9 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
     { id: "shot10", label: "S10 · Wake", shortLabel: "S10", testId: "sotr-nav-shot10" },
     { id: "shot11", label: "S11 · Hearth", shortLabel: "S11", testId: "sotr-nav-shot11" },
     { id: "shot12", label: "S12 · Mine", shortLabel: "S12", testId: "sotr-nav-shot12" },
+    { id: "shot13", label: "S13 · Still", shortLabel: "S13", testId: "sotr-nav-shot13" },
+    { id: "shot14", label: "S14 · Alley", shortLabel: "S14", testId: "sotr-nav-shot14" },
+    { id: "shot15", label: "S15 · Meadow", shortLabel: "S15", testId: "sotr-nav-shot15" },
     { id: "shot16", label: "S16 · Covey", shortLabel: "S16", testId: "sotr-nav-shot16" },
     { id: "shot17", label: "S17 · Street", shortLabel: "S17", testId: "sotr-nav-shot17" },
     { id: "shot18", label: "S18 · Drusilla", shortLabel: "S18", testId: "sotr-nav-shot18" },
@@ -81,6 +84,35 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
     { id: "shot48", label: "S48 · 18 Fallen", shortLabel: "S48", testId: "sotr-nav-shot48" },
     { id: "shot49", label: "S49 · Woods Escape", shortLabel: "S49", testId: "sotr-nav-shot49" },
     { id: "shot50", label: "S50 · Clear Creek", shortLabel: "S50", testId: "sotr-nav-shot50" },
+    { id: "shot67", label: "S67 · Malfunction", shortLabel: "S67", testId: "sotr-nav-shot67" },
+    { id: "shot68", label: "S68 · Volcano", shortLabel: "S68", testId: "sotr-nav-shot68" },
+    { id: "shot69", label: "S69 · Lava Surge", shortLabel: "S69", testId: "sotr-nav-shot69" },
+    { id: "shot70", label: "S70 · Rain Resolve", shortLabel: "S70", testId: "sotr-nav-shot70" },
+    { id: "shot71", label: "S71 · Lava Crust", shortLabel: "S71", testId: "sotr-nav-shot71" },
+    { id: "shot72", label: "S72 · Hedge Maze", shortLabel: "S72", testId: "sotr-nav-shot72" },
+    { id: "shot73", label: "S73 · Barba & Angler", shortLabel: "S73", testId: "sotr-nav-shot73" },
+    { id: "shot74", label: "S74 · Poison Dart", shortLabel: "S74", testId: "sotr-nav-shot74" },
+    { id: "shot75", label: "S75 · Blowgun Ally", shortLabel: "S75", testId: "sotr-nav-shot75" },
+    { id: "shot76", label: "S76 · Porcupine Mutt", shortLabel: "S76", testId: "sotr-nav-shot76" },
+    { id: "shot77", label: "S77 · 3 Gamemakers", shortLabel: "S77", testId: "sotr-nav-shot77" },
+    { id: "shot78", label: "S78 · Tear Gas", shortLabel: "S78", testId: "sotr-nav-shot78" },
+    { id: "shot79", label: "S79 · Blowtorch", shortLabel: "S79", testId: "sotr-nav-shot79" },
+    { id: "shot80", label: "S80 · Cliff Split", shortLabel: "S80", testId: "sotr-nav-shot80" },
+    { id: "shot81", label: "S81 · Waterbirds", shortLabel: "S81", testId: "sotr-nav-shot81" },
+    { id: "shot82", label: "S82 · Wellie & Silka", shortLabel: "S82", testId: "sotr-nav-shot82" },
+    { id: "shot55", label: "S55 · Bee-Balm", shortLabel: "S55", testId: "sotr-nav-shot55" },
+    { id: "shot56", label: "S56 · Hovercraft", shortLabel: "S56", testId: "sotr-nav-shot56" },
+    { id: "shot57", label: "S57 · Gas Pit", shortLabel: "S57", testId: "sotr-nav-shot57" },
+    { id: "shot58", label: "S58 · Inferno", shortLabel: "S58", testId: "sotr-nav-shot58" },
+    { id: "shot59", label: "S59 · Hatch Jam", shortLabel: "S59", testId: "sotr-nav-shot59" },
+    { id: "shot60", label: "S60 · Sunflowers", shortLabel: "S60", testId: "sotr-nav-shot60" },
+    { id: "shot61", label: "S61 · Hatch", shortLabel: "S61", testId: "sotr-nav-shot61" },
+    { id: "shot62", label: "S62 · Tank", shortLabel: "S62", testId: "sotr-nav-shot62" },
+    { id: "shot63", label: "S63 · Bats", shortLabel: "S63", testId: "sotr-nav-shot63" },
+    { id: "shot64", label: "S64 · Flood", shortLabel: "S64", testId: "sotr-nav-shot64" },
+    { id: "shot65", label: "S65 · Mutts", shortLabel: "S65", testId: "sotr-nav-shot65" },
+    { id: "shot66", label: "S66 · Swarm", shortLabel: "S66", testId: "sotr-nav-shot66" },
+    { id: "shot90", label: "S90 · Finale", shortLabel: "S90", testId: "sotr-nav-shot90" },
     {
       id: "library",
       label: `Library (${sotrPropRegistry.getAll().length})`,
@@ -139,6 +171,16 @@ export const SotrStudioHeader: React.FC<SotrStudioHeaderProps> = ({
               item.id === "shot48" ||
               item.id === "shot49" ||
               item.id === "shot50" ||
+              item.id === "shot55" ||
+              item.id === "shot56" ||
+              item.id === "shot57" ||
+              item.id === "shot58" ||
+              item.id === "shot59" ||
+              item.id === "shot60" ||
+              item.id.startsWith("shot6") ||
+              item.id.startsWith("shot7") ||
+              item.id.startsWith("shot8") ||
+              item.id === "shot90" ||
               item.id === "library";
             return (
               <button

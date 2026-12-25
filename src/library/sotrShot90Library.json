@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sotr_shot90_library",
+  "description": "Standalone reusable 2.5D assets for Shot 90 Finale — Victors' Village Kitchen, Katniss Volunteering TV Broadcast, and Older Haymitch.",
+  "items": [
+    {
+      "id": "sotr_older_haymitch",
+      "label": "Older Haymitch (Age 40)",
+      "category": "character",
+      "shots": ["shot90"],
+      "layer": "hero",
+      "reusedFrom": "YOUNG_HAYMITCH_HOME_RIG_DEF",
+      "modulePath": "src/characters/sotr/sotrShot90Cast.ts",
+      "defaultScale": 1.0,
+      "description": "Grizzled dark-haired Haymitch twenty-four years later with silver-streaked curls, weary grey eyes, stubble, and weathered charcoal wool vest.",
+      "tags": ["shot90", "haymitch", "older", "mentor", "victors-village"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_victors_kitchen_25d",
+      "label": "Victors' Village Kitchen 2.5D",
+      "category": "object",
+      "shots": ["shot90"],
+      "layer": "back",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot90Kitchen25DProps.tsx",
+      "defaultScale": 1.0,
+      "description": "True 5-plane perspective 2.5D kitchen shell with sloped rafters, shaded return walls, peeling damask wallpaper, wall cabinets, and evenodd beveled window.",
+      "tags": ["shot90", "kitchen", "architecture", "25d-room", "interior"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_victors_window_exterior",
+      "label": "Rainy Seam Window Vista 2.5D",
+      "category": "object",
+      "shots": ["shot90"],
+      "layer": "back",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot90Kitchen25DProps.tsx",
+      "defaultScale": 1.0,
+      "description": "Window exterior featuring three true 2.5D Victors' Village houses with pitched roofs, swaying Seam pines, diagonal pouring rain, and breaking sunrise glow.",
+      "tags": ["shot90", "window", "houses-25d", "rain", "sunrise"],
+      "previewBg": "rain"
+    },
+    {
+      "id": "sotr_liquor_pour_table",
+      "label": "Pouring Liquor Table 2.5D",
+      "category": "prop",
+      "shots": ["shot90"],
+      "layer": "foreground",
+      "reusedFrom": "SotrSharedProps (ChippedGlassProp, LiquorBottleProp, BrassFlintStrikerProp)",
+      "modulePath": "src/characters/sotr/props/Shot90TvAndTableProps.tsx",
+      "defaultScale": 1.0,
+      "description": "Beveled 2.5D oak table holding chipped tumbler with clear white liquor pour stream/ripples, empty bottles, oil lamp, and scarred brass flint striker.",
+      "tags": ["shot90", "table", "liquor", "flint-striker", "kitchen-prop"],
+      "previewBg": "kitchen"
+    },
+    {
+      "id": "sotr_vintage_tv_katniss",
+      "label": "Vintage CRT TV (Katniss Live)",
+      "category": "prop",
+      "shots": ["shot90"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot90TvAndTableProps.tsx",
+      "defaultScale": 1.0,
+      "description": "2.5D walnut CRT television on a shaded sideboard with rabbit-ear antennas, rotary dials, scanlines, and live District 12 reaping broadcast.",
+      "tags": ["shot90", "tv", "crt", "katniss", "broadcast"],
+      "previewBg": "rain"
+    },
+    {
+      "id": "sotr_katniss_reaping_tv",
+      "label": "Katniss (74th Reaping Dress)",
+      "category": "character",
+      "shots": ["shot90"],
+      "layer": "mid",
+      "reusedFrom": "CharacterRig katniss",
+      "modulePath": "src/characters/sotr/sotrShot90Cast.ts",
+      "defaultScale": 0.9,
+      "description": "Young braided Katniss Everdeen in pale blue reaping dress raising her arm in District 12's square to volunteer for Prim.",
+      "tags": ["shot90", "katniss", "reaping", "volunteer", "district12"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_reaping_square_npcs",
+      "label": "Reaping Square Crowd NPCs (4)",
+      "category": "npc",
+      "shots": ["shot90"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/sotrShot90Cast.ts",
+      "defaultScale": 0.85,
+      "description": "Four distinctly rigged District 12 citizens with unique hair, skin tones, outfits, and expressions framing Katniss inside the TV broadcast.",
+      "tags": ["shot90", "crowd", "npcs", "distinct-faces", "district12"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_shot90_finale_shader",
+      "label": "Dual TV & Sunrise GLSL FX",
+      "category": "fx",
+      "shots": ["shot90"],
+      "layer": "foreground",
+      "reusedFrom": null,
+      "modulePath": "src/shaders/sotrShot90Glsl.ts",
+      "defaultScale": 1.0,
+      "description": "Custom GLSL shader combining flickering CRT cyan broadcast cone, warm golden-rose breaking sunrise shafts, soft fbm mist, and fade-to-black.",
+      "tags": ["shot90", "shader", "glsl", "crt-glow", "sunrise"],
+      "previewBg": "rain"
+    }
+  ]
+}

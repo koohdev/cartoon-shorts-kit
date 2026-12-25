@@ -94,7 +94,7 @@ export const SotrPropLibraryView: React.FC<SotrPropLibraryViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-1">
-            {(["all", "shot1", "shot2", "shot3", "shot4", "shot5", "shot6", "shot7", "shot8", "shot9", "shot10", "shot11", "shot12", "shot16", "shot17", "shot18", "shot19", "shot20", "shot21", "shot22", "shot23", "shot24", "shot25", "shot26", "shot27", "shot28", "shot29", "shot30", "shot31", "shot32", "shot33", "shot34", "shot35", "shot36", "shot37", "shot38", "shot39", "shot40"] as const).map((s) => (
+            {(["all", "shot1", "shot2", "shot3", "shot4", "shot5", "shot6", "shot7", "shot8", "shot9", "shot10", "shot11", "shot12", "shot13", "shot14", "shot15", "shot16", "shot17", "shot18", "shot19", "shot20", "shot21", "shot22", "shot23", "shot24", "shot25", "shot26", "shot27", "shot28", "shot29", "shot30", "shot31", "shot32", "shot33", "shot34", "shot35", "shot36", "shot37", "shot38", "shot39", "shot40", "shot55", "shot56", "shot57", "shot58", "shot59", "shot60", "shot61", "shot62", "shot63", "shot64", "shot65", "shot66", "shot67", "shot68", "shot69", "shot70", "shot71", "shot72", "shot73", "shot74", "shot75", "shot76", "shot77", "shot78", "shot79", "shot80", "shot81", "shot82", "shot90"] as const).map((s) => (
               <button
                 key={s}
                 type="button"

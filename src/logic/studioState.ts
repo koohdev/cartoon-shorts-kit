@@ -805,6 +805,7 @@ export function sanitizeStudioState(
 
 const SOTR_VIEW_ALIASES = new Set([
   "square", "archive", "broadcast", "hearth", "abernathy", "sid", "mine", "minefire", "shaft4",
+  "alley", "trade", "jugs",
   "covey", "porch", "lenore", "gumdrops", "street", "drusilla", "stage", "louella", "maysilee",
   "wyatt", "woodbine", "chase", "sniper", "impact", "scramble", "shield", "pinned",
   "montage", "kitchen", "library", "haymitch", "suba", "sotr",

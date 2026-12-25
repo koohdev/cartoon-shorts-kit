@@ -3,6 +3,9 @@ import sotrShot9LibraryData from "./sotrShot9Library.json";
 import sotrShot10LibraryData from "./sotrShot10Library.json";
 import sotrShot11LibraryData from "./sotrShot11Library.json";
 import sotrShot12LibraryData from "./sotrShot12Library.json";
+import sotrShot13LibraryData from "./sotrShot13Library.json";
+import sotrShot14LibraryData from "./sotrShot14Library.json";
+import sotrShot15LibraryData from "./sotrShot15Library.json";
 import sotrShot16LibraryData from "./sotrShot16Library.json";
 import sotrShot17LibraryData from "./sotrShot17Library.json";
 import sotrShot18LibraryData from "./sotrShot18Library.json";
@@ -22,8 +25,12 @@ import sotrShot31LibraryData from "./sotrShot31Library.json";
 import sotrShot32LibraryData from "./sotrShot32Library.json";
 import sotrShot33To40LibraryData from "./sotrShot33To40Library.json";
 import sotrShot41To50LibraryData from "./sotrShot41To50Library.json";
+import sotrShot55To60LibraryData from "./sotrShot55To60Library.json";
+import sotrShot61To66LibraryData from "./sotrShot61To66Library.json";
+import sotrShot67To82LibraryData from "./sotrShot67To82Library.json";
+import sotrShot90LibraryData from "./sotrShot90Library.json";
 
-export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9" | "shot10" | "shot11" | "shot12" | "shot16" | "shot17" | "shot18" | "shot19" | "shot20" | "shot21" | "shot22" | "shot23" | "shot24" | "shot25" | "shot26" | "shot27" | "shot28" | "shot29" | "shot30" | "shot31" | "shot32" | "shot33" | "shot34" | "shot35" | "shot36" | "shot37" | "shot38" | "shot39" | "shot40" | "shot41" | "shot42" | "shot43" | "shot44" | "shot45" | "shot46" | "shot47" | "shot48" | "shot49" | "shot50";
+export type SotrShotTag = "shot0" | "shot1" | "shot2" | "shot3" | "shot4" | "shot5" | "shot6" | "shot7" | "shot8" | "shot9" | "shot10" | "shot11" | "shot12" | "shot13" | "shot14" | "shot15" | "shot16" | "shot17" | "shot18" | "shot19" | "shot20" | "shot21" | "shot22" | "shot23" | "shot24" | "shot25" | "shot26" | "shot27" | "shot28" | "shot29" | "shot30" | "shot31" | "shot32" | "shot33" | "shot34" | "shot35" | "shot36" | "shot37" | "shot38" | "shot39" | "shot40" | "shot41" | "shot42" | "shot43" | "shot44" | "shot45" | "shot46" | "shot47" | "shot48" | "shot49" | "shot50" | "shot55" | "shot56" | "shot57" | "shot58" | "shot59" | "shot60" | "shot61" | "shot62" | "shot63" | "shot64" | "shot65" | "shot66" | "shot67" | "shot68" | "shot69" | "shot70" | "shot71" | "shot72" | "shot73" | "shot74" | "shot75" | "shot76" | "shot77" | "shot78" | "shot79" | "shot80" | "shot81" | "shot82" | "shot90";
 export type SotrItemCategory =
   | "character"
   | "creature"
@@ -73,6 +80,9 @@ export class SotrPropRegistry {
         ...((sotrShot10LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot11LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot12LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot13LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot14LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot15LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot16LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot17LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot18LibraryData as { items: SotrLibraryItem[] }).items),
@@ -92,6 +102,10 @@ export class SotrPropRegistry {
         ...((sotrShot32LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot33To40LibraryData as { items: SotrLibraryItem[] }).items),
         ...((sotrShot41To50LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot55To60LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot61To66LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot67To82LibraryData as { items: SotrLibraryItem[] }).items),
+        ...((sotrShot90LibraryData as { items: SotrLibraryItem[] }).items),
       ],
     }
   ) {
@@ -166,6 +180,9 @@ export class SotrPropRegistry {
       shot10: this.getByShot("shot10").length,
       shot11: this.getByShot("shot11").length,
       shot12: this.getByShot("shot12").length,
+      shot13: this.getByShot("shot13").length,
+      shot14: this.getByShot("shot14").length,
+      shot15: this.getByShot("shot15").length,
       shot16: this.getByShot("shot16").length,
       shot17: this.getByShot("shot17").length,
       shot18: this.getByShot("shot18").length,
@@ -201,6 +218,35 @@ export class SotrPropRegistry {
       shot48: this.getByShot("shot48").length,
       shot49: this.getByShot("shot49").length,
       shot50: this.getByShot("shot50").length,
+      shot55: this.getByShot("shot55").length,
+      shot56: this.getByShot("shot56").length,
+      shot57: this.getByShot("shot57").length,
+      shot58: this.getByShot("shot58").length,
+      shot59: this.getByShot("shot59").length,
+      shot60: this.getByShot("shot60").length,
+      shot61: this.getByShot("shot61").length,
+      shot62: this.getByShot("shot62").length,
+      shot63: this.getByShot("shot63").length,
+      shot64: this.getByShot("shot64").length,
+      shot65: this.getByShot("shot65").length,
+      shot66: this.getByShot("shot66").length,
+      shot67: this.getByShot("shot67").length,
+      shot68: this.getByShot("shot68").length,
+      shot69: this.getByShot("shot69").length,
+      shot70: this.getByShot("shot70").length,
+      shot71: this.getByShot("shot71").length,
+      shot72: this.getByShot("shot72").length,
+      shot73: this.getByShot("shot73").length,
+      shot74: this.getByShot("shot74").length,
+      shot75: this.getByShot("shot75").length,
+      shot76: this.getByShot("shot76").length,
+      shot77: this.getByShot("shot77").length,
+      shot78: this.getByShot("shot78").length,
+      shot79: this.getByShot("shot79").length,
+      shot80: this.getByShot("shot80").length,
+      shot81: this.getByShot("shot81").length,
+      shot82: this.getByShot("shot82").length,
+      shot90: this.getByShot("shot90").length,
     };
   }
 }

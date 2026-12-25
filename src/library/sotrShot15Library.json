@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sotr-shot15-meadow-library",
+  "description": "Standalone reusable assets for Shot 15: Golden-Hour Wildflower Meadow with Haymitch & Lenore Dove (01:10 - 01:15).",
+  "items": [
+    {
+      "id": "sotr_lenore_dove_meadow",
+      "label": "Lenore Dove (Meadow Spin)",
+      "category": "character",
+      "shots": ["shot15"],
+      "layer": "hero",
+      "reusedFrom": "src/characters/sotr/sotrShot16Cast.ts (LENORE_DOVE_RIG_DEF)",
+      "modulePath": "src/characters/sotr/Shot15CoupleAndGeese.tsx",
+      "defaultScale": 1.24,
+      "description": "Canon Lenore Dove Baird rig dressed in her emerald-indigo Covey patchwork skirt and trailing sunlit dark hair lock for the golden-hour meadow spin.",
+      "tags": ["lenore-dove", "covey", "character", "meadow", "shot15", "golden-hour"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_gnarled_willow_tree",
+      "label": "Gnarled Weeping Willow Tree",
+      "category": "object",
+      "shots": ["shot15"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot15WillowAndHouse.tsx",
+      "defaultScale": 1.05,
+      "description": "2.5D deeply furrowed weeping willow tree with splayed knotted roots gripping clover tufts, dappled canopy shade, and swaying sunlit cascading fronds.",
+      "tags": ["willow", "tree", "foliage", "meadow", "roots", "shot15"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_meadow_white_geese",
+      "label": "White Honking Meadow Goose",
+      "category": "creature",
+      "shots": ["shot15"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/Shot15CoupleAndGeese.tsx",
+      "defaultScale": 0.92,
+      "description": "Animated 2.5D white District 12 goose with orange webbed feet, waddling stride, flapping sunlit far/near wings, bobbing neck, opening bill, and honk ripple arcs.",
+      "tags": ["goose", "geese", "creature", "honk", "meadow", "shot15"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_covey_patchwork_skirt",
+      "label": "Covey Patchwork Skirt Overlay",
+      "category": "prop",
+      "shots": ["shot15"],
+      "layer": "hero",
+      "reusedFrom": "src/characters/sotr/Shot16BandAndNeighbors.tsx (PatchworkSkirtOverlay coordinates)",
+      "modulePath": "src/characters/sotr/Shot15CoupleAndGeese.tsx",
+      "defaultScale": 1.24,
+      "description": "Book-canon multi-panel emerald, teal, gold, crimson, and plum Covey patchwork skirt overlay synced to hip pivot (y=-24) with dynamic spin flare.",
+      "tags": ["skirt", "covey", "patchwork", "costume", "spin", "shot15"],
+      "previewBg": "earth"
+    },
+    {
+      "id": "sotr_meadow_wildflowers_grass",
+      "label": "Meadow Wildflowers & Grass",
+      "category": "object",
+      "shots": ["shot15"],
+      "layer": "foreground",
+      "reusedFrom": "src/characters/sotr/props/Shot16PorchProps.tsx (DandelionWildflowerCluster)",
+      "modulePath": "src/characters/sotr/Shot15ForegroundMeadow.tsx",
+      "defaultScale": 1.12,
+      "description": "Knee-high swaying meadow grass cluster accented with white daisies and bright yellow dandelions catching warm golden-hour rim light.",
+      "tags": ["wildflowers", "daisy", "dandelion", "grass", "foreground", "shot15"],
+      "previewBg": "forest"
+    },
+    {
+      "id": "sotr_meadow_hill_house_25d",
+      "label": "District 12 Hill House (2.5D)",
+      "category": "object",
+      "shots": ["shot15"],
+      "layer": "back",
+      "reusedFrom": "src/characters/sotr/props/Shot11WindowExterior.tsx (SeamHouse25D pattern)",
+      "modulePath": "src/characters/sotr/props/Shot15WillowAndHouse.tsx",
+      "defaultScale": 0.9,
+      "description": "True 2.5D District 12 hillside clapboard cottage with lit front wall, shaded receding side return, overhanging pitched shingle gable roof, 3D brick chimney, hearth smoke, and porch awning.",
+      "tags": ["house", "cottage", "2.5d", "architecture", "district12", "shot15"],
+      "previewBg": "sky"
+    },
+    {
+      "id": "sotr_golden_pollen_rays_fx",
+      "label": "Golden God Rays & Pollen FX",
+      "category": "fx",
+      "shots": ["shot15"],
+      "layer": "foreground",
+      "reusedFrom": null,
+      "modulePath": "src/shaders/sotrShot15Glsl.ts",
+      "defaultScale": 1.0,
+      "description": "Custom GLSL golden-hour sunlight bloom, diagonal willow god rays, drifting valley mist, and ray-masked floating pollen motes (zero sky confetti dots).",
+      "tags": ["glsl", "shader", "sunbeams", "golden-hour", "pollen", "shot15"],
+      "previewBg": "sky"
+    }
+  ]
+}

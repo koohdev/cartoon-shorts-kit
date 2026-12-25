@@ -12,6 +12,9 @@ export type ReelShotId =
   | "shot10"
   | "shot11"
   | "shot12"
+  | "shot13"
+  | "shot14"
+  | "shot15"
   | "shot16"
   | "shot17"
   | "shot18"
@@ -46,7 +49,13 @@ export type ReelShotId =
   | "shot47"
   | "shot48"
   | "shot49"
-  | "shot50";
+  | "shot50"
+  | "shot55"
+  | "shot56"
+  | "shot57"
+  | "shot58"
+  | "shot59"
+  | "shot60" | "shot61" | "shot62" | "shot63" | "shot64" | "shot65" | "shot66" | "shot67" | "shot68" | "shot69" | "shot70" | "shot71" | "shot72" | "shot73" | "shot74" | "shot75" | "shot76" | "shot77" | "shot78" | "shot79" | "shot80" | "shot81" | "shot82" | "shot90";
 
 export const SHOT_SEQUENCE: readonly ReelShotId[] = [
   "shot0",
@@ -62,6 +71,9 @@ export const SHOT_SEQUENCE: readonly ReelShotId[] = [
   "shot10",
   "shot11",
   "shot12",
+  "shot13",
+  "shot14",
+  "shot15",
   "shot16",
   "shot17",
   "shot18",
@@ -97,6 +109,12 @@ export const SHOT_SEQUENCE: readonly ReelShotId[] = [
   "shot48",
   "shot49",
   "shot50",
+  "shot55",
+  "shot56",
+  "shot57",
+  "shot58",
+  "shot59",
+  "shot60", "shot61", "shot62", "shot63", "shot64", "shot65", "shot66", "shot67", "shot68", "shot69", "shot70", "shot71", "shot72", "shot73", "shot74", "shot75", "shot76", "shot77", "shot78", "shot79", "shot80", "shot81", "shot82", "shot90",
 ];
 
 export const REEL_SHOT_DURATION_MS = 5000;
@@ -118,6 +136,9 @@ export const REEL_SHOT_DURATIONS_MS: Record<ReelShotId, number> = {
   shot10: 5000,
   shot11: 5000,
   shot12: 5000,
+  shot13: 5000,
+  shot14: 5000,
+  shot15: 5000,
   shot16: 5000,
   shot17: 5000,
   shot18: 5000,
@@ -153,6 +174,18 @@ export const REEL_SHOT_DURATIONS_MS: Record<ReelShotId, number> = {
   shot48: 8000,
   shot49: 4000,
   shot50: 4000,
+  shot55: 8000,
+  shot56: 8000,
+  shot57: 8000,
+  shot58: 8000,
+  shot59: 8000,
+  shot60: 8000,
+  shot61: 8000, shot62: 8000, shot63: 8000, shot64: 8000, shot65: 8000, shot66: 8000,
+  shot67: 8000, shot68: 8000, shot69: 8000, shot70: 5000,
+  shot71: 4000, shot72: 8000, shot73: 8000, shot74: 5000,
+  shot75: 8000, shot76: 8000, shot77: 8000, shot78: 8000,
+  shot79: 8000, shot80: 9000, shot81: 8000, shot82: 8000,
+  shot90: 7000,
 };
 
 export interface ReelStatus {

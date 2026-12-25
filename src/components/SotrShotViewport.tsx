@@ -51,6 +51,9 @@ import {
   HaymitchShot12Stage,
   type HaymitchShot12StageHandle,
 } from "../characters/sotr/HaymitchShot12Stage";
+import { HaymitchShot14Stage } from "../characters/sotr/HaymitchShot14Stage";
+import { HaymitchShot13Stage } from "../characters/sotr/HaymitchShot13Stage";
+import { HaymitchShot15Stage } from "../characters/sotr/HaymitchShot15Stage";
 import {
   HaymitchShot16Stage,
   type HaymitchShot16StageHandle,
@@ -93,10 +96,19 @@ import { SotrShotViewport21To26 } from "./SotrShotViewport21To26";
 import { SotrShotViewport27To32 } from "./SotrShotViewport27To32";
 import { SotrShotViewport33To40 } from "./SotrShotViewport33To40";
 import { SotrShotViewport41To50 } from "./SotrShotViewport41To50";
+import { SotrShotViewport55To60 } from "./SotrShotViewport55To60";
+import { SotrShotViewport61To66 } from "./SotrShotViewport61To66";
+import { SotrShotViewport67To82 } from "./SotrShotViewport67To82";
+import { type SotrShot14Bundle } from "./useSotrShot14State";
+import { type SotrShot13Bundle } from "./useSotrShot13State";
+import { type SotrShot15Bundle } from "./useSotrShot15State";
 import { type SotrShot21To26Bundle } from "./useSotrShot21To26States";
 import { type SotrShot27To32Bundle } from "./useSotrShot27To32States";
 import { type SotrShot33To40Bundle } from "./useSotrShot33To40States";
 import { type SotrShot41To50Bundle } from "./useSotrShot41To50States";
+import { type SotrShot55To60Bundle } from "./useSotrShot55To60States";
+import { type SotrShot61To66Bundle } from "./useSotrShot61To66States";
+import { type SotrShot67To82Bundle } from "./useSotrShot67To82States";
 
 interface SotrShotViewportProps {
   activeShot: SotrShotTag;
@@ -141,62 +153,19 @@ interface SotrShotViewportProps {
   shot0Playing: boolean;
   shot0Tick: number;
   shot0ResetKey: number;
+  s14: SotrShot14Bundle;
+  s13: SotrShot13Bundle;
+  s15: SotrShot15Bundle;
   s21To26: SotrShot21To26Bundle;
   s27To32: SotrShot27To32Bundle;
   s33To40: SotrShot33To40Bundle;
-  s41To50: SotrShot41To50Bundle;
+  s41To50: SotrShot41To50Bundle; s55To60: SotrShot55To60Bundle; s61To66: SotrShot61To66Bundle; s67To82: SotrShot67To82Bundle;
 }
-
-/**
- * Renders the active 16:9 2.5D theatrical stage (Shots 0–9) inside 50th Studio.
- */
 export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
-  activeShot,
-  shot0Ref,
-  shot1Ref,
-  shot2Ref,
-  shot3Ref,
-  shot4Ref,
-  shot5Ref,
-  shot6Ref,
-  shot7Ref,
-  shot8Ref,
-  shot9Ref,
-  shot10Ref,
-  shot11Ref,
-  shot12Ref,
-  shot16Ref,
-  shot17Ref,
-  shot18Ref,
-  shot19Ref,
-  shot20Ref,
-  haymitch,
-  shot2,
-  shot3,
-  shot4,
-  shot5,
-  shot6,
-  shot7,
-  shot8,
-  shot9,
-  shot10,
-  shot11,
-  shot12,
-  shot16,
-  shot17,
-  shot18,
-  shot19,
-  shot20,
-  silhouetteMode,
-  grainEnabled,
-  grainIntensity,
-  shot0Playing,
-  shot0Tick,
-  shot0ResetKey,
-  s21To26,
-  s27To32,
-  s33To40,
-  s41To50,
+  activeShot, shot0Ref, shot1Ref, shot2Ref, shot3Ref, shot4Ref, shot5Ref, shot6Ref, shot7Ref, shot8Ref, shot9Ref, shot10Ref, shot11Ref, shot12Ref, shot16Ref, shot17Ref, shot18Ref, shot19Ref, shot20Ref,
+  haymitch, shot2, shot3, shot4, shot5, shot6, shot7, shot8, shot9, shot10, shot11, shot12, shot16, shot17, shot18, shot19, shot20,
+  silhouetteMode, grainEnabled, grainIntensity, shot0Playing, shot0Tick, shot0ResetKey,
+  s14, s13, s15, s21To26, s27To32, s33To40, s41To50, s55To60, s61To66, s67To82,
 }) => (
   <div className="stage-viewport-wrap relative flex h-full w-full items-center justify-center">
     <div className="stage-viewport-frame relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0B0C18] shadow-[0_24px_80px_rgba(0,0,0,0.68)]">
@@ -472,6 +441,63 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
         />
       )}
 
+      {activeShot === "shot14" && (
+        <HaymitchShot14Stage
+          ref={s14.shot14Ref}
+          phaseMode={s14.shot14.phaseMode}
+          playbackTick={s14.shot14.playbackTick}
+          smokeDensity={s14.shot14.smokeDensity}
+          lanternWarmth={s14.shot14.lanternWarmth}
+          showCaptions={s14.shot14.showCaptions}
+          showHeroes={s14.shot14.showHeroes}
+          showPassersby={s14.shot14.showPassersby}
+          showStalls={s14.shot14.showStalls}
+          showClotheslines={s14.shot14.showClotheslines}
+          showAlleyFx={s14.shot14.showAlleyFx}
+          animate={s14.shot14.playing}
+          silhouetteMode={silhouetteMode}
+          grainEnabled={grainEnabled}
+          grainIntensity={grainIntensity}
+          idPrefix="haymitch-shot14"
+          className="h-full w-full"
+        />
+      )}
+
+      {activeShot === "shot13" && (
+        <HaymitchShot13Stage
+          ref={s13.shot13Ref}
+          phaseMode={s13.shot13.phaseMode}
+          playbackTick={s13.shot13.playbackTick}
+          steamDensity={s13.shot13.steamDensity}
+          lanternWarmth={s13.shot13.lanternWarmth}
+          showCaptions={s13.shot13.showCaptions}
+          showCastAndSatchel={s13.shot13.showCastAndSatchel}
+          showStillAndBarrels={s13.shot13.showStillAndBarrels}
+          showAlleyAndMiners={s13.shot13.showAlleyAndMiners}
+          showForegroundWeeds={s13.shot13.showForegroundWeeds}
+          showStillShaderFx={s13.shot13.showStillShaderFx}
+          animate={s13.shot13.playing}
+          silhouetteMode={silhouetteMode}
+          grainEnabled={grainEnabled}
+          grainIntensity={grainIntensity}
+          idPrefix="haymitch-shot13"
+          className="h-full w-full"
+        />
+      )}
+
+      {activeShot === "shot15" && (
+        <HaymitchShot15Stage
+          ref={s15.shot15Ref}
+          {...s15.shot15}
+          animate={s15.shot15.playing}
+          silhouetteMode={silhouetteMode}
+          grainEnabled={grainEnabled}
+          grainIntensity={grainIntensity}
+          idPrefix="haymitch-shot15"
+          className="h-full w-full"
+        />
+      )}
+
       {activeShot === "shot16" && (
         <HaymitchShot16Stage
           ref={shot16Ref}
@@ -578,37 +604,13 @@ export const SotrShotViewport: React.FC<SotrShotViewportProps> = ({
         />
       )}
 
-      <SotrShotViewport21To26
-        activeShot={activeShot}
-        bundle={s21To26}
-        silhouetteMode={silhouetteMode}
-        grainEnabled={grainEnabled}
-        grainIntensity={grainIntensity}
-      />
-
-      <SotrShotViewport27To32
-        activeShot={activeShot}
-        bundle={s27To32}
-        silhouetteMode={silhouetteMode}
-        grainEnabled={grainEnabled}
-        grainIntensity={grainIntensity}
-      />
-
-      <SotrShotViewport33To40
-        activeShot={activeShot}
-        bundle={s33To40}
-        silhouetteMode={silhouetteMode}
-        grainEnabled={grainEnabled}
-        grainIntensity={grainIntensity}
-      />
-
-      <SotrShotViewport41To50
-        activeShot={activeShot}
-        bundle={s41To50}
-        silhouetteMode={silhouetteMode}
-        grainEnabled={grainEnabled}
-        grainIntensity={grainIntensity}
-      />
+      <SotrShotViewport21To26 activeShot={activeShot} bundle={s21To26} silhouetteMode={silhouetteMode} grainEnabled={grainEnabled} grainIntensity={grainIntensity} />
+      <SotrShotViewport27To32 activeShot={activeShot} bundle={s27To32} silhouetteMode={silhouetteMode} grainEnabled={grainEnabled} grainIntensity={grainIntensity} />
+      <SotrShotViewport33To40 activeShot={activeShot} bundle={s33To40} silhouetteMode={silhouetteMode} grainEnabled={grainEnabled} grainIntensity={grainIntensity} />
+      <SotrShotViewport41To50 activeShot={activeShot} bundle={s41To50} silhouetteMode={silhouetteMode} grainEnabled={grainEnabled} grainIntensity={grainIntensity} />
+      <SotrShotViewport55To60 activeShot={activeShot} bundle={s55To60} silhouetteMode={silhouetteMode} grainEnabled={grainEnabled} grainIntensity={grainIntensity} />
+      <SotrShotViewport61To66 activeShot={activeShot} bundle={s61To66} silhouetteMode={silhouetteMode} grainEnabled={grainEnabled} grainIntensity={grainIntensity} />
+      <SotrShotViewport67To82 activeShot={activeShot} bundle={s67To82} silhouetteMode={silhouetteMode} grainEnabled={grainEnabled} grainIntensity={grainIntensity} />
     </div>
   </div>
 );

@@ -29,6 +29,9 @@ import { SotrShot9Dock } from "./SotrShot9Dock";
 import { SotrShot10Dock } from "./SotrShot10Dock";
 import { SotrShot11Dock } from "./SotrShot11Dock";
 import { SotrShot12Dock } from "./SotrShot12Dock";
+import { SotrShot13Dock } from "./SotrShot13Dock";
+import { SotrShot14Dock } from "./SotrShot14Dock";
+import { SotrShot15Dock } from "./SotrShot15Dock";
 import { SotrShot16Dock } from "./SotrShot16Dock";
 import { SotrShot17Dock } from "./SotrShot17Dock";
 import { SotrShot18Dock } from "./SotrShot18Dock";
@@ -38,10 +41,19 @@ import { SotrShotDockSwitch21To26 } from "./SotrShotDockSwitch21To26";
 import { SotrShotDockSwitch27To32 } from "./SotrShotDockSwitch27To32";
 import { SotrShotDockSwitch33To40 } from "./SotrShotDockSwitch33To40";
 import { SotrShotDockSwitch41To50 } from "./SotrShotDockSwitch41To50";
+import { SotrShotDockSwitch55To60 } from "./SotrShotDockSwitch55To60";
+import { SotrShotDockSwitch61To66 } from "./SotrShotDockSwitch61To66";
+import { SotrShotDockSwitch67To82 } from "./SotrShotDockSwitch67To82";
+import { type SotrShot14Bundle } from "./useSotrShot14State";
+import { type SotrShot13Bundle } from "./useSotrShot13State";
+import { type SotrShot15Bundle } from "./useSotrShot15State";
 import { type SotrShot21To26Bundle } from "./useSotrShot21To26States";
 import { type SotrShot27To32Bundle } from "./useSotrShot27To32States";
 import { type SotrShot33To40Bundle } from "./useSotrShot33To40States";
 import { type SotrShot41To50Bundle } from "./useSotrShot41To50States";
+import { type SotrShot55To60Bundle } from "./useSotrShot55To60States";
+import { type SotrShot61To66Bundle } from "./useSotrShot61To66States";
+import { type SotrShot67To82Bundle } from "./useSotrShot67To82States";
 
 interface SotrShotDockSwitchProps {
   activeShot: SotrShotTag;
@@ -80,10 +92,16 @@ interface SotrShotDockSwitchProps {
   setShot18: React.Dispatch<React.SetStateAction<Shot18Settings>>;
   setShot19: React.Dispatch<React.SetStateAction<Shot19Settings>>;
   setShot20: React.Dispatch<React.SetStateAction<Shot20Settings>>;
+  s14: SotrShot14Bundle;
+  s13: SotrShot13Bundle;
+  s15: SotrShot15Bundle;
   s21To26: SotrShot21To26Bundle;
   s27To32: SotrShot27To32Bundle;
   s33To40: SotrShot33To40Bundle;
   s41To50: SotrShot41To50Bundle;
+  s55To60: SotrShot55To60Bundle;
+  s61To66: SotrShot61To66Bundle;
+  s67To82: SotrShot67To82Bundle;
 }
 
 /**
@@ -127,10 +145,16 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
   setShot18,
   setShot19,
   setShot20,
+  s14,
+  s13,
+  s15,
   s21To26,
   s27To32,
   s33To40,
   s41To50,
+  s55To60,
+  s61To66,
+  s67To82,
 }) => {
   switch (activeShot) {
     case "shot1":
@@ -163,6 +187,12 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
       return <SotrShot11Dock tab={activeTab} settings={shot11} onUpdate={(p) => setShot11((prev) => ({ ...prev, ...p }))} />;
     case "shot12":
       return <SotrShot12Dock tab={activeTab} settings={shot12} onUpdate={(p) => setShot12((prev) => ({ ...prev, ...p }))} />;
+    case "shot13":
+      return <SotrShot13Dock tab={activeTab} settings={s13.shot13} onUpdate={(p) => s13.setShot13((prev) => ({ ...prev, ...p }))} />;
+    case "shot14":
+      return <SotrShot14Dock tab={activeTab} settings={s14.shot14} onUpdate={(p) => s14.setShot14((prev) => ({ ...prev, ...p }))} />;
+    case "shot15":
+      return <SotrShot15Dock tab={activeTab} settings={s15.shot15} onUpdate={(p) => s15.setShot15((prev) => ({ ...prev, ...p }))} />;
     case "shot16":
       return <SotrShot16Dock tab={activeTab} settings={shot16} onUpdate={(p) => setShot16((prev) => ({ ...prev, ...p }))} />;
     case "shot17":
@@ -180,6 +210,9 @@ export const SotrShotDockSwitch: React.FC<SotrShotDockSwitchProps> = ({
           <SotrShotDockSwitch27To32 activeShot={activeShot} bundle={s27To32} />
           <SotrShotDockSwitch33To40 activeShot={activeShot} bundle={s33To40} />
           <SotrShotDockSwitch41To50 activeShot={activeShot} bundle={s41To50} />
+          <SotrShotDockSwitch55To60 activeShot={activeShot} bundle={s55To60} />
+          <SotrShotDockSwitch61To66 activeShot={activeShot} bundle={s61To66} />
+          <SotrShotDockSwitch67To82 activeShot={activeShot} bundle={s67To82} />
         </>
       );
   }

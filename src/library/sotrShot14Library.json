@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "id": "sotr_alley_liquor_jugs",
+      "label": "White Liquor Jugs Pair",
+      "category": "prop",
+      "shots": ["shot14"],
+      "layer": "foreground",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot14AlleyProps.tsx",
+      "defaultScale": 1.0,
+      "description": "Pair of clinking District 12 glass white-liquor jugs with burlap labels, stoneware finger loops, cork stopper, and arcing splash droplets.",
+      "tags": ["liquor", "jugs", "trade", "glass", "seam", "shot14"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_district12_coins",
+      "label": "Sliding District Coins",
+      "category": "prop",
+      "shots": ["shot14"],
+      "layer": "foreground",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot14AlleyProps.tsx",
+      "defaultScale": 1.0,
+      "description": "Cluster of extruded tarnished brass District 12 trade coins with sliding glint lines during the back-alley liquor handoff.",
+      "tags": ["coins", "brass", "trade", "currency", "seam", "shot14"],
+      "previewBg": "earth"
+    },
+    {
+      "id": "sotr_grizzled_alley_miner",
+      "label": "Grizzled Alley Miner",
+      "category": "character",
+      "shots": ["shot14"],
+      "layer": "hero",
+      "reusedFrom": "CharacterRig",
+      "modulePath": "src/characters/sotr/sotrShot14Cast.ts",
+      "defaultScale": 1.5,
+      "description": "Heavy-coated District 12 coal miner smiling broadly on our universal 2.5D CharacterRig, tucking white liquor jugs inside his wool overcoat.",
+      "tags": ["miner", "coal", "character", "rig", "seam", "shot14"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_alley_market_stall",
+      "label": "2.5D Alley Market Stall",
+      "category": "object",
+      "shots": ["shot14"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot14AlleyProps.tsx",
+      "defaultScale": 0.92,
+      "description": "Extruded 2.5D weathered timber market stall with shaded side wall, beveled counter top, slatted striped awning soffit, burlap sack, and produce baskets.",
+      "tags": ["stall", "market", "alley", "2.5d", "wood", "shot14"],
+      "previewBg": "district"
+    },
+    {
+      "id": "sotr_seam_vegetable_basket",
+      "label": "Seam Vegetable Basket",
+      "category": "prop",
+      "shots": ["shot14"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot14AlleyProps.tsx",
+      "defaultScale": 0.85,
+      "description": "Woven wicker basket overflowing with leafy greens, carrots, and turnips carried by bustling District 12 passersby and stacked on alley stalls.",
+      "tags": ["basket", "vegetables", "wicker", "market", "seam", "shot14"],
+      "previewBg": "earth"
+    },
+    {
+      "id": "sotr_alley_clothesline_lantern",
+      "label": "Alley Lantern & Clothesline",
+      "category": "object",
+      "shots": ["shot14"],
+      "layer": "mid",
+      "reusedFrom": null,
+      "modulePath": "src/characters/sotr/props/Shot14AlleyProps.tsx",
+      "defaultScale": 1.0,
+      "description": "Wrought-iron wall-bracket alley lantern with warm amber glass cage paired with swaying clothesline garments pinned across the Seam corridor.",
+      "tags": ["lantern", "clothesline", "iron", "light", "alley", "shot14"],
+      "previewBg": "rain"
+    },
+    {
+      "id": "sotr_alley_smoke_clink_fx",
+      "label": "Alley Smoke & Clink FX",
+      "category": "fx",
+      "shots": ["shot14"],
+      "layer": "foreground",
+      "reusedFrom": null,
+      "modulePath": "src/shaders/sotrShot14Glsl.ts",
+      "defaultScale": 1.0,
+      "description": "Custom GLSL coal-smoke haze, three warm lantern light-cone blooms, strictly cone-gated dust motes, and glass-clink specular glint flare.",
+      "tags": ["glsl", "smoke", "lantern", "clink", "shader", "shot14"],
+      "previewBg": "district"
+    }
+  ]
+}

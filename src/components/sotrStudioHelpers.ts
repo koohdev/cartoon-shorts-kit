@@ -1,3 +1,5 @@
+import { resolveShot67To82ViewAlias } from "../logic/studioStateShot67To82";
+
 export type SotrViewId =
   | "shot0"
   | "shot1"
@@ -12,6 +14,9 @@ export type SotrViewId =
   | "shot10"
   | "shot11"
   | "shot12"
+  | "shot13"
+  | "shot14"
+  | "shot15"
   | "shot16"
   | "shot17"
   | "shot18"
@@ -47,6 +52,15 @@ export type SotrViewId =
   | "shot48"
   | "shot49"
   | "shot50"
+  | "shot55"
+  | "shot56"
+  | "shot57"
+  | "shot58"
+  | "shot59"
+  | "shot60"
+  | "shot61" | "shot62" | "shot63" | "shot64" | "shot65" | "shot66"
+  | "shot67" | "shot68" | "shot69" | "shot70" | "shot71" | "shot72" | "shot73" | "shot74"
+  | "shot75" | "shot76" | "shot77" | "shot78" | "shot79" | "shot80" | "shot81" | "shot82" | "shot90"
   | "library";
 
 export function resolveInitialSotrShot(): SotrViewId {
@@ -65,6 +79,9 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (v === "shot10" || v === "bedroom" || v === "birthday") return "shot10";
     if (v === "shot11" || v === "hearth" || v === "abernathy" || v === "sid") return "shot11";
     if (v === "shot12" || v === "mine" || v === "minefire" || v === "shaft4") return "shot12";
+    if (v === "shot13" || v === "still" || v === "hattie" || v === "liquor") return "shot13";
+    if (v === "shot14" || v === "alley" || v === "trade" || v === "jugs") return "shot14";
+    if (v === "shot15" || v === "willow" || v === "geese") return "shot15";
     if (v === "shot16" || v === "covey" || v === "porch" || v === "lenore") return "shot16";
     if (v === "shot17" || v === "gumdrops" || v === "street") return "shot17";
     if (v === "shot18" || v === "drusilla" || v === "stage") return "shot18";
@@ -100,6 +117,20 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (v === "shot48" || v === "fallen" || v === "eighteen") return "shot48";
     if (v === "shot49" || v === "woods" || v === "escape") return "shot49";
     if (v === "shot50" || v === "creek" || v === "rabbit") return "shot50";
+    if (v === "shot55" || v === "beebalm" || v === "bee-balm") return "shot55";
+    if (v === "shot56" || v === "hovercraft" || v === "butterfly") return "shot56";
+    if (v === "shot57" || v === "gaspit" || v === "shock") return "shot57";
+    if (v === "shot58" || v === "inferno" || v === "flintpit") return "shot58";
+    if (v === "shot59" || v === "hatch" || v === "branch") return "shot59";
+    if (v === "shot60" || v === "sunflower" || v === "fuse") return "shot60";
+    if (v === "shot61" || v === "sub-a") return "shot61";
+    if (v === "shot62" || v === "vault" || v === "tank") return "shot62";
+    if (v === "shot63" || v === "shaft" || v === "bats") return "shot63";
+    if (v === "shot64" || v === "flood" || v === "blast") return "shot64";
+    if (v === "shot65" || v === "outbreak") return "shot65";
+    if (v === "shot66" || v === "swarm" || v === "burrow") return "shot66";
+    if (v) { const s67 = resolveShot67To82ViewAlias(v); if (s67) return s67; }
+    if (v === "shot90" || v === "finale" || v === "katniss" || v === "victors") return "shot90";
     if (v === "library") return "library";
     const s = params.get("shot")?.toLowerCase();
     if (s === "0" || s === "shot0") return "shot0";
@@ -114,6 +145,9 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (s === "10" || s === "shot10") return "shot10";
     if (s === "11" || s === "shot11") return "shot11";
     if (s === "12" || s === "shot12") return "shot12";
+    if (s === "13" || s === "shot13") return "shot13";
+    if (s === "14" || s === "shot14") return "shot14";
+    if (s === "15" || s === "shot15") return "shot15";
     if (s === "16" || s === "shot16") return "shot16";
     if (s === "17" || s === "shot17") return "shot17";
     if (s === "18" || s === "shot18") return "shot18";
@@ -149,6 +183,20 @@ export function resolveInitialSotrShot(): SotrViewId {
     if (s === "48" || s === "shot48") return "shot48";
     if (s === "49" || s === "shot49") return "shot49";
     if (s === "50" || s === "shot50") return "shot50";
+    if (s === "55" || s === "shot55") return "shot55";
+    if (s === "56" || s === "shot56") return "shot56";
+    if (s === "57" || s === "shot57") return "shot57";
+    if (s === "58" || s === "shot58") return "shot58";
+    if (s === "59" || s === "shot59") return "shot59";
+    if (s === "60" || s === "shot60") return "shot60";
+    if (s === "61" || s === "shot61") return "shot61";
+    if (s === "62" || s === "shot62") return "shot62";
+    if (s === "63" || s === "shot63") return "shot63";
+    if (s === "64" || s === "shot64") return "shot64";
+    if (s === "65" || s === "shot65") return "shot65";
+    if (s === "66" || s === "shot66") return "shot66";
+    if (s) { const s67 = resolveShot67To82ViewAlias(s.startsWith("shot") ? s : `shot${s}`); if (s67) return s67; }
+    if (s === "90" || s === "shot90") return "shot90";
     if (s === "library") return "library";
   } catch {
     // ignore malformed query

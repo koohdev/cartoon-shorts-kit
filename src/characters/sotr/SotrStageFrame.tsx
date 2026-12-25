@@ -30,12 +30,15 @@ export interface SotrStageFrameProps {
   grainEnabled?: boolean;
   grainIntensity?: number;
   idPrefix: string;
+  shaderLayer?: React.ReactNode;
+  shaderBehindBackdrop?: boolean;
+  captureShaderCanvas?: () => HTMLCanvasElement | null;
   className?: string;
   children: React.ReactNode;
 }
 
 /**
- * Reusable theatrical 16:9 2.5D stage shell keeping Shot 41–50 stage modules concise,
+ * Reusable theatrical 16:9 2.5D stage shell keeping Shot 41–60 stage modules concise,
  * consistent, and well below the 24 KB modularity ceiling.
  */
 export const SotrStageFrame = forwardRef<Stage25DHandle, SotrStageFrameProps>((p, ref) => {
@@ -44,7 +47,8 @@ export const SotrStageFrame = forwardRef<Stage25DHandle, SotrStageFrameProps>((p
     shotNum, startSec, durationSec, totalTicks, frameIndex, globalTimeSec, progress,
     phaseLabel, voText, backdropLabel, foregroundLabel, skyPreset, showClouds = false,
     backdropFill, cameraTransform, showCaptions, animate, silhouetteMode = false,
-    grainEnabled = true, grainIntensity = 0.42, idPrefix, className = "", children,
+    grainEnabled = true, grainIntensity = 0.42, idPrefix, shaderLayer, shaderBehindBackdrop = false,
+    captureShaderCanvas, className = "", children,
   } = p;
 
   return (
@@ -68,6 +72,9 @@ export const SotrStageFrame = forwardRef<Stage25DHandle, SotrStageFrameProps>((p
           className="absolute inset-0 z-0 h-full w-full"
         />
       }
+      shaderLayer={shaderLayer}
+      shaderBehindBackdrop={shaderBehindBackdrop}
+      captureShaderCanvas={captureShaderCanvas}
       captureSkyCanvas={() => skyRef.current?.captureCanvas() ?? null}
       backdropContent={
         <>
